@@ -260,10 +260,30 @@ can't express the request.
    fallback at 0.8 passes labels tools reject). **Fix committed
    `5e5e22c`**: planner prompt now requires short SearchTool queries +
    FilterTool-driven retrieval from spec for descriptive requests +
-   warns spec labels are unverified guesses. **exp_2 RUNNING**
-   (`descriptive_kind/exp_2/run_1`, same 348 requests). Standard kinds
-   held: exclusion 1.000, cold_text 0.950, personalized ok 1.000 —
-   combined config is stable under the bigger request mix.
+   warns spec labels are unverified guesses. **exp_2** (contended by a
+   concurrent backfill): descriptive 0.388 but cold_text collapsed
+   0.95→0.30. **exp_3 clean rerun proved it was the PROMPT, not
+   contention**: cold_text 0.150 — v1 rule demanded planner verify
+   exact catalog labels it cannot see → dropped ALL category filters
+   → domain-only SearchTool timeouts. **Prompt v2 `aff8f4b`** (leaf-
+   first: category_leaf always → categories_any, FilterTool
+   self-validates): **exp_4** cold_text **1.000**, similar 0.950,
+   exclusion 0.975, descriptive SQL-budget hits 54→11 — but
+   unanswerable regressed 1.00→0.33 (leaf-first overrode clarify
+   guidance → retrieval attempted on fake categories). **Prompt v3
+   `239b5b1`** (clarify only when leaf AND coarse both unverified):
+   **exp_5 = best arm ever on this eval** — unanswerable **1.000**,
+   cold_text **1.000**, descriptive task_success **0.403** (best;
+   exp_1 0.010 → exp_2 0.388 → exp_3 0.276 → exp_4 0.230 → exp_5
+   0.403), sql budget hits **6**, clarify 0.29, exclusion 0.975,
+   similar 0.950, ambiguous 1.000. Request-content gap CLOSED at
+   prompt level; remaining descriptive headroom is retrieval quality
+   (task_success_relevant ≈ target-hit over 2M catalog — see
+   protocol_compare/REPORT.md for why absolute numbers stay low vs
+   papers). Iteration infra: `request_kinds` allowlist
+   (`agent_eval.request_kinds`, `experiments/agent_eval/
+   fast_tier_overlay.yaml` = descriptive+cold_text+exclusion, 256
+   reqs ~65min) for fast prompt experiments; full 348 for milestones.
 2. **distill_spec flag-default — DECIDED 2026-11-25: ON** — exp_4 met all
    pre-staged criteria (unanswerable 1.00 ≥0.33, cold_text 0.95 ≥0.95, no
    kind regression >10pp); `agent_eval.distill_spec: true` committed.
