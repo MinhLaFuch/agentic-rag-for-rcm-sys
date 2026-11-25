@@ -752,6 +752,11 @@ def main() -> None:
             rng=np.random.default_rng(seed), descriptive_queries=descriptive_queries,
         )
     requests = filter_requests_by_scope(requests, request_scope)
+    request_kinds = cfg.get("request_kinds")
+    if request_kinds:
+        allowed = set(request_kinds)
+        requests = [r for r in requests if r.kind in allowed]
+        print(f"request_kinds filter {sorted(allowed)} -> {len(requests)} requests", flush=True)
     protocol_manifest["request_ids"] = [r.request_id for r in requests]
     protocol_manifest["request_scope"] = request_scope
     protocol_manifest["request_content_sha256"] = hashlib.sha256(

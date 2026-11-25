@@ -23,6 +23,7 @@ agent_eval:
   request_scope: "realistic"     # realistic | oracle | all — realistic loại request dùng target metadata; oracle chỉ chạy các request đó; all gộp cả hai
   descriptive_queries_path: null # JSONL {"item_idx": int, "query": str} — khi set, build_requests thêm kind "descriptive" (ORACLE) cho từng entry; null = tắt
   requests_file: null            # JSONL of AgentRequest dicts — override toàn bộ request set (bỏ qua build_requests); null = build_requests bình thường
+  request_kinds: null            # allowlist kind (vd [descriptive, cold_text, exclusion]) — fast iteration tier; null = tất cả kinds
   enable_session: false          # true = tạo Session mới cho mỗi request (nền tảng multi-turn; hiện eval vẫn single-turn)
   metadata_policy: "historical_static_catalog"  # historical_static_catalog | snapshot — default mask aggregate price/rating không có version; snapshot là so sánh non-causal
   use_prebuilt_corpus: true      # false = build corpus trong RAM thay vì đọc corpus prebuilt (debug/tag nhỏ)

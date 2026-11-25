@@ -136,6 +136,10 @@ class AgentEvalConfig(BaseModel):
         default=None,
         description="JSONL of AgentRequest dicts overriding build_requests entirely; null = normal generation",
     )
+    request_kinds: list[str] | None = Field(
+        default=None,
+        description="Allowlist of request kinds to run (e.g. fast iteration tier); null = all kinds",
+    )
     enable_session: bool = Field(default=False, description="Create a fresh Session per request")
     metadata_policy: str = Field(default="historical_static_catalog", description="Metadata masking policy")
     use_prebuilt_corpus: bool = Field(default=True, description="Load prebuilt corpus instead of building in RAM")
