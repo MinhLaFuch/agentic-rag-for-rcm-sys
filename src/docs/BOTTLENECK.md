@@ -284,6 +284,28 @@ can't express the request.
    (`agent_eval.request_kinds`, `experiments/agent_eval/
    fast_tier_overlay.yaml` = descriptive+cold_text+exclusion, 256
    reqs ~65min) for fast prompt experiments; full 348 for milestones.
+   **vi_translate_llm exp_1 DONE 2026-11-26 — NEUTRAL, mechanism never
+   engaged**: `vi_translate_mode=llm` (AdaptiveViTranslator, commit
+   5b44e92) on the same 256 fast-tier requests → descriptive
+   task_success 0.357 vs exp_5 0.403 (paired sign test p≈0.17, run
+   variance), cold_text 1.000, exclusion 0.975 — all within noise.
+   Cause: planner routes descriptive retrieval through FilterTool +
+   distilled spec, NOT SearchTool — only **4/256 trajectories called
+   SearchTool**, so the VI→EN translator had nothing to translate.
+   The earlier "VI→EN retrieval gap" (BM25 0.005 / dense 0.32 recall@10
+   in retrieval_benchmark) applies to channels the agent doesn't use
+   for this kind. Descriptive residual failures remain FilterTool
+   category-label near-misses (~61 tool_errors) + clarify draws.
+   `vi_translate_mode` stays opt-in (default dict); revisit only if
+   SearchTool usage grows. Also DONE same day: descriptive data-ceiling
+   probe (`descriptive_data_ceiling.json`) — 78.7% of EN-translated
+   query tokens already live in indexed fields and coverage is
+   identical for successes vs failures → ceiling is MATCHING, not
+   missing description/features data. And `user_history_context`
+   implemented (commit e5d5971, default OFF): causal fit-split purchase
+   titles injected into planner system prompt — fixes the
+   history-withheld oversight vs papers; `user_history_overlay.yaml`
+   (full 348) queued for eval.
 2. **distill_spec flag-default — DECIDED 2026-11-25: ON** — exp_4 met all
    pre-staged criteria (unanswerable 1.00 ≥0.33, cold_text 0.95 ≥0.95, no
    kind regression >10pp); `agent_eval.distill_spec: true` committed.
