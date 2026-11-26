@@ -1,15 +1,17 @@
-# User-history-context A/B arm (run 2): FULL 348-request set (same requests
+# User-history-context A/B arm (run 3): FULL 348-request set (same requests
 # as descriptive_kind/exp_5, reflect_rounds=0 to match baseline) PLUS
 # agent_eval.user_history_context=true — causal fit-split purchase history
 # (last 10 items: title + category + catalog item_id) injected into the
-# planner system prompt. run_1 showed the planner hallucinating SimilarTool
-# seeds because history lines had titles only; run_2 adds bracketed item ids.
+# planner system prompt. run_1: titles only -> planner hallucinated seeds.
+# run_2: ids emitted but the invented-id guard rejected them (context ids
+# were not whitelisted) -> personalized 0/40. run_3 adds context_ids
+# whitelisting (commit 40abf9d).
 agent/agent_eval:
   agent_eval:
     agents:
     - planner
     allow_missing_corpus_sources: true
-    trajectory_file: user_history_run2_trajectories.jsonl
+    trajectory_file: user_history_run3_trajectories.jsonl
     campaign_id: null
     per_segment: 20
     request_scope: all
@@ -18,7 +20,7 @@ agent/agent_eval:
       enabled: false
     jev:
       enabled: false
-    experiment_dir: C:\Users\ph181\Documents\Repositories\agentic-rag-for-rcm-sys\src\experiments\agent_eval\user_history\exp_2\run_1
+    experiment_dir: C:\Users\ph181\Documents\Repositories\agentic-rag-for-rcm-sys\src\experiments\agent_eval\user_history\exp_3\run_1
     item_knn_reuse_cache: true
     distill_spec: true
     availability_dates: true
