@@ -95,12 +95,69 @@ from package.corpus.apply_metadata_policy import apply_metadata_policy
 from package.evaluation.recommender.core.evaluation_protocol import evaluation_protocol
 from package.evaluation.recommender.analysis.cohort_policy_for_paths import cohort_policy_for_paths
 from package.evaluation.recommender.analysis.build_core_model import build_core_model
+from package.evaluation.protocols import ProtocolContext
+from package.evaluation.protocols.context import POOL_MODES
 
 SUMMARY_COLUMNS = (  # printed per (agent, kind); the full set is in metrics.json
     "task_success", "precision@{k}", "recall@{k}", "ndcg@{k}", "map@{k}", "constraint_satisfaction", "tool_selection_ok",
     "asked_clarification", "invented_ids", "n_steps", "first_attempt_ok", "reflections", "llm_latency_seconds", "completion_tokens",
     "answer_status_ok", "answer_grounded", "answer_fallback",
 )
+
+# Request kinds where purchase history is the personalization signal itself;
+# exp_3 showed injecting it into descriptive requests costs ~0.13 task_success
+# (irrelevant purchases distract retrieval planning), so other kinds stay clean.
+_HISTORY_CONTEXT_KINDS = frozenset({"personalized", "similar"})
+
+
+def _soft_protocol_metrics(
+    request: AgentRequest,
+    trajectory: dict[str, Any],
+    ctx: ProtocolContext,
+    modes: list[str],
+    *,
+    item2id: dict[str, int],
+    k: int,
+) -> dict[str, Any]:
+    """Soft (category-constrained) recall/hit-rate per enabled pool mode.
+
+    The existing recall@k / hit_rate@k columns remain the hard full-catalog
+    metrics; these columns re-score the same top-k against only the targets
+    that fall inside the request's protocol pool, isolating ranking quality
+    from category discovery. None when the request has no usable pool.
+    """
+    out: dict[str, Any] = {}
+    targets = [int(t) for t in (request.targets or [])]
+    rec_ids = list(dict.fromkeys(trajectory.get("recommended") or []))[:k]
+    topk_idx = {item2id[i] for i in rec_ids if i in item2id}
+    for mode in modes:
+        prefix = f"{mode}_"
+        if request.user_idx is None or not targets:
+            out[f"{prefix}targets_in_pool"] = None
+            out[f"{prefix}targets_total"] = len(targets) if targets else None
+            out[f"{prefix}recall@{k}"] = None
+            out[f"{prefix}hit_rate@{k}"] = None
+            continue
+        try:
+            sel = ctx.select_pool(int(request.user_idx), targets, mode)
+            _, pool_rank_of = ctx.sorted_pool(sel.key, sel.members)
+        except Exception:
+            out[f"{prefix}targets_in_pool"] = None
+            out[f"{prefix}targets_total"] = len(targets)
+            out[f"{prefix}recall@{k}"] = None
+            out[f"{prefix}hit_rate@{k}"] = None
+            continue
+        in_pool = {t for t in targets if t in pool_rank_of}
+        out[f"{prefix}targets_in_pool"] = len(in_pool)
+        out[f"{prefix}targets_total"] = len(targets)
+        if not in_pool:
+            out[f"{prefix}recall@{k}"] = None
+            out[f"{prefix}hit_rate@{k}"] = None
+            continue
+        hits = len(topk_idx & in_pool)
+        out[f"{prefix}recall@{k}"] = hits / len(in_pool)
+        out[f"{prefix}hit_rate@{k}"] = float(hits > 0)
+    return out
 
 
 def empty_trajectory(request: AgentRequest, agent: str, tools_available: list[str]) -> dict[str, Any]:
@@ -523,6 +580,12 @@ def main() -> None:
     # resume_identity via _resume_agent_config.
     exclude_tools = validate_tool_names(cfg.get("exclude_tools") or [])
     distill_spec = bool(cfg.get("distill_spec"))
+    # Soft protocol metrics (category-constrained pools); each mode adds
+    # <mode>_recall@k / <mode>_hit_rate@k columns scored within the pool.
+    protocol_modes = [str(m) for m in (cfg.get("protocol_metrics") or [])]
+    unknown_modes = [m for m in protocol_modes if m not in POOL_MODES]
+    if unknown_modes:
+        raise SystemExit(f"agent_eval.protocol_metrics has unknown modes {unknown_modes}; expected subset of {POOL_MODES}")
     reflect_rounds = get_agent_limits().reflect_rounds
     inference_mode = get_inference_limits().mode
     request_scope = str(cfg["request_scope"])
@@ -746,6 +809,11 @@ def main() -> None:
     )
     protocol_manifest["dense_retrieval"] = dense_provenance
     protocol_manifest["distill_spec"] = {"enabled": distill_spec}
+    protocol_manifest["protocol_metrics"] = {
+        "modes": protocol_modes,
+        "hard": "full_catalog",   # existing recall@k / hit_rate@k score top-k over the whole visible universe
+        "soft": protocol_modes,   # <mode>_recall@k / <mode>_hit_rate@k score top-k within category-constrained pools
+    }
 
     llm = None
     needs_llm = any(a in PLANNER_AGENTS for a in agents) or (inference_mode == "llm" and any(a in INFERENCE_AGENTS for a in agents))
@@ -930,10 +998,11 @@ def main() -> None:
                     with trace_candidates(id2item[t] for t in request.targets if t in id2item) as trace:
                         if agent in PLANNER_AGENTS:
                             req_uidx = request.user_idx if request.user_idx is not None else user2id.get(request.user_id or "")
+                            hist_ok = req_uidx is not None and request.kind in _HISTORY_CONTEXT_KINDS
                             traj = run_planner(runners[agent], request, agent, k, answerer=answerer, inference_mode=inference_mode,
                                                session_enabled=session_enabled,
-                                               user_context=history_ctx.get(req_uidx) if req_uidx is not None else None,
-                                               context_ids=history_ids.get(req_uidx) if req_uidx is not None else None)
+                                               user_context=history_ctx.get(req_uidx) if hist_ok else None,
+                                               context_ids=history_ids.get(req_uidx) if hist_ok else None)
                         else:
                             traj = run_type1(runners["type1"], request, k, answerer=answerer, inference_mode=inference_mode)
                     attach_candidate_trace(traj["steps"], trace)
@@ -975,6 +1044,23 @@ def main() -> None:
             raise SystemExit("corpus item listing truncated; cannot establish the ItemCF seed universe")
         visible_item_ids = {r["item_id"] for r in visible_rows}
     itemcf_reachable = _itemcf_reachable(knn.similarity, item2id, visible_item_ids=visible_item_ids)
+
+    # ---- optional soft protocol metrics (category-constrained pools) ----
+    # recall@k / hit_rate@k remain the hard full-catalog metrics; each enabled
+    # mode re-scores top-k against in-pool targets only.
+    protocol_ctx = None
+    if protocol_modes:
+        proto_users = {int(r.user_idx) for r in requests if r.user_idx is not None and r.targets}
+        protocol_ctx = ProtocolContext(
+            item2id=item2id,
+            corpus_db=data_paths.corpus_path,
+            fit_df=fit_df,
+            as_of=as_of,
+            users=proto_users,
+        )
+        print(f"Protocol metrics enabled: {protocol_modes} "
+              f"({len(proto_users)} users with histories)", flush=True)
+
     rows = []
     for t in trajectories:
         # Request-specific ItemCF reachability: candidate space of the seeds this
@@ -988,9 +1074,18 @@ def main() -> None:
                 itemcf_reachable_request = _itemcf_reachable_for_seeds(
                     knn.similarity, seeds, item2id, id2item, visible_item_ids=visible_item_ids
                 )
-        rows.append(score_trajectory(by_id[t["request_id"]], t, item2id=item2id, corpus=corpus, k=k,
-                                     id2item=id2item, itemcf_reachable=itemcf_reachable,
-                                     itemcf_reachable_request=itemcf_reachable_request))
+        row = score_trajectory(by_id[t["request_id"]], t, item2id=item2id, corpus=corpus, k=k,
+                               id2item=id2item, itemcf_reachable=itemcf_reachable,
+                               itemcf_reachable_request=itemcf_reachable_request)
+        if protocol_ctx is not None:
+            row.update(_soft_protocol_metrics(
+                by_id[t["request_id"]], t, protocol_ctx, protocol_modes,
+                item2id=item2id, k=k,
+            ))
+            # explicit hard labels aliasing the full-catalog metrics
+            row["hard_recall@{}".format(k)] = row.get(f"recall@{k}")
+            row["hard_hit_rate@{}".format(k)] = row.get(f"hit_rate@{k}")
+        rows.append(row)
     summary = summarize(rows)
     columns = [c.format(k=k) for c in SUMMARY_COLUMNS]
     for agent, per_kind in summary.items():

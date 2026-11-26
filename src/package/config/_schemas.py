@@ -165,6 +165,13 @@ class AgentEvalConfig(BaseModel):
         default=10, gt=0,
         description="Max recent purchase-history items shown to the planner when user_history_context is on",
     )
+    protocol_metrics: list[str] = Field(
+        default_factory=list,
+        description="Soft protocol pools scored per request "
+                    "(category_coarse | category_fine_min100 | category_history_coarse); "
+                    "empty disables. recall@k/hit_rate@k stay the hard full-catalog metrics; "
+                    "each enabled mode emits <mode>_recall@k / <mode>_hit_rate@k / <mode>_targets_in_pool",
+    )
     experiment_dir: str | None = Field(
         default=None,
         description="Explicit experiment output dir; null allocates the next exp_NNN under outputs.agent_eval",
