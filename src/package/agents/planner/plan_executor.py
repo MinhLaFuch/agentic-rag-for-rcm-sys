@@ -164,8 +164,9 @@ class PlanExecutor:
         self._messages = messages  # system + request (+ any JSON-retry exchange); reflect rebuilds from the first two
         return steps
 
-    def run(self, user_request: str, user_context: str | None = None) -> list[dict[str, Any]]:
-        results = self._execute(self.plan(user_request, user_context), user_request)
+    def run(self, user_request: str, user_context: str | None = None,
+            context_ids: set[str] | None = None) -> list[dict[str, Any]]:
+        results = self._execute(self.plan(user_request, user_context), user_request, context_ids)
         problem = _reflect_problem(results, self.last_question, self.reflect_quality_threshold)
         self.last_first_attempt_ok = problem is None
         messages = [*self._messages[:2], LLMMessage(role="assistant", content=self.last_response.text)]
@@ -190,7 +191,7 @@ class PlanExecutor:
             steps = steps[: self.max_steps]
             self.last_plan, self.last_question = steps, question
             self.last_attempt_plans.append(steps)
-            new_results = self._execute(steps, user_request)
+            new_results = self._execute(steps, user_request, context_ids)
             new_quality = _compute_execution_quality(new_results)
 
             # Quality gate: only accept reflected plan if it improves
@@ -247,7 +248,8 @@ class PlanExecutor:
         self.session.add_shown_items(shown_items)
         self.session.set_candidates(candidates, ranked)
 
-    def _execute(self, steps: list[dict[str, Any]], user_request: str) -> list[dict[str, Any]]:
+    def _execute(self, steps: list[dict[str, Any]], user_request: str,
+                 context_ids: set[str] | None = None) -> list[dict[str, Any]]:
         results: list[dict[str, Any]] = []
         for step in steps:
             started = time.perf_counter()
@@ -266,7 +268,7 @@ class PlanExecutor:
             else:
                 # Resolve session references first (for invented ID check)
                 args_for_check = _resolve_session_refs_only(raw_args, self.session)
-                session_valid_ids = self.session.get_valid_ids() if self.session else set()
+                session_valid_ids = (self.session.get_valid_ids() if self.session else set()) | set(context_ids or ())
                 if invented := _invented_ids(args_for_check, user_request, session_valid_ids):
                     entry["error"] = f"id(s) not found in the request or session (invented?): {invented}"
                     entry["invented_ids"] = invented  # the tool is NOT executed with an id the user never gave
