@@ -32,6 +32,8 @@ agent_eval:
   exclude_tools: []         # ablation: tên class tool bị loại khỏi planner/planner_memory (vd [RankTool]); [] = full toolset
   distill_spec: true        # true = pre-planner query distillation (1 extractor LLM call/request, spec JSON inject vào system prompt); A/B flag — default ON since exp_4 met all §6.2 flip criteria (unanswerable 1.00, cold_text 0.95, no kind regression >10pp)
   availability_dates: true  # true = nạp item_availability.parquet (Date First Available, causal) làm nguồn visibility bổ sung cho first_seen_ts; A/B flag — default ON since exp_3 (gains replicate; exclusion delta proven planner-sampling confound)
+  user_history_context: false  # true = inject N item title mua gần nhất (fit split, causal) vào planner system prompt làm personalization context; A/B flag — default OFF cho tới khi eval arm validate
+  user_history_max_items: 10   # số item history gần nhất đưa vào context khi user_history_context bật
   experiment_dir: null      # null = tự cấp exp_NNN/ dưới outputs.agent_eval; campaign overlay set đường tuyệt đối
                             # tới campaigns/<id>/<exp>/run_N/ để config.yaml/metrics.json nằm chung run dir
   item_knn_reuse_cache: false  # true = load ItemKNN từ cache đã validate (data_hash + provenance + checksum)

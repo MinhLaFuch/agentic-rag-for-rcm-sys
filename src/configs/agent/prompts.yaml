@@ -49,6 +49,11 @@ planner:
       Example (use recent_items from MemoryTool as seed for SimilarTool):
       {"steps": [{"tool": "MemoryTool", "args": {"user_id": "u1"}}, {"tool": "SimilarTool", "args": {"items": "$1.recent_items", "top_k": 30}}, {"tool": "RankTool", "args": {"user_id": "u1", "candidates": "$2.candidates", "top_k": 5}}, {"tool": "LookupTool", "args": {"item_ids": "$3.ranked.*.item_id"}}], "ask_user": null}
 
+  user_history_block: |-
+      User purchase history (most recent first; causal pre-request interactions, personalization context only):
+      {history_lines}
+      Use it only to personalize: these items are already purchased, so never recommend them again; recent purchases are good SimilarTool seeds.
+
   distilled_spec_block: |-
       Distilled request spec (auto-extracted; absent fields carry no constraint):
       {spec_json}

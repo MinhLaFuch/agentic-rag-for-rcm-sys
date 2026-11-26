@@ -18,6 +18,7 @@ SYSTEM_PROMPT = _planner_prompts["system_prompt"]
 RETRY_NOTICE = _planner_prompts["retry_notice"]
 REFLECT_NOTICE = _planner_prompts["reflect_notice"]
 DISTILL_BLOCK = _planner_prompts.get("distilled_spec_block", "")
+USER_HISTORY_BLOCK = _planner_prompts.get("user_history_block", "")
 MEMORY_GUIDANCE = _planner_prompts.get("memory_guidance", "")
 
 
@@ -103,7 +104,7 @@ class PlanExecutor:
         self.last_usage["latency_seconds"] += resp.latency_seconds or 0.0
         return resp
 
-    def plan(self, user_request: str) -> list[dict[str, Any]]:
+    def plan(self, user_request: str, user_context: str | None = None) -> list[dict[str, Any]]:
         # Inject session state into the system prompt only when session is provided and has actual content
         # (i.e., this is a multi-turn conversation with prior turns)
         if self.session and (self.session.turns or self.session.shown_items or self.session.constraints or self.session.feedback):
@@ -133,6 +134,8 @@ class PlanExecutor:
             system = system + "\n" + DISTILL_BLOCK.format(
                 spec_json=json.dumps(distill_spec, ensure_ascii=False)
             )
+        if user_context and USER_HISTORY_BLOCK:
+            system = system + "\n" + USER_HISTORY_BLOCK.format(history_lines=user_context)
         messages = [LLMMessage(role="system", content=system), LLMMessage(role="user", content=user_request)]
         self.last_plan, self.last_question, self.last_truncated = [], None, False
         self.last_reflections, self.last_first_attempt_ok, self.last_attempt_plans = 0, True, []
@@ -161,8 +164,8 @@ class PlanExecutor:
         self._messages = messages  # system + request (+ any JSON-retry exchange); reflect rebuilds from the first two
         return steps
 
-    def run(self, user_request: str) -> list[dict[str, Any]]:
-        results = self._execute(self.plan(user_request), user_request)
+    def run(self, user_request: str, user_context: str | None = None) -> list[dict[str, Any]]:
+        results = self._execute(self.plan(user_request, user_context), user_request)
         problem = _reflect_problem(results, self.last_question, self.reflect_quality_threshold)
         self.last_first_attempt_ok = problem is None
         messages = [*self._messages[:2], LLMMessage(role="assistant", content=self.last_response.text)]

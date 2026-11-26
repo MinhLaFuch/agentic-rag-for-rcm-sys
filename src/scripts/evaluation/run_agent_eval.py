@@ -230,9 +230,68 @@ def _trajectory_itemcf_seeds(trajectory: dict[str, Any]) -> tuple[set[str], bool
     return seeds, complete
 
 
+def _build_user_history_context(
+    fit_df: pd.DataFrame,
+    user_indices: set[int],
+    id2item: dict[int, str],
+    corpus: Any,
+    max_items: int,
+) -> dict[int, str]:
+    """Per-user causal purchase-history lines (most recent first) for planner context.
+
+    fit_df is the causal fit split (pre-as_of by construction), so nothing the
+    planner reads is from the future. Item titles come from the corpus `items`
+    table; items missing from the corpus are skipped.
+    """
+    if not user_indices:
+        return {}
+    sub = fit_df[fit_df["user_idx"].isin(user_indices)]
+    if sub.empty:
+        return {}
+    sub = sub.sort_values("timestamp", kind="stable")
+    recent = sub.groupby("user_idx", sort=False).tail(max_items)
+    recent = recent.sort_values(["user_idx", "timestamp"], ascending=[True, False], kind="stable")
+
+    per_user: dict[int, list[str]] = {}
+    item_ids: set[str] = set()
+    for row in recent.itertuples(index=False):
+        item_id = id2item.get(int(row.item_idx))
+        if item_id is None:
+            continue
+        per_user.setdefault(int(row.user_idx), []).append(item_id)
+        item_ids.add(item_id)
+    if not item_ids:
+        return {}
+
+    meta: dict[str, tuple[str, str | None]] = {}
+    ids = sorted(item_ids)
+    for i in range(0, len(ids), 500):
+        chunk = ids[i:i + 500]
+        placeholders = ",".join("?" for _ in chunk)
+        rows, _ = corpus.select(
+            f"SELECT item_id, title, main_category FROM items WHERE item_id IN ({placeholders})",
+            tuple(chunk),
+        )
+        for r in rows:
+            meta[r["item_id"]] = (r.get("title") or "", r.get("main_category"))
+
+    contexts: dict[int, str] = {}
+    for uidx, iids in per_user.items():
+        lines = []
+        for iid in dict.fromkeys(iids):
+            title, main_cat = meta.get(iid, ("", None))
+            label = (title or iid).replace("\n", " ").strip()
+            if main_cat:
+                label = f"{label} ({main_cat})"
+            lines.append(f"- {label}")
+        if lines:
+            contexts[uidx] = "\n".join(lines)
+    return contexts
+
+
 def run_planner(
     executor: PlanExecutor, request: AgentRequest, agent: str, k: int, *, answerer: Any = None, inference_mode: str | None = None,
-    session_enabled: bool = False,
+    session_enabled: bool = False, user_context: str | None = None,
 ) -> dict[str, Any]:
     """
     One planner trajectory. `answerer(AgentOutcome) -> Answer` (compose_answer bound to the LLM and mode) adds the final answer;
@@ -251,7 +310,7 @@ def run_planner(
     if session_enabled:
         executor.session = Session(**asdict(get_session_limits()))
     try:
-        results = executor.run(request.text)
+        results = executor.run(request.text, user_context=user_context)
         traj["steps"] = [
             {**{key: r.get(key) for key in ("tool", "ok", "invented_ids", "latency_seconds", "args", "output_summary", "note", "error_kind")},
              "data": r.get("data") or {},
@@ -267,6 +326,8 @@ def run_planner(
                 first_attempt_ok=executor.last_first_attempt_ok and traj["error"] is None)
     if executor.last_distill is not None:
         traj["distilled_spec"] = executor.last_distill
+    if user_context:
+        traj["user_history_items"] = user_context.count("\n") + 1
     traj["wall_seconds"] = round(time.perf_counter() - started, 3)
 
     # Capture session state if enabled
@@ -786,6 +847,22 @@ def main() -> None:
     print("requests:", ", ".join(f"{name}={n}" for name, n in counts.items()), f"| agents: {agents}")
     text_of = {r.request_id: r.text for r in requests}
 
+    # Optional personalization context: causal fit-split purchase history injected
+    # into the planner system prompt (agent_eval.user_history_context).
+    history_ctx: dict[int, str] = {}
+    if bool(cfg.get("user_history_context")):
+        hist_max = int(cfg.get("user_history_max_items") or 10)
+        req_uids: set[int] = set()
+        for r in requests:
+            uidx = r.user_idx if r.user_idx is not None else user2id.get(r.user_id or "")
+            if uidx is not None:
+                req_uids.add(int(uidx))
+        history_ctx = _build_user_history_context(fit_df, req_uids, id2item, corpus, hist_max)
+        protocol_manifest["user_history_context"] = {
+            "enabled": True, "max_items": hist_max, "users_with_history": len(history_ctx),
+        }
+        print(f"user_history_context: {len(history_ctx)}/{len(req_uids)} users got history lines", flush=True)
+
     trajectory_name = str(cfg["trajectory_file"])
     if Path(trajectory_name).name != trajectory_name or not trajectory_name.endswith(".jsonl"):
         raise SystemExit("agent_eval.trajectory_file must be a simple .jsonl filename")
@@ -844,7 +921,10 @@ def main() -> None:
                 if agent in PLANNER_AGENTS or agent == "type1":
                     with trace_candidates(id2item[t] for t in request.targets if t in id2item) as trace:
                         if agent in PLANNER_AGENTS:
-                            traj = run_planner(runners[agent], request, agent, k, answerer=answerer, inference_mode=inference_mode, session_enabled=session_enabled)
+                            req_uidx = request.user_idx if request.user_idx is not None else user2id.get(request.user_id or "")
+                            traj = run_planner(runners[agent], request, agent, k, answerer=answerer, inference_mode=inference_mode,
+                                               session_enabled=session_enabled,
+                                               user_context=history_ctx.get(req_uidx) if req_uidx is not None else None)
                         else:
                             traj = run_type1(runners["type1"], request, k, answerer=answerer, inference_mode=inference_mode)
                     attach_candidate_trace(traj["steps"], trace)

@@ -157,6 +157,14 @@ class AgentEvalConfig(BaseModel):
         default=False,
         description="Use details['Date First Available'] (item_availability.parquet cạnh corpus) as an additional causal visibility source alongside first_seen_ts",
     )
+    user_history_context: bool = Field(
+        default=False,
+        description="Inject the user's causal fit-split purchase history (last N item titles) into the planner system prompt as personalization context",
+    )
+    user_history_max_items: int = Field(
+        default=10, gt=0,
+        description="Max recent purchase-history items shown to the planner when user_history_context is on",
+    )
     experiment_dir: str | None = Field(
         default=None,
         description="Explicit experiment output dir; null allocates the next exp_NNN under outputs.agent_eval",
@@ -800,6 +808,10 @@ class PlannerPromptsConfig(BaseModel):
     distilled_spec_block: str = Field(
         default="",
         description="Optional block appended to the planner system prompt when agent_eval.distill_spec injects a spec; {spec_json} placeholder",
+    )
+    user_history_block: str = Field(
+        default="",
+        description="Optional block appended to the planner system prompt when a user_context (purchase history) is passed to PlanExecutor.run; {history_lines} placeholder",
     )
     memory_guidance: str = Field(
         default="",
