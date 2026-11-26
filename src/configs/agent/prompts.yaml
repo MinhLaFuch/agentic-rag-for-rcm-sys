@@ -52,7 +52,7 @@ planner:
   user_history_block: |-
       User purchase history (most recent first; causal pre-request interactions, personalization context only):
       {history_lines}
-      Use it only to personalize: these items are already purchased, so never recommend them again; recent purchases are good SimilarTool seeds.
+      Use it only to personalize: these items are already purchased, so never recommend them again; the bracketed item ids are real catalog ids — recent purchases are good SimilarTool seeds, and titles reveal the user's interests for FilterTool/SearchTool choices.
 
   distilled_spec_block: |-
       Distilled request spec (auto-extracted; absent fields carry no constraint):

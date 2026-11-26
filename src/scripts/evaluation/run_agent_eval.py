@@ -283,7 +283,7 @@ def _build_user_history_context(
             label = (title or iid).replace("\n", " ").strip()
             if main_cat:
                 label = f"{label} ({main_cat})"
-            lines.append(f"- {label}")
+            lines.append(f"- {label} [{iid}]")
         if lines:
             contexts[uidx] = "\n".join(lines)
     return contexts
