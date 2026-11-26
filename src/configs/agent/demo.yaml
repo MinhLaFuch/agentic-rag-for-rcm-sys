@@ -41,4 +41,5 @@ demo:
   ann_index_path: null               # đường dẫn index FAISS HNSW SQ8 đã build sẵn (nạp trong vài giây)
   bm25_index_path: null              # đường dẫn SparseBM25Index đã build sẵn (<100ms thay cho FTS5 2-3s)
   translate_vietnamese: true         # tự động dịch/mở rộng truy vấn tiếng Việt sang từ khóa catalog tiếng Anh
+  vi_translate_mode: "dict"          # dict = phrase-map cố định; llm = dict fast-path + LLM dịch câu dài (cần LLM provider)
   fallback_to_bm25: true             # runtime fallback có log rõ khi artifact/encoder không khả dụng

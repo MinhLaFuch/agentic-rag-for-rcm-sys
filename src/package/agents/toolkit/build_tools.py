@@ -30,6 +30,7 @@ def build_tools(
     fallback_to_bm25: bool = False,
     bm25_index: Any | None = None,
     translate_vietnamese: bool = False,
+    vi_query_llm: Any | None = None,
 ) -> AgentTools:
     """knn: nguồn similarity cho SimilarTool; scorer: cho RankTool; as_of_timestamp: mốc chống leakage cho MemoryTool."""
     return AgentTools(
@@ -46,6 +47,7 @@ def build_tools(
             fallback_to_bm25=fallback_to_bm25,
             bm25_index=bm25_index,
             translate_vietnamese=translate_vietnamese,
+            vi_llm=vi_query_llm,
         ),
         sql=FilterTool(corpus, logger=logger),
         memory=MemoryTool(interactions, user2id, item2id, corpus, logger=logger, as_of_timestamp=as_of_timestamp),

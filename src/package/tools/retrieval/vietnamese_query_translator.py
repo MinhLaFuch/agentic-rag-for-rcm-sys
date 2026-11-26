@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from typing import Any
 
 
 def _strip_accents(text: str) -> str:
@@ -194,10 +195,18 @@ class VietnameseQueryTranslator:
             return {"original": query, "translated": query.strip(), "is_vietnamese": False, "matched_phrases": []}
 
         # Keep remaining English/brand/model tokens (e.g. "sony", "logitech", "4k", "usb-c", "ps5", "lego").
-        for tok in _WORD_RE.findall(residual):
-            if tok in _VI_STOPWORDS or len(tok) <= 1 or tok.isdigit():
-                continue
-            en_tokens.append(tok)
+        residual_words = [
+            tok for tok in _WORD_RE.findall(residual)
+            if tok not in _VI_STOPWORDS and len(tok) > 1 and not tok.isdigit()
+        ]
+        en_tokens.extend(residual_words)
+
+        total_words = [
+            w for w in _WORD_RE.findall(stripped)
+            if w not in _VI_STOPWORDS and len(w) > 1 and not w.isdigit()
+        ]
+        matched_words = sum(len(vi.split()) for vi in matched_phrases)
+        coverage = round(min(1.0, matched_words / max(1, len(total_words))), 3)
 
         deduped = list(dict.fromkeys(en_tokens))
         translated = " ".join(deduped).strip() or stripped.strip()
@@ -206,4 +215,102 @@ class VietnameseQueryTranslator:
             "translated": translated,
             "is_vietnamese": True,
             "matched_phrases": matched_phrases,
+            "coverage": coverage,
         }
+
+
+_LLM_TRANSLATE_SYSTEM = (
+    "You translate Vietnamese e-commerce shopping requests into English search "
+    "keywords for an English product catalog. Output ONLY the English keywords "
+    "(2-12 words, space separated, lowercase). Preserve model codes, brands, "
+    "standards and units verbatim (e.g. ps4, ps5, usb-c, 4k, hdmi, gb, mm). "
+    "No Vietnamese words, no explanation, no punctuation, no quotes."
+)
+
+
+class AdaptiveViTranslator:
+    """Dictionary fast-path plus optional LLM translation for hard VI queries.
+
+    Short keyword-style VI queries the phrase map covers well stay on the
+    deterministic path (free, instant). Long free-form VI requests — where the
+    map leaves most content words untranslated — get one LLM call producing
+    clean English catalog keywords. Falls back to the dictionary result on any
+    LLM failure; translation can never sink a search.
+    """
+
+    def __init__(
+        self,
+        dict_translator: VietnameseQueryTranslator,
+        llm: Any = None,
+        *,
+        min_coverage: float = 0.6,
+        max_dict_words: int = 12,
+        cache_size: int = 512,
+    ) -> None:
+        self._dict = dict_translator
+        self._llm = llm
+        self._min_coverage = min_coverage
+        self._max_dict_words = max_dict_words
+        self._cache: dict[str, str | None] = {}
+        self._cache_size = cache_size
+
+    def is_vietnamese(self, query: str) -> bool:
+        return self._dict.is_vietnamese(query)
+
+    def _content_words(self, query: str) -> list[str]:
+        stripped = _strip_accents(query.lower())
+        return [
+            w for w in _WORD_RE.findall(stripped)
+            if w not in _VI_STOPWORDS and len(w) > 1 and not w.isdigit()
+        ]
+
+    def _llm_translate(self, query: str) -> str | None:
+        from ...api import LLMMessage  # local import: tools must not hard-depend on api at module load
+        try:
+            resp = self._llm.complete(
+                [LLMMessage(role="system", content=_LLM_TRANSLATE_SYSTEM),
+                 LLMMessage(role="user", content=query)],
+                temperature=0.0,
+                max_tokens=64,
+            )
+        except Exception:  # noqa: BLE001 — translator fallback, never raise
+            return None
+        text = (getattr(resp, "text", "") or "").strip()
+        if not text:
+            return None
+        text = text.splitlines()[0].strip().strip('"').strip()
+        words = text.split()
+        if not (2 <= len(words) <= 15) or len(text) > 200:
+            return None
+        if _VI_DIACRITIC_RE.search(text):
+            return None  # still Vietnamese — reject rather than pollute retrieval
+        return text
+
+    def translate(self, query: str) -> dict[str, object]:
+        info = self._dict.translate(query)
+        if self._llm is None or not info.get("is_vietnamese"):
+            if info.get("is_vietnamese"):
+                info["translated_by"] = "dict"
+            return info
+
+        n_words = len(self._content_words(query))
+        coverage = float(info.get("coverage") or 0.0)
+        if coverage >= self._min_coverage and n_words <= self._max_dict_words:
+            info["translated_by"] = "dict"
+            return info
+
+        key = query.strip().lower()
+        if key in self._cache:
+            cached = self._cache[key]
+        else:
+            cached = self._llm_translate(query)
+            if len(self._cache) >= self._cache_size:
+                self._cache.clear()
+            self._cache[key] = cached
+        if cached:
+            out = dict(info)
+            out["translated"] = cached
+            out["translated_by"] = "llm"
+            return out
+        info["translated_by"] = "dict_fallback"
+        return info

@@ -213,6 +213,12 @@ class LiveBackend:
             corpus_path=data_paths.corpus_path,
             default_embeddings=data_paths.corpus_dir / f"item_embeddings_{data_paths.tag}.npz",
         )
+        vi_mode = retrieval_options.pop("vi_translate_mode", "dict")
+        if vi_mode == "llm":
+            try:
+                retrieval_options["vi_query_llm"] = build_llm_provider(load_config("agent/llm"))
+            except Exception as exc:  # noqa: BLE001 — demo must not die on translator setup
+                print(f"[vi_translate] mode=llm unavailable ({type(exc).__name__}: {exc}) — dict fallback")
         print(f"[runtime scorer] active={self._scorer_provenance['name']} (mode={scorer_mode})")
 
         logger = ToolCallLogger()

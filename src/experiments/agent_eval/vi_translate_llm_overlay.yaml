@@ -1,0 +1,41 @@
+# VI-translation A/B arm: fast tier (descriptive+cold_text+exclusion,
+# 256 requests ~65-70min) PLUS vi_translate_mode=llm — AdaptiveViTranslator
+# does LLM translation for long/low-coverage VI queries (dict fast-path
+# otherwise). Validates the VI->EN retrieval fix where it matters.
+agent/agent_eval:
+  agent_eval:
+    agents:
+    - planner
+    allow_missing_corpus_sources: true
+    trajectory_file: vi_translate_llm_run1_trajectories.jsonl
+    campaign_id: null
+    per_segment: 20
+    request_scope: all
+    request_kinds:
+    - descriptive
+    - cold_text
+    - exclusion
+    descriptive_queries_path: investigations/retrieval_benchmark/descriptive_queries.jsonl
+    multi_turn:
+      enabled: false
+    jev:
+      enabled: false
+    experiment_dir: C:\Users\ph181\Documents\Repositories\agentic-rag-for-rcm-sys\src\experiments\agent_eval\vi_translate_llm\exp_1\run_1
+    item_knn_reuse_cache: true
+    distill_spec: true
+    availability_dates: true
+path/data_paths:
+  paths:
+    item_knn_dir: experiments/agent_eval/campaigns/campaign_005/item_knn
+agent/demo:
+  demo:
+    vi_translate_mode: "llm"
+agent/inference:
+  inference:
+    mode: template
+agent/agent:
+  agent:
+    reflect_rounds: 0
+eval/baselines:
+  baselines:
+    seed: 42

@@ -648,6 +648,7 @@ class DemoConfig(BaseModel):
     ann_index_path: str | None = Field(default=None, description="Persisted FAISS ANN index directory for fast runtime dense search")
     bm25_index_path: str | None = Field(default=None, description="Persisted SparseBM25Index directory for sub-100ms lexical search")
     translate_vietnamese: bool = Field(default=True, description="Automatically translate Vietnamese queries to English catalog terms in SearchTool")
+    vi_translate_mode: str = Field(default="dict", description="dict | llm — dict = phrase map only; llm = dict fast-path + LLM translation for long/low-coverage VI queries")
     fallback_to_bm25: bool = Field(default=True, description="Allow explicit logged fallback to BM25 in demo runtime if hybrid artifact/encoder fails")
 
     @field_validator("scorer_mode")
@@ -662,6 +663,13 @@ class DemoConfig(BaseModel):
     def validate_retrieval_mode(cls, v: str) -> str:
         if v not in ("bm25", "hybrid"):
             raise ValueError("retrieval_mode must be 'bm25' or 'hybrid'")
+        return v
+
+    @field_validator("vi_translate_mode")
+    @classmethod
+    def validate_vi_translate_mode(cls, v: str) -> str:
+        if v not in ("dict", "llm"):
+            raise ValueError("vi_translate_mode must be 'dict' or 'llm'")
         return v
 
     @field_validator("default_language")

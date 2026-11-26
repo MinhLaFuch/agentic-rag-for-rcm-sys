@@ -679,6 +679,21 @@ def main() -> None:
     protocol_manifest["dense_retrieval"] = dense_provenance
     protocol_manifest["distill_spec"] = {"enabled": distill_spec}
 
+    llm = None
+    needs_llm = any(a in PLANNER_AGENTS for a in agents) or (inference_mode == "llm" and any(a in INFERENCE_AGENTS for a in agents))
+    if needs_llm:
+        llm = build_llm_provider(load_config("agent/llm"))
+        if not llm.health_check():
+            raise SystemExit("LLM health check failed: check configs/agent/llm.yaml and LLM_API_KEY "
+                             "(or set agent_eval.agents to baseline,type1 and inference.mode to template in YAML)")
+    if retrieval_options.get("vi_translate_mode") == "llm":
+        if llm is None:
+            print("[vi_translate] mode=llm but no LLM provider (agents need none) — dict fallback", flush=True)
+        else:
+            retrieval_options["vi_query_llm"] = llm
+            print("[vi_translate] mode=llm — AdaptiveViTranslator active", flush=True)
+    retrieval_options.pop("vi_translate_mode", None)  # consumed above; build_tools takes vi_query_llm
+
     tools = build_tools(
         knn, scorer, user2id, item2id, fit_df, corpus, logger=logger, as_of_timestamp=as_of,
         **retrieval_options,
@@ -687,13 +702,6 @@ def main() -> None:
     runners: dict[str, Any] = {}
     if "type1" in agents:
         runners["type1"] = Type1Agent(tools.item_cf, tools.reco, tools.query)
-    llm = None
-    needs_llm = any(a in PLANNER_AGENTS for a in agents) or (inference_mode == "llm" and any(a in INFERENCE_AGENTS for a in agents))
-    if needs_llm:
-        llm = build_llm_provider(load_config("agent/llm"))
-        if not llm.health_check():
-            raise SystemExit("LLM health check failed: check configs/agent/llm.yaml and LLM_API_KEY "
-                             "(or set agent_eval.agents to baseline,type1 and inference.mode to template in YAML)")
     if any(a in PLANNER_AGENTS for a in agents):
         # Single-turn evaluation: no session (session=None).
         # Multi-turn evaluation (agent_eval.enable_session): a fresh Session is created per request inside run_planner.
