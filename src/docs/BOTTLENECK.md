@@ -305,7 +305,12 @@ can't express the request.
    implemented (commit e5d5971, default OFF): causal fit-split purchase
    titles injected into planner system prompt — fixes the
    history-withheld oversight vs papers; `user_history_overlay.yaml`
-   (full 348) queued for eval.
+   (full 348) queued for eval. **exp_4 run_1 CRASHED 2026-11-27 ~95%
+   (330/348 trajectories written to `user_history_run4_trajectories.jsonl`,
+   all valid JSON; process died silently — stderr.log empty, stdout.log
+   buffered tail at [273/348], no metrics.json/scored.jsonl/report.md;
+   no run_agent_eval process alive ~19h later). No verdict; needs re-run
+   (check for resume support) before any default-ON decision.**
 2. **distill_spec flag-default — DECIDED 2026-11-25: ON** — exp_4 met all
    pre-staged criteria (unanswerable 1.00 ≥0.33, cold_text 0.95 ≥0.95, no
    kind regression >10pp); `agent_eval.distill_spec: true` committed.
@@ -385,6 +390,10 @@ can't express the request.
    changes), optional scorer refit, embedding-based category completion
    (parked — prior A/B negative, F3 check shows uncategorized items reach
    recommendations at baseline rate).
+   Title ad-stuffing cleaning — DECIDED SKIP (2026-11-27): promo-badge
+   tokens only 0.03% of titles; safely-cleanable promo-only fraction <1%
+   with high collateral risk on spec/compat titles (New Vegas, iPad Pro
+   2020); revisit only if retrieval A/B shows title noise hurting.
 7. **Metric protocol direction (decided 2026-11-27, deferred)**: full-catalog
    stays the honesty anchor; category pools are diagnostics, not primary.
    Planned later: (a) promote `category_history_coarse` toward primary —
