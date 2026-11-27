@@ -5,11 +5,11 @@ from __future__ import annotations
 from collections.abc import Iterable
 
 from ...memory.memory_tool import MemoryTool
-from ...tools import SimilarTool, LookupTool, RankTool, SearchTool, FilterTool
+from ...tools import SimilarTool, LookupTool, RankTool, SearchTool, FilterTool, SoftFilterTool
 
 _VALID_TOOL_NAMES = frozenset(
     cls.__name__
-    for cls in (SimilarTool, RankTool, LookupTool, SearchTool, FilterTool, MemoryTool)
+    for cls in (SimilarTool, RankTool, LookupTool, SearchTool, FilterTool, SoftFilterTool, MemoryTool)
 )
 
 

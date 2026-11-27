@@ -17,6 +17,24 @@ from .._schema import FILTER_KEYS, ITEM_COLUMNS, ORDER_COLUMNS
 from .compile_filters import _as_float, compile_filters
 from ..retrieval.candidate_trace import record_generation
 
+# Empty-pool relaxation (opt-in via ``relax_on_empty``): when a filter set
+# matches nothing, the LOWEST-priority present constraint is dropped once and
+# the query retried. Order = least to most important; domain and every
+# exclude_* key are never dropped (they encode explicit user intent).
+_RELAX_PRIORITY = (
+    "title_contains",
+    "store",
+    "min_rating_number",
+    "min_rating",
+    "price_max",
+    "price_min",
+    "categories_all",
+    "categories_any",
+)
+_NEVER_RELAX = frozenset({"domain", "exclude_item_ids", "exclude_categories_any",
+                          "exclude_categories_all", "include_missing_price"})
+
+
 class FilterTool(Tool):
     """
     Retrieve candidate items with structured conditions.  Filters are compiled to
@@ -57,9 +75,13 @@ class FilterTool(Tool):
         "applied_filters": "dict  -- normalized filters with validated types",
     }
 
-    def __init__(self, corpus: ItemCorpus, logger: ToolCallLogger | None = None) -> None:
+    def __init__(self, corpus: ItemCorpus, logger: ToolCallLogger | None = None,
+                 relax_on_empty: bool = False) -> None:
         super().__init__(logger)
         self.corpus = corpus
+        # When True and a filter set matches 0 items, the lowest-priority
+        # constraint is dropped once and the query retried (see _RELAX_PRIORITY).
+        self.relax_on_empty = bool(relax_on_empty)
 
     def execute(
         self,
@@ -67,6 +89,7 @@ class FilterTool(Tool):
         order_by: str = "rating_number",
         descending: bool = True,
         limit: int = SQL_DEFAULT_LIMIT,
+        _relaxed: bool = False,
         **kwargs: Any,
     ) -> dict[str, Any]:
         # Validate filters is a dictionary
@@ -218,5 +241,28 @@ class FilterTool(Tool):
         if order_by_effective != order_by:
             out["order_by_effective"] = order_by_effective
             out["order_by_note"] = order_by_note
+
+        # Empty-pool degradation (opt-in): drop the lowest-priority constraint
+        # once and retry, so an over-specific plan still yields candidates.
+        # ``normalized`` only holds filters that actually constrained the query.
+        if self.relax_on_empty and not _relaxed and not rows and filters:
+            drop = next((k for k in _RELAX_PRIORITY if k in normalized), None)
+            if drop is not None:
+                relaxed_filters = {k: v for k, v in filters.items() if k != drop}
+                out = self.execute(
+                    filters=relaxed_filters,
+                    order_by=order_by,
+                    descending=descending,
+                    limit=limit,
+                    _relaxed=True,
+                )
+                out["relaxed"] = True
+                out["relaxed_filter"] = drop
+                relax_note = (
+                    f"filters matched 0 items; '{drop}' was relaxed and the query retried"
+                )
+                out["note"] = f"{out['note']} {relax_note}" if out.get("note") else relax_note
+                return out
+
         probe = sql.rsplit(" ORDER BY ", 1)[0] + " AND items.item_id = ?"
         return record_generation(out, "sql_matches", query=(self.corpus, probe, params))

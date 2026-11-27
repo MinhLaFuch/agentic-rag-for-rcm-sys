@@ -20,6 +20,7 @@ REFLECT_NOTICE = _planner_prompts["reflect_notice"]
 DISTILL_BLOCK = _planner_prompts.get("distilled_spec_block", "")
 USER_HISTORY_BLOCK = _planner_prompts.get("user_history_block", "")
 MEMORY_GUIDANCE = _planner_prompts.get("memory_guidance", "")
+SOFT_FILTER_BLOCK = _planner_prompts.get("soft_filter_block", "")
 
 
 class PlanExecutor:
@@ -130,6 +131,10 @@ class PlanExecutor:
             session_state=session_state,
             memory_guidance=MEMORY_GUIDANCE if "MemoryTool" in self.tools else "",
         )
+        if "SoftFilterTool" in self.tools and SOFT_FILTER_BLOCK:
+            # Appended (not a {placeholder}) so SYSTEM_PROMPT.format callers that
+            # predate the block keep working — same pattern as DISTILL_BLOCK.
+            system = system + "\n" + SOFT_FILTER_BLOCK
         if distill_spec and DISTILL_BLOCK:
             system = system + "\n" + DISTILL_BLOCK.format(
                 spec_json=json.dumps(distill_spec, ensure_ascii=False)
@@ -235,8 +240,8 @@ class PlanExecutor:
                 items = data.get("items", [])
                 shown_items.extend([i.get("item_id") for i in items if isinstance(i, dict) and "item_id" in i])
 
-            # FilterTool/SearchTool/SimilarTool provide candidates
-            if tool_name in ("FilterTool", "SearchTool", "SimilarTool"):
+            # FilterTool/SearchTool/SimilarTool/SoftFilterTool provide candidates
+            if tool_name in ("FilterTool", "SearchTool", "SimilarTool", "SoftFilterTool"):
                 step_candidates = data.get("candidates", [])
                 candidates.extend(step_candidates)
 

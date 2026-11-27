@@ -12,7 +12,7 @@ _SESSION_REF = re.compile(r"^\$S\.(.+)")
 # Union reference: "$union.candidates" = merged candidates of every ok retrieval
 # step that ran before the current one (SearchTool + FilterTool + SimilarTool).
 _UNION_REF = re.compile(r"^\$union\.candidates$")
-_UNION_TOOLS = frozenset({"SearchTool", "FilterTool", "SimilarTool"})
+_UNION_TOOLS = frozenset({"SearchTool", "FilterTool", "SimilarTool", "SoftFilterTool"})
 
 def _resolve_path(value: Any, parts: list[str]) -> Any:
     if not parts:
@@ -381,7 +381,7 @@ def _compute_recommendation_quality(results: list[dict[str, Any]]) -> float:
 
     has_collaborative = "SimilarTool" in used_tools or "MemoryTool" in used_tools
     has_ranking = "RankTool" in used_tools
-    has_retrieval = any(t in used_tools for t in ["SearchTool", "FilterTool", "SimilarTool"])
+    has_retrieval = any(t in used_tools for t in ["SearchTool", "FilterTool", "SimilarTool", "SoftFilterTool"])
 
     if not has_retrieval and not has_ranking:
         return 0.2

@@ -92,6 +92,65 @@ class OpenAICompatibleProvider(LLMProvider):
             model_name=self._model,
         )
 
+    def complete_with_response_format(
+        self,
+        messages: list[LLMMessage],
+        *,
+        response_format: dict,
+        temperature: float = 0.0,
+        max_tokens: int = 512,
+    ) -> LLMResponse:
+        """Like complete(), but sends a raw ``response_format`` dict verbatim.
+
+        Used by callers that need structured-output modes beyond
+        ``{"type": "json_object"}`` (e.g. json_schema strict). Providers that
+        reject the mode raise LLMProviderError; callers own the fallback.
+        """
+        payload: dict = {
+            "model": self._model,
+            "messages": [{"role": m.role, "content": m.content} for m in messages],
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+            "response_format": response_format,
+        }
+
+        headers = {"Content-Type": "application/json"}
+        if self._api_key:
+            headers["Authorization"] = f"Bearer {self._api_key}"
+
+        request = urllib.request.Request(
+            url=f"{self._base_url}/chat/completions",
+            data=json.dumps(payload).encode("utf-8"),
+            headers=headers,
+            method="POST",
+        )
+
+        start = time.monotonic()
+        try:
+            with urllib.request.urlopen(
+                request, timeout=self._timeout_seconds
+            ) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+            raise LLMProviderError(f"LLM request failed: {exc}") from exc
+        latency = time.monotonic() - start
+
+        try:
+            text = body["choices"][0]["message"]["content"]
+        except (KeyError, IndexError) as exc:
+            raise LLMProviderError(f"Unexpected response shape: {body}") from exc
+
+        usage = body.get("usage", {})
+        return LLMResponse(
+            text=text,
+            raw=body,
+            prompt_tokens=usage.get("prompt_tokens"),
+            completion_tokens=usage.get("completion_tokens"),
+            latency_seconds=latency,
+            provider_name=self.provider_name,
+            model_name=self._model,
+        )
+
     def health_check(self) -> bool:
         try:
             self.complete(

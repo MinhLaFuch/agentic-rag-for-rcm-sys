@@ -22,6 +22,48 @@ REQUEST_SCOPES = ("realistic", "oracle", "all")
 _BASE_CONFIG = {"extra": "forbid"}
 
 
+class RerankStageConfig(BaseModel):
+    """LLM rerank stage block inside agent.yaml (package.agents.rerank).
+
+    When enabled and the request kind is in ``kinds``, the agent reranks the
+    retrieved candidate set with one extra LLM call after tool execution and
+    before answer composition. ``model=None`` reuses the planner's provider;
+    a model name builds a dedicated provider from agent/llm.yaml settings.
+    """
+
+    model_config = _BASE_CONFIG
+
+    enabled: bool = Field(default=False, description="Run the LLM rerank stage")
+    kinds: list[str] = Field(
+        default_factory=lambda: ["descriptive", "personalized", "similar"],
+        description="Request kinds eligible for reranking",
+    )
+    candidate_cap: int = Field(default=50, gt=0, description="Max candidates scored per request")
+    model: str | None = Field(default=None, description="Model override; null reuses agent/llm.yaml model")
+    features_chars: int = Field(default=200, gt=0, description="Max chars of item features/description in the prompt")
+    max_tokens: int = Field(default=4000, gt=0, description="Token budget for the rerank completion")
+    temperature: float = Field(default=0.0, ge=0.0, le=2.0, description="Rerank sampling temperature")
+
+
+class SoftFilterConfig(BaseModel):
+    """Soft-constraint retrieval block inside agent.yaml.
+
+    ``enabled`` adds SoftFilterTool (package.tools.retrieval.soft_filter_tool)
+    to the planner toolkit: soft/preference constraints are scored per
+    candidate instead of hard-excluding, so retrieval rarely returns empty.
+    ``relax_on_empty`` makes FilterTool drop its lowest-priority constraint
+    once and retry when a filter set matches 0 items. Both default OFF.
+    """
+
+    model_config = _BASE_CONFIG
+
+    enabled: bool = Field(default=False, description="Expose SoftFilterTool to the planner")
+    relax_on_empty: bool = Field(
+        default=False,
+        description="FilterTool auto-relaxes the lowest-priority constraint once on an empty result",
+    )
+
+
 class AgentConfig(BaseModel):
     """Agent config from configs/agent/agent.yaml."""
 
@@ -34,6 +76,14 @@ class AgentConfig(BaseModel):
     max_tokens: int = Field(gt=0, description="Max tokens per LLM call")
     temperature: float = Field(ge=0.0, le=2.0, description="LLM temperature")
     type1: Type1Config = Field(description="Type1Agent-specific config")
+    rerank_stage: RerankStageConfig = Field(
+        default_factory=RerankStageConfig,
+        description="Optional LLM rerank stage over retrieved candidates (default off)",
+    )
+    soft_filter: SoftFilterConfig = Field(
+        default_factory=SoftFilterConfig,
+        description="Optional soft-constraint retrieval tool + FilterTool empty-pool relaxation (default off)",
+    )
 
     @field_validator("temperature")
     @classmethod
@@ -828,6 +878,10 @@ class PlannerPromptsConfig(BaseModel):
     memory_guidance: str = Field(
         default="",
         description="MemoryTool-specific rules + few-shot examples; injected via {memory_guidance} only when the toolkit actually contains MemoryTool",
+    )
+    soft_filter_block: str = Field(
+        default="",
+        description="Hard-vs-soft constraint guidance; appended to the planner system prompt only when the toolkit actually contains SoftFilterTool (agent.soft_filter.enabled)",
     )
 
 

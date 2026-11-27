@@ -45,6 +45,7 @@ import pandas as pd
 from package.agents import PlanExecutor, Type1Agent, build_tools, Session, validate_tool_names
 from package.agents import extract_recommendations, get_agent_limits, get_session_limits
 from package.agents.distill import make_spec_extractor
+from package.agents.rerank import ItemTextLoader, LLMReranker, apply_llm_rerank, get_rerank_config
 from package.evaluation import (
     AGENTS,
     INFERENCE_AGENTS,
@@ -356,6 +357,8 @@ def run_planner(
     executor: PlanExecutor, request: AgentRequest, agent: str, k: int, *, answerer: Any = None, inference_mode: str | None = None,
     session_enabled: bool = False, user_context: str | None = None,
     context_ids: set[str] | None = None,
+    reranker: LLMReranker | None = None, item_loader: ItemTextLoader | None = None,
+    rerank_kinds: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     """
     One planner trajectory. `answerer(AgentOutcome) -> Answer` (compose_answer bound to the LLM and mode) adds the final answer;
@@ -401,6 +404,23 @@ def run_planner(
 
     # Restore original session (which is None for single-turn evaluation)
     executor.session = original_session
+
+    # Optional LLM rerank stage (agent.rerank_stage, default off): reorders the
+    # recommendation source rows before recommended[] is finalized and before
+    # the answer composer sees the outcome. Kind-gated like user_context.
+    if (
+        reranker is not None and item_loader is not None
+        and request.kind in rerank_kinds and results
+    ):
+        results, rerank_info = apply_llm_rerank(
+            results,
+            {"request_text": request.text, "kind": request.kind,
+             "user_context": user_context, "seed_item_id": request.seed_item_id},
+            reranker=reranker, item_loader=item_loader,
+        )
+        traj["llm_rerank"] = rerank_info
+        if rerank_info.get("applied"):
+            traj["recommended"] = extract_recommendations(results, k)
 
     if answerer is not None:
         outcome = outcome_from_plan_results(request.text, results, question=executor.last_question, plan_error=traj["error"])
@@ -809,6 +829,11 @@ def main() -> None:
     )
     protocol_manifest["dense_retrieval"] = dense_provenance
     protocol_manifest["distill_spec"] = {"enabled": distill_spec}
+    rerank_cfg = get_rerank_config()
+    protocol_manifest["rerank_stage"] = {
+        "enabled": rerank_cfg.enabled, "kinds": list(rerank_cfg.kinds),
+        "candidate_cap": rerank_cfg.candidate_cap, "model": rerank_cfg.model,
+    } if rerank_cfg.enabled else {"enabled": False}
     protocol_manifest["protocol_metrics"] = {
         "modes": protocol_modes,
         "hard": "full_catalog",   # existing recall@k / hit_rate@k score top-k over the whole visible universe
@@ -855,6 +880,32 @@ def main() -> None:
         planner_tools=tools.for_planner(exclude_tools=exclude_tools),
         memory_tools=tools.for_planner_memory(exclude_tools=exclude_tools) if "planner_memory" in agents else None,
     )
+
+    # Optional LLM rerank stage (agent.rerank_stage in agent.yaml, default off).
+    # One extra LLM call per eligible request reorders the retrieved candidate
+    # set before answer composition; failures keep the tool order.
+    reranker: LLMReranker | None = None
+    item_loader: ItemTextLoader | None = None
+    if rerank_cfg.enabled:
+        rerank_llm = llm
+        if rerank_cfg.model and llm is not None:
+            rerank_llm_cfg = dict(load_config("agent/llm"))
+            rerank_llm_cfg["model"] = rerank_cfg.model
+            rerank_llm = build_llm_provider(rerank_llm_cfg)
+        if rerank_llm is None:
+            print("[rerank_stage] enabled but no LLM provider (agents need none) — stage skipped", flush=True)
+        else:
+            reranker = LLMReranker(
+                rerank_llm,
+                candidate_cap=rerank_cfg.candidate_cap,
+                features_chars=rerank_cfg.features_chars,
+                max_tokens=rerank_cfg.max_tokens,
+                temperature=rerank_cfg.temperature,
+                model=rerank_cfg.model,
+            )
+            item_loader = ItemTextLoader(corpus)
+            print(f"[rerank_stage] enabled: kinds={list(rerank_cfg.kinds)} "
+                  f"cap={rerank_cfg.candidate_cap} model={reranker.model}", flush=True)
 
     def answerer(outcome: Any) -> Any:
         return compose_answer(outcome, llm, mode=inference_mode)
@@ -1002,7 +1053,9 @@ def main() -> None:
                             traj = run_planner(runners[agent], request, agent, k, answerer=answerer, inference_mode=inference_mode,
                                                session_enabled=session_enabled,
                                                user_context=history_ctx.get(req_uidx) if hist_ok else None,
-                                               context_ids=history_ids.get(req_uidx) if hist_ok else None)
+                                               context_ids=history_ids.get(req_uidx) if hist_ok else None,
+                                               reranker=reranker, item_loader=item_loader,
+                                               rerank_kinds=rerank_cfg.kinds)
                         else:
                             traj = run_type1(runners["type1"], request, k, answerer=answerer, inference_mode=inference_mode)
                     attach_candidate_trace(traj["steps"], trace)
