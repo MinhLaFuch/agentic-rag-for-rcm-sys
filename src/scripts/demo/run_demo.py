@@ -27,6 +27,7 @@ from package.demo import (
     DemoRequest,
     LiveBackend,
     format_items,
+    format_item_images,
     format_memory,
     format_trace,
     status_badge,
@@ -136,6 +137,12 @@ def build_ui(
                         headers=["Name", "Domain", "Price", "Rating", "Store"],
                         datatype=["str", "str", "str", "str", "str"],
                     )
+                    items_gallery = gr.Gallery(
+                        label="Item images",
+                        columns=5,
+                        height="auto",
+                        object_fit="contain",
+                    )
 
             with gr.TabItem("Memory"):
                 memory_output = gr.Markdown(label="Memory")
@@ -185,12 +192,13 @@ def build_ui(
             inference_mode: str,
             history: list,
             session_key: str,
-        ) -> tuple[str, str, list[list[str]], str, str, list]:
+        ) -> tuple[str, str, list[list[str]], list[tuple[str, str | None]], str, str, list]:
             """Handle submit button click."""
             if not request_text.strip():
                 return (
                     "⚠️ Please enter a request.",
                     "",
+                    [],
                     [],
                     "",
                     "No memory data",
@@ -231,6 +239,7 @@ def build_ui(
 
             # Format items
             items_rows = format_items(result.items)
+            items_images = format_item_images(result.items)
 
             # Format trace
             trace_md = format_trace(result.trace) if result.trace else "No execution trace"
@@ -254,7 +263,7 @@ def build_ui(
             ]
             updated_history = history + [new_row]
 
-            return status_md, result.text, items_rows, trace_md, memory_md, updated_history
+            return status_md, result.text, items_rows, items_images, trace_md, memory_md, updated_history
 
         profile_dropdown.change(
             fn=on_profile_change,
@@ -283,7 +292,7 @@ def build_ui(
         submit_btn.click(
             fn=on_submit,
             inputs=[profile_dropdown, request_input, memory_toggle, multiturn_toggle, reflect_toggle, mode_radio, inference_radio, turn_history_state, session_key_state],
-            outputs=[status_output, text_output, items_table, trace_output, memory_output, turn_history_state],
+            outputs=[status_output, text_output, items_table, items_gallery, trace_output, memory_output, turn_history_state],
         )
 
         # Sync turn_history_state to turn_history display
