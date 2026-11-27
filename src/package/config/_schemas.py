@@ -449,6 +449,11 @@ class CandidateRecallConfig(BaseModel):
     seed_items: int = Field(gt=0, description="Recent items seeding ItemCF")
     query_items: int = Field(gt=0, description="Recent titles joined into semantic query")
     query_modes: list[str] = Field(description="history | category_oracle query modes")
+    protocol_metrics: list[str] = Field(
+        default_factory=list,
+        description="Soft pool-conditional recall modes "
+        "(category_coarse | category_fine_min100 | category_history_coarse | full_catalog)",
+    )
     metadata_policy: str = Field(description="Metadata masking policy")
     query_normalization: str = Field(description="Query preprocessing mode")
     use_prebuilt_corpus: bool = Field(description="Load prebuilt corpus instead of building in RAM")

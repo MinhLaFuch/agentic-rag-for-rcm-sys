@@ -385,6 +385,16 @@ can't express the request.
    changes), optional scorer refit, embedding-based category completion
    (parked — prior A/B negative, F3 check shows uncategorized items reach
    recommendations at baseline rate).
+7. **Metric protocol direction (decided 2026-11-27, deferred)**: full-catalog
+   stays the honesty anchor; category pools are diagnostics, not primary.
+   Planned later: (a) promote `category_history_coarse` toward primary —
+   only deployable pool mode, but `targets_in_pool`≈0.2 needs a coverage
+   caveat; (b) fix coverage with query-implied pools (union of
+   history-category + categories the request/FilterTool actually narrows
+   to). Oracle modes (`category_coarse`, `category_fine_min100`) stay
+   diagnostic-only — pools built from the target's own category leak the
+   answer. Wiring done: `run_agent_eval.py` + `candidate_recall.py`
+   (`protocol_metrics` config/CLI), verified on candidate_recall exp_005.
 
 ## 7. Conventions & constraints
 

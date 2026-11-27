@@ -34,6 +34,7 @@ import argparse
 import hashlib
 import json
 import time
+from collections import Counter
 from itertools import islice
 from pathlib import Path
 
@@ -63,6 +64,8 @@ from package.recommenders.shared import item_knn_data_hash
 from package.utils import ensure_utf8_stdout
 from package.corpus.apply_metadata_policy import apply_metadata_policy
 from package.evaluation.recommender.core.evaluation_protocol import evaluation_protocol
+from package.evaluation.protocols import ProtocolContext
+from package.evaluation.protocols.context import POOL_MODES
 from package.evaluation.recommender.analysis.cohort_policy_for_paths import cohort_policy_for_paths
 from package.evaluation.recommender.analysis.build_core_model import build_core_model
 from package.evaluation.recommender.utils.normalize_query_text import normalize_query_text
@@ -166,6 +169,8 @@ def main() -> None:
                     help="Override số user lấy mẫu mỗi segment")
     ap.add_argument("--query-mode", action="append", choices=["history", "category_oracle"], default=None,
                     help="Chế độ truy vấn (lặp lại được, vd --query-mode history --query-mode category_oracle)")
+    ap.add_argument("--protocol-metrics", action="append", choices=list(POOL_MODES), default=None,
+                    help="Soft pool-conditional recall modes (lặp lại được); mặc định từ candidate_recall.protocol_metrics")
     ap.add_argument("--metadata-policy", choices=["historical_static_catalog", "snapshot", "no_filter"], default=None)
     ap.add_argument("--retrieval", choices=["bm25", "hybrid"], default="bm25")
     ap.add_argument("--allow-missing-corpus-sources", action="store_true")
@@ -198,6 +203,10 @@ def main() -> None:
     allowed_query_modes = {"history", "category_oracle"}
     if not query_modes or set(query_modes) - allowed_query_modes:
         raise SystemExit(f"candidate_recall.query_modes must contain values from {sorted(allowed_query_modes)}")
+    protocol_modes = [str(m) for m in args.protocol_metrics] if args.protocol_metrics else [str(m) for m in (cfg.get("protocol_metrics") or [])]
+    unknown_modes = [m for m in protocol_modes if m not in POOL_MODES]
+    if unknown_modes:
+        raise SystemExit(f"candidate_recall.protocol_metrics has unknown modes {unknown_modes}; expected subset of {POOL_MODES}")
     if seed_items <= 0 or query_items <= 0 or neighbors <= 0 or per_segment <= 0:
         raise SystemExit("seed_items, query_items, neighbors, per_segment must be positive")
     metadata_policy_name = args.metadata_policy or str(cfg["metadata_policy"])
@@ -267,6 +276,7 @@ def main() -> None:
         cohort_policy=cohort_policy_for_paths(data_paths))
 
     protocol_manifest["query_normalization"] = query_normalization
+    protocol_manifest["protocol_metrics"] = {"modes": protocol_modes}
 
     embedding_provenance = None
     vector_store = query_encoder = None
@@ -320,6 +330,24 @@ def main() -> None:
     popularity = knn.scores if hasattr(knn, "_evaluation_fit_provenance") else np.asarray(fit_matrix.sum(axis=0)).ravel()
     pop_order = np.argsort(-popularity, kind="stable").tolist()
     fit_item_seen = np.asarray(fit_matrix.sum(axis=0)).ravel() > 0
+
+    # ---- optional soft protocol metrics (category-constrained pools) ----
+    # Same semantics as run_agent_eval._soft_protocol_metrics: the hard
+    # recall/hit columns score candidates against the full catalog; each
+    # enabled mode re-scores them against only the targets inside the pool.
+    protocol_ctx = None
+    if protocol_modes:
+        if data_paths.corpus_path.exists():
+            protocol_ctx = ProtocolContext(
+                item2id=item2id,
+                corpus_db=data_paths.corpus_path,
+                fit_df=fit_df,
+                as_of=int(target_df["timestamp"].min()),
+                users=sampled_users,
+            )
+            print(f"Protocol metrics enabled: {protocol_modes} ({len(sampled_users)} sampled users)", flush=True)
+        else:
+            print("WARNING: protocol_metrics requested but corpus sqlite is missing; skipping", flush=True)
 
     if args.matrix_config or args.matrix_from:
         if args.eval_on == 'test':
@@ -419,9 +447,22 @@ def main() -> None:
             source_latencies = {s: [] for s in base_latency_sources}
             merge_latencies = {s: {n: [] for n in budgets} for s in (("union_rr", "union_all", "union_hybrid_rr", "union_hybrid_all") if has_hybrid else ("union_rr", "union_all"))}
             size_union, no_query = [], 0
+            pool_in_targets: dict[int, dict[str, set[int] | None]] = {}
+            pool_resolutions = {pm: Counter() for pm in protocol_modes}
             for u in users:
                 targets, seen = target_by_user[u], seen_of[u]
                 target_sets.append(targets)
+                if protocol_ctx is not None:
+                    pool_in_targets[u] = {}
+                    t_list = sorted(targets)
+                    for pm in protocol_modes:
+                        try:
+                            sel = protocol_ctx.select_pool(u, t_list, pm)
+                            _, pool_rank_of = protocol_ctx.sorted_pool(sel.key, sel.members)
+                            pool_in_targets[u][pm] = {t for t in targets if t in pool_rank_of}
+                            pool_resolutions[pm][sel.resolution] += 1
+                        except Exception:
+                            pool_in_targets[u][pm] = None
                 started = time.perf_counter()
                 popularity_candidates = pop_order[: ask_limit(u)]
                 source_latencies["popularity"].append(time.perf_counter() - started)
@@ -479,6 +520,36 @@ def main() -> None:
                 source: {str(n): latency_summary(merge_latencies[source][n]) for n in budgets}
                 for source in merge_latencies
             })
+            soft_metrics = {}
+            if protocol_ctx is not None:
+                for pm in protocol_modes:
+                    per_source = {}
+                    for s in active_sources:
+                        per_n = {}
+                        for n in budgets:
+                            recalls, hits = [], []
+                            for i, u in enumerate(users):
+                                in_pool = (pool_in_targets.get(u) or {}).get(pm)
+                                if not in_pool:
+                                    continue
+                                h = len(set(predictions[s][n][i]) & in_pool)
+                                recalls.append(h / len(in_pool))
+                                hits.append(h > 0)
+                            per_n[str(n)] = {
+                                "recall": float(np.mean(recalls)) if recalls else None,
+                                "hit_rate": float(np.mean(hits)) if hits else None,
+                                "n_users": len(recalls),
+                            }
+                        per_source[s] = per_n
+                    pool_coverage = [
+                        len((pool_in_targets.get(u) or {}).get(pm) or set()) / len(target_by_user[u])
+                        for u in users if target_by_user[u]
+                    ]
+                    soft_metrics[pm] = {
+                        "per_source": per_source,
+                        "targets_in_pool_rate": float(np.mean(pool_coverage)) if pool_coverage else None,
+                        "resolution_counts": dict(pool_resolutions[pm]),
+                    }
             metrics[mode][seg] = {
                 "users": len(users),
                 "users_without_any_query_or_history": no_query,
@@ -489,6 +560,7 @@ def main() -> None:
                 "candidate_metrics": source_metrics,
                 "item_familiarity_metrics": item_metrics,
                 "latency": latency_metrics,
+                "protocol_metrics": soft_metrics,
                 # Keep the original metric locations so existing comparison code can still read old experiments.
                 **{
                     source: {
@@ -510,6 +582,16 @@ def main() -> None:
                     f"size={m['candidate_metrics'][s][str(n)]['mean_candidate_set_size'] or 0:.1f}"
                     for n in budgets
                 ))
+            for pm, pm_out in soft_metrics.items():
+                print(f"   [{pm}] targets_in_pool={(pm_out['targets_in_pool_rate'] or 0):.2f} "
+                      f"resolutions={pm_out['resolution_counts']}")
+                for s in ("union_rr", "union_all"):
+                    if s in pm_out["per_source"]:
+                        print("   " + (pm + "/" + s).ljust(40) + "  ".join(
+                            f"recall@{n}={pm_out['per_source'][s][str(n)]['recall'] or 0:.3f} "
+                            f"hit@{n}={pm_out['per_source'][s][str(n)]['hit_rate'] or 0:.3f}"
+                            for n in budgets
+                        ))
 
     metadata_source_records = {
         domain: {
@@ -526,7 +608,8 @@ def main() -> None:
                 "audit_profile": tag_manifest.get("audit_profile"),
                 "union_sources": {"baseline": ["popularity", "item_cf", "semantic"], "hybrid": ["popularity", "item_cf", "hybrid"] if has_hybrid else []},
                 "manifest_status": tag_manifest["status"], "manifest_sha256": tag_manifest["manifest_sha256"],
-                "protocol": protocol_manifest, "budgets": budgets, "per_segment": per_segment, "seed_items": seed_items,
+                "protocol": protocol_manifest, "protocol_metrics": {"modes": protocol_modes},
+                "budgets": budgets, "per_segment": per_segment, "seed_items": seed_items,
                 "query_items": query_items, "neighbors": neighbors, "query_modes": query_modes,
                 "evaluation_protocol": {mode: ("oracle_upper_bound" if mode == "category_oracle" else "realistic_offline_proxy") for mode in query_modes},
                 "sampled_user_ids": sampled, "sparse_max": sparse_max,

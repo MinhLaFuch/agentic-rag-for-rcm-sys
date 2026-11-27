@@ -1088,10 +1088,14 @@ def main() -> None:
         rows.append(row)
     summary = summarize(rows)
     columns = [c.format(k=k) for c in SUMMARY_COLUMNS]
+    soft_columns = [
+        c for pm in protocol_modes
+        for c in (f"{pm}_recall@{k}", f"{pm}_hit_rate@{k}", f"{pm}_targets_in_pool")
+    ]
     for agent, per_kind in summary.items():
         for kind, per_segment_stats in per_kind.items():
             stats = per_segment_stats["all"]
-            shown = "  ".join(f"{c}={stats[c]:.3f}" for c in columns if c in stats)
+            shown = "  ".join(f"{c}={stats[c]:.3f}" for c in columns + soft_columns if c in stats)
             print(f"{agent:<14} {kind:<13} n={stats['n']:<4} {shown}")
 
     metadata_source_records = {
