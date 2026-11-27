@@ -174,6 +174,21 @@ class ProtocolContext:
             k: np.array(v, dtype=np.int64) for k, v in domain_buckets.items()
         }
         self._loaded = True
+        self._update_pop_cdf()
+
+    def _update_pop_cdf(self) -> None:
+        """Build the universe popularity CDF once both pop and universe exist.
+
+        ``_load_popularity`` may run before ``_load_corpus`` (e.g. via
+        ``ensure_users`` in ``__init__``); without this the CDF would stay
+        None forever and ``draw_popneg`` would silently degrade to uniform.
+        """
+        if self._pop_cdf is not None or self._pop is None or self._univ_idx is None:
+            return
+        w = self._pop[self._univ_idx].astype(np.float64)
+        w_sum = float(w.sum())
+        if w_sum > 0:
+            self._pop_cdf = np.cumsum(w) / w_sum
 
     def _load_popularity(self) -> None:
         if self._pop is not None:
@@ -185,13 +200,7 @@ class ProtocolContext:
         vc = self._fit["item_idx"].value_counts()
         pop[vc.index.to_numpy()] = vc.to_numpy()
         self._pop = pop
-        w = pop[self._univ_idx].astype(np.float64) if self._univ_idx is not None else None
-        w_sum = float(w.sum()) if w is not None else 0.0
-        self._pop_cdf = (
-            np.cumsum(w) / w_sum
-            if w is not None and w_sum > 0
-            else None
-        )
+        self._update_pop_cdf()
 
     # ------------------------------------------------------------------ #
     # public accessors
@@ -419,6 +428,7 @@ class ProtocolContext:
         self, n: int, rng: np.random.Generator, exclude: set[int] | None = None
     ) -> np.ndarray:
         self._load_popularity()
+        self._update_pop_cdf()
         if self._pop_cdf is None:
             return self.draw_uniform(n, rng, exclude=exclude)
         univ = self._univ_idx  # type: ignore[assignment]

@@ -368,6 +368,30 @@ can't express the request.
    ("user", "electronics") matching review boilerplate, not product
    signal. Enrichment question fully closed — do not pursue further
    for this eval. verified_purchase/helpful_vote stay speculative.
+   **2026-11-27 re-probes (post catalog-v3 merge `8d6c2dc`) — still
+   closed, now on both retrieval channels:**
+   - Dense, fair retest (`semantic_enrichment_probe_v2.py/.json`,
+     bge-m3 multilingual + raw VI queries, 191 missed descriptive
+     targets, concat vs field-weighted α vs desc200): concat −0.0066,
+     weighted fusion negative at every α, desc200 neutral. Structural
+     finding: 114/191 misses had EMPTY candidate pools — upstream
+     retrieval failure, doc content can't fix it.
+   - FTS/BM25 (`investigations/lexical_probe/`, probe_fts.sqlite +
+     results.json, 2.64M items, top-1500): adding `features` to FTS5
+     HURTS — recall@200 drops .639→.529 (bench_en), .126→.105
+     (dict_en); paired 55% worse vs 35.6% better. `brand`-only ≈
+     neutral. Long bullet lists dilute bm25 precision. **Action for
+     corpus rebuild: keep `features`/`brand`/`release_date` as items
+     columns but EXCLUDE `features` (and description) from
+     FTS_TABLE_SCHEMA/FTS_POPULATE_SQL in package/corpus/_sql.py.**
+   - Planner visibility (`target_presence_exp5.py/.json`): 95.8% of
+     missed targets never appeared in ANY tool output; ~125/191
+     missed descriptive plans had no RankTool (raw popularity order).
+     Planner is plan-first single-shot — it never sees item text at
+     all; only the post-hoc answer composer does, post-selection.
+     ⇒ No doc-enrichment variant can reach the planner; the only
+     surviving direction is an LLM rerank stage over real candidate
+     pools (see sampled-pool eval for literature-comparable numbers).
    Report:
    `docs/investigations/amazon_source_compare/REPORT.md`.
 5. **Exclusion SQL timeouts — ROOT-CAUSED + FIXED 2026-11-25**

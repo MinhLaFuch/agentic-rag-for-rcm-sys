@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from bisect import bisect_left
 from collections import Counter
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 
 import numpy as np
 
@@ -114,6 +114,64 @@ def evaluate_sampled_pools(
             for b in rows_by_seed:
                 rows_by_seed[b].append(seed_rows[b])
         results[name] = {b: aggregate_seed_rows(v) for b, v in rows_by_seed.items()}
+    return results
+
+
+def evaluate_sampled_pools_rankers(
+    ctx: ProtocolContext,
+    cases: Sequence[Mapping],
+    rankers: Mapping[str, Callable[..., Sequence[int]]],
+    *,
+    seeds: Sequence[int] = DEFAULT_SEEDS,
+    ks: Sequence[int] = DEFAULT_KS,
+    positions_sink: dict[str, list] | None = None,
+) -> dict:
+    """Literature sampled pools scored by arbitrary per-pool rankers.
+
+    Each ranker is ``fn(ctx, case, pool) -> positions`` returning the 0-based
+    rank of every target (``case["targets"]``, ``case["user_idx"]``,
+    ``case["request_id"]``) inside ``pool`` (``len(pool)`` = miss, matching
+    the baseline convention of worst-rank misses). Pool draws use the same
+    seeds and call order as :func:`evaluate_sampled_pools`, so results are
+    directly comparable to the random/popularity/same_category references.
+
+    ``positions_sink`` (optional) collects ``(spec_name, seed, positions)`` per
+    ranker for downstream coverage analysis.
+    """
+    ctx.warm()
+    target_cats = _target_cats(ctx, cases)
+    results: dict = {}
+    for name, pool_size, variant in SAMPLED_POOL_SPECS:
+        ks_eff = tuple(k for k in ks if k <= pool_size)
+        rows_by_seed = {r: [] for r in rankers}
+        for seed in seeds:
+            rng = np.random.default_rng(1000 + seed)
+            seed_rows = {r: [] for r in rankers}
+            for c in cases:
+                targets = [int(t) for t in c["targets"]]
+                m = len(targets)
+                u_hist = ctx.history_items(int(c["user_idx"]))
+                exclude = u_hist | set(targets)
+                n_neg = max(0, pool_size - m)
+                if variant == "catneg":
+                    neg = ctx.draw_catneg(targets, target_cats, n_neg, rng, exclude)
+                elif variant == "popneg":
+                    neg = ctx.draw_popneg(n_neg, rng, exclude=exclude)
+                else:
+                    neg = ctx.draw_uniform(n_neg, rng, exclude=exclude)
+                pool = np.concatenate([np.array(targets, dtype=np.int64), neg])
+                # Keep the rng stream in lock-step with evaluate_sampled_pools,
+                # which draws a permutation per case for its random baseline —
+                # this makes the sampled pools bit-identical across both runs.
+                rng.permutation(len(pool))
+                for rname, fn in rankers.items():
+                    pos = [int(p) for p in fn(ctx, c, pool)]
+                    if positions_sink is not None:
+                        positions_sink.setdefault(rname, []).append((name, seed, pos))
+                    seed_rows[rname].append(metrics_from_positions(pos, ks_eff))
+            for r in rows_by_seed:
+                rows_by_seed[r].append(seed_rows[r])
+        results[name] = {r: aggregate_seed_rows(v) for r, v in rows_by_seed.items()}
     return results
 
 

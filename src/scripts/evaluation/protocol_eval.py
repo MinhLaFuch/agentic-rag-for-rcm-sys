@@ -20,7 +20,12 @@ from package.data.manifest import verify_tag_manifest
 from package.data.mapping import load_mappings
 from package.data.split import load_splits
 from package.evaluation.protocols import ProtocolContext
-from package.evaluation.protocols.context import DEFAULT_KS, DEFAULT_SEEDS, POOL_MODES
+from package.evaluation.protocols.context import (
+    DEFAULT_KS,
+    DEFAULT_SEEDS,
+    POOL_MODES,
+    SAMPLED_POOL_SPECS,
+)
 from package.evaluation.protocols.evaluate import evaluate_all_protocols
 from package.evaluation.recommender.config import select_fit_target
 from package.evaluation.recommender.experiment import next_experiment_dir, save_experiment
@@ -91,13 +96,12 @@ def main() -> None:
     print(f"universe: {ctx.universe_size:,} visible items "
           f"({ctx.num_items:,} mapped)", flush=True)
 
+    sampled_names = {name for name, _, _ in SAMPLED_POOL_SPECS}
+    all_names = set(POOL_MODES) | sampled_names
     wanted = set(args.protocols) if args.protocols else None
-    include_sampled = not args.no_sampled_pools
-    if wanted is not None:
-        sampled_names = {"pool10_uniform", "pool20_uniform", "pool100_uniform",
-                         "pool10_popneg", "pool100_popneg", "pool10_catneg", "pool100_catneg"}
-        include_sampled = bool(wanted & sampled_names) and not args.no_sampled_pools
-        keep_modes = wanted & set(POOL_MODES)
+    if wanted is not None and "all" in wanted:
+        wanted = set(all_names)
+    include_sampled = (wanted is None or bool(wanted & sampled_names)) and not args.no_sampled_pools
 
     results = evaluate_all_protocols(
         ctx, cases,
@@ -106,8 +110,7 @@ def main() -> None:
         include_sampled_pools=include_sampled,
     )
     if wanted is not None:
-        results = {k: v for k, v in results.items()
-                   if k in wanted or (k in POOL_MODES and k in keep_modes) or k in wanted}
+        results = {k: v for k, v in results.items() if k in wanted}
 
     meta = {
         "as_of": as_of,
