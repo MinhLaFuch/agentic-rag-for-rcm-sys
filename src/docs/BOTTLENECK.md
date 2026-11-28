@@ -547,15 +547,21 @@ evidence per item in §3 ledger and §6.
   Workaround: run evals sequentially near completion, or stream/hash
   user2id lazily. Also: `--resume` is invalidated by ANY source change —
   `_source_fingerprint()` hashes all of package/+scripts/+configs.
-- **`constrained` kind coverage hole** — RESOLVED 2026-02: price was
-  NULL-masked with the behavioral aggregates, but it is merchant-catalog
-  metadata (same class as title/store, already shown unverified) with no
-  causal reconstruction; only `average_rating`/`rating_number` genuinely
-  leak future interactions. New `price_visible` policy masks just those
-  two (causal `item_popularity`/`item_rating` proxies still apply);
-  capability arm `price_visible/exp_1` in flight. InteRecAgent precedent:
-  price is an ordinary queryable catalog column there — their eval has
-  no temporal protocol so leakage never arose.
+- **`constrained` kind coverage hole** — RESOLVED + MEASURED 2026-02:
+  price was NULL-masked with the behavioral aggregates, but it is
+  merchant-catalog metadata (same class as title/store, already shown
+  unverified) with no causal reconstruction; only `average_rating`/
+  `rating_number` genuinely leak future interactions. New `price_visible`
+  policy masks just those two (causal `item_popularity`/`item_rating`
+  proxies still apply). First-ever constrained arm `price_visible/exp_1`
+  (n=40, repair OFF snapshot): **task_success 0.925,
+  constraint_satisfaction 0.925** — the agent handles `price_max`
+  correctly when the field exists. Caveat: descriptive read 0.423 on this
+  arm (repair OFF, pre-flip config) vs 0.480 same-config baseline —
+  within run noise but worth watching whether visible price perturbs
+  FilterTool ordering. InteRecAgent precedent: price is an ordinary
+  queryable catalog column there — their eval has no temporal protocol
+  so leakage never arose.
 
 ### 7.4 The one-line summary
 
