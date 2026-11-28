@@ -38,7 +38,7 @@ r@10 = 0.0077 on 50k validation users; low exact-target recall there may be
 | 2 | Intrinsic next-item unpredictability | popularity r@10 = 0.0077 (F10 baselines) | research-level, no quick fix |
 | 3 | Catalog eligibility | `first_seen` proxy hides ~17–24% of targets at pool stage | data ceiling; ~7pp vs availability-date protocol (q13d). **`details["Date First Available"]` exists in raw meta (93.6% VG coverage) and is causal-safe — pipeline currently drops it** (see amazon_source_compare) |
 | 4 | Retrieval mechanics | given weak queries, EN-BM25+dense near achievable; VI stack is demo-path only | mostly exhausted |
-| 5 | Ranking/scoring | all 3 learned variants fail live A/B; baseline best measured | closed pending new evidence |
+| 5 | Ranking/scoring | all 3 learned variants fail live A/B; LLM rerank stage negative on both pool + trajectory evals; baseline best measured | **closed** — no ranking-side fix found |
 
 Stage funnel (campaign_005 exp_5): 72.5% of targets die at `retrieve`,
 17% at `pool` (temporal-hidden), **zero reach `rank_input`**.
@@ -60,6 +60,8 @@ Stage funnel (campaign_005 exp_5): 72.5% of targets die at `retrieve`,
 | Q9 causal `average_rating` proxy | — | implemented; price/rating_number correctly stay fail-loud |
 | Prompt fix (`categories_exclude` bogus example → `exclude_item_ids`) | exp_2_baseline | preventative — invented-key rate was already 0; exp_2 rerun complete |
 | **distill_spec (Phase 5, this branch)** | prompt_fix exp_2 | **net positive** — see §5 |
+| LLM rerank stage (`a695964`, flag OFF) | pool eval exp_001 + rerank_descriptive exp_1 | **negative both** — loses to itemknn/popularity on sampled pools; 20W/18L noise on real descriptive trajectories — §6.4 |
+| user_history_context (kind-gated personalized/similar) | v3_baseline exp_1 | **PENDING** — exp_4 crashed ~95% on v2; v3 A/B running |
 
 ## 4. Investigation Q&A digest (Q1–Q23 + E-Q1–E-Q11)
 
@@ -392,6 +394,28 @@ can't express the request.
      ⇒ No doc-enrichment variant can reach the planner; the only
      surviving direction is an LLM rerank stage over real candidate
      pools (see sampled-pool eval for literature-comparable numbers).
+   **LLM rerank stage — IMPLEMENTED then CLOSED NEGATIVE 2026-11-28**
+   (`a695964`, flag-gated OFF by default): `package/agents/rerank/`
+   reorders real retrieved candidates (kind-gated, candidate_cap,
+   gpt-5.5, sees title/brand/store/category/price/rating/features≤200ch
+   + prior_score) plus SoftFilterTool/relax_on_empty for the retrieve
+   death. Two evals, both negative:
+   - Sampled-pool floor check (`rerank_eval/exp_001`, gpt-5.5, 1160
+     pools, v3 corpus): llm_rerank loses to itemknn/popularity on
+     nearly every spec/metric (pool10_uniform HR@1 0.285 vs itemknn
+     0.349; pool100_uniform 0.047 vs 0.086); only marginal pool100_catneg
+     HR@1 edge within noise. Diagnosis: next-item pools give the LLM no
+     query signal and no CF/popularity behavioral data — text plausibility
+     can't replace collaboration.
+   - Production-path A/B (`rerank_descriptive/exp_1`, same 86
+     descriptive requests as descriptive_kind/exp_5 subset, v3 corpus):
+     task_success 0.372 vs 0.349 baseline but discordant 20W/18L
+     (McNemar p≈0.87 — noise); hit_rate@10 3→0 hits; n_steps +0.29;
+     cost +~$0.025/req. No measurable benefit even on descriptive,
+     its home turf.
+   ⇒ `agent.rerank_stage.enabled` stays **OFF**; reported as a negative
+   result. SoftFilterTool/relax_on_empty remain available flag-gated
+   (untested in isolation — separate question from rerank).
    Report:
    `docs/investigations/amazon_source_compare/REPORT.md`.
 5. **Exclusion SQL timeouts — ROOT-CAUSED + FIXED 2026-11-25**
