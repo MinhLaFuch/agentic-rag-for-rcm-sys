@@ -203,6 +203,10 @@ class AgentEvalConfig(BaseModel):
         default=False,
         description="Pre-planner query distillation: one extractor LLM call per request, spec JSON injected into the planner system prompt",
     )
+    spec_category_repair: bool = Field(
+        default=False,
+        description="Second-pass LLM repair of distiller category labels that fail catalog verification (maps VI/paraphrased labels to real catalog categories); requires distill_spec",
+    )
     availability_dates: bool = Field(
         default=False,
         description="Use details['Date First Available'] (item_availability.parquet cạnh corpus) as an additional causal visibility source alongside first_seen_ts",

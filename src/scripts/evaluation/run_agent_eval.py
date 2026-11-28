@@ -644,6 +644,7 @@ def main() -> None:
     # resume_identity via _resume_agent_config.
     exclude_tools = validate_tool_names(cfg.get("exclude_tools") or [])
     distill_spec = bool(cfg.get("distill_spec"))
+    spec_category_repair = bool(cfg.get("spec_category_repair")) and distill_spec
     # Soft protocol metrics (category-constrained pools); each mode adds
     # <mode>_recall@k / <mode>_hit_rate@k columns scored within the pool.
     protocol_modes = [str(m) for m in (cfg.get("protocol_metrics") or [])]
@@ -913,7 +914,9 @@ def main() -> None:
         # This prevents cross-request contamination of shown_items/candidates/constraints.
         planner_tool_list = tools.for_planner(exclude_tools=exclude_tools)
         planner_memory_tool_list = tools.for_planner_memory(exclude_tools=exclude_tools)
-        spec_extractor = make_spec_extractor(llm, corpus=corpus) if distill_spec else None
+        spec_extractor = (make_spec_extractor(llm, corpus=corpus,
+                                              repair_categories=spec_category_repair)
+                          if distill_spec else None)
         runners["planner"] = PlanExecutor(llm, planner_tool_list, reflect_rounds=reflect_rounds, session=None,
                                           spec_extractor=spec_extractor)
         runners["planner_memory"] = PlanExecutor(llm, planner_memory_tool_list, reflect_rounds=reflect_rounds, session=None,
