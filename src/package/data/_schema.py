@@ -26,5 +26,5 @@ SCHEMA_HINT = (
     "brand TEXT, release_date TEXT, price REAL NULL, average_rating REAL, rating_number REAL, main_category TEXT, "
     "features TEXT); "
     "item_categories(item_id TEXT, category TEXT)  -- multi-label, one row per (item, category); "
-    "items_fts(title, store, brand, main_category, categories, features)  -- FTS5 table for full-text search"
+    "items_fts(title, store, brand, main_category, categories)  -- FTS5 table for full-text search"
 )
