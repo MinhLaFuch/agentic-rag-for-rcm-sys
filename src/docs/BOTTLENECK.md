@@ -490,7 +490,7 @@ evidence per item in §3 ledger and §6.
 | **CF substitution** (ItemKNN/BPR-MF/popularity as agent ranker) | popularity r@10 0.0077 ceiling; agent path adds nothing | F10 baselines |
 | **VI→EN query translator (planner path)** | planner queries already ~96% English; neutral | VI audit |
 | **Planner query replay / bigger budget** | 5/464 request-runs gain targets — not the bottleneck | ledger §3 |
-| **LLM rerank stage** | loses to itemknn/popularity on 1160 sampled pools AND noise-level (20W/18L) on real descriptive trajectories; +$0.025/req | `rerank_eval/exp_001`, `rerank_descriptive/exp_1` |
+| **LLM rerank stage** | loses to itemknn/popularity on 1160 sampled pools AND noise-level (20W/18L) on real descriptive trajectories; +$0.025/req | `rerank_eval/exp_001`, `rerank_descriptive/exp_1` + `investigations/rerank_diagnose_{v2,listwise,profile}/` (3 interface variants, all lose) + `investigations/rerank_diagnose_dense/` (dense-history slice: deficit halves but CF improves equally) |
 | **user_history_context** | personalized recall@10 0.013→0, zero discordant wins anywhere; plan-first planner can't use raw titles | `user_history/exp_5` vs `v3_baseline/exp_1` |
 | **Dense retrieval leg (runtime)** | hybrid/dense did not beat BM25 (recall@100 warm 0.008 vs 0.010) → kept opt-in OFF | `candidate_recall/exp_002` |
 | **Title ad-stuffing cleaning** | promo tokens 0.03% of titles; <1% safely-cleanable; high collateral risk | DECIDED SKIP §6.4 |
@@ -499,9 +499,10 @@ evidence per item in §3 ledger and §6.
 
 | item | state |
 |---|---|
-| `agent.rerank_stage` | OFF — negative on both evals (§6.4); code retained for reproducibility |
+| `agent.rerank_stage` | OFF — negative on both evals (§6.4); dense-history slice halves the deficit but CF improves equally (`rerank_diagnose_dense`); code retained for reproducibility |
 | `agent.soft_filter` + `relax_on_empty` | OFF — bundled with rerank arm, never A/B'd in isolation; only remaining cheap arm if wanted |
 | `agent_eval.user_history_context` | OFF — negative (§6.2) |
+| `agent_eval.spec_category_repair` | IN FLIGHT — flag-gated LLM repair of hallucinated `category_leaf` labels (VI→EN catalog mapping); default OFF pending A/B `spec_repair/exp_{1,2}` on corrected descriptive queries |
 | `multi_turn` eval | disabled in all arms |
 | dense retrieval (`dense_retrieval.yaml`) | opt-in, OFF at runtime |
 | VI translator (`vi_translate_llm`) | demo-path only |
@@ -528,6 +529,17 @@ evidence per item in §3 ledger and §6.
 - **Commit/PR scope (Q21/Q22)** — WIP commits now landed through
   `261e6ab`; `stash@{0}` untouched per constraint; final PR/merge is a
   user decision (branches are never pushed/merged by agents).
+- **reflect_rounds>0** — every arm ran reflect_rounds=0; self-correction
+  loop never A/B'd (arm prep in
+  `experiments/agent_eval/reflect_rounds_exp_1_overlay.yaml`).
+- **planner_memory / MemoryTool, LLM answer composer
+  (inference.mode=llm), model/temperature sensitivity** — harness paths
+  exist, never evaluated as arms.
+- **descriptive_queries index-space bug** — FIXED 2026-02: stale pre-v3
+  `item_idx` silently corrupted all descriptive targets; rebuilt via
+  `investigations/retrieval_benchmark/rebuild_descriptive_queries.py`
+  (stable Domain::ASIN keying); clean re-run in flight via spec_repair
+  arms.
 
 ### 7.4 The one-line summary
 
