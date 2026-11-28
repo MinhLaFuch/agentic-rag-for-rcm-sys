@@ -61,7 +61,7 @@ Stage funnel (campaign_005 exp_5): 72.5% of targets die at `retrieve`,
 | Prompt fix (`categories_exclude` bogus example → `exclude_item_ids`) | exp_2_baseline | preventative — invented-key rate was already 0; exp_2 rerun complete |
 | **distill_spec (Phase 5, this branch)** | prompt_fix exp_2 | **net positive** — see §5 |
 | LLM rerank stage (`a695964`, flag OFF) | pool eval exp_001 + rerank_descriptive exp_1 | **negative both** — loses to itemknn/popularity on sampled pools; 20W/18L noise on real descriptive trajectories — §6.4 |
-| user_history_context (kind-gated personalized/similar) | v3_baseline exp_1 | **PENDING** — exp_4 crashed ~95% on v2; v3 A/B running |
+| user_history_context (kind-gated personalized/similar) | v3_baseline exp_1 vs user_history exp_5 (238 req, v3) | **negative** — personalized hit/recall@10 0.013→0, answer_ok −1, zero wins anywhere; similar flat 0.85=0.85; flag stays OFF — §6.2 |
 
 ## 4. Investigation Q&A digest (Q1–Q23 + E-Q1–E-Q11)
 
@@ -311,8 +311,12 @@ can't express the request.
    (330/348 trajectories written to `user_history_run4_trajectories.jsonl`,
    all valid JSON; process died silently — stderr.log empty, stdout.log
    buffered tail at [273/348], no metrics.json/scored.jsonl/report.md;
-   no run_agent_eval process alive ~19h later). No verdict; needs re-run
-   (check for resume support) before any default-ON decision.**
+   no run_agent_eval process alive ~19h later). Re-run DONE on corpus v3
+   (`user_history/exp_5` vs `v3_baseline/exp_1`, 238 req): NEGATIVE —
+   personalized hit/recall@10 0.013→0.000, answer_status_ok −1, zero
+   discordant wins on any kind; similar flat (0.85 both). Mechanism:
+   plan-first single-shot planner can't act on raw history titles.
+   `agent_eval.user_history_context` stays OFF — see §3 ledger.**
 2. **distill_spec flag-default — DECIDED 2026-11-25: ON** — exp_4 met all
    pre-staged criteria (unanswerable 1.00 ≥0.33, cold_text 0.95 ≥0.95, no
    kind regression >10pp); `agent_eval.distill_spec: true` committed.
