@@ -502,7 +502,7 @@ evidence per item in §3 ledger and §6.
 | `agent.rerank_stage` | OFF — negative on both evals (§6.4); dense-history slice halves the deficit but CF improves equally (`rerank_diagnose_dense`); code retained for reproducibility |
 | `agent.soft_filter` + `relax_on_empty` | OFF — bundled with rerank arm, never A/B'd in isolation; only remaining cheap arm if wanted |
 | `agent_eval.user_history_context` | OFF — negative (§6.2) |
-| `agent_eval.spec_category_repair` | IN FLIGHT — flag-gated LLM repair of hallucinated `category_leaf` labels (VI→EN catalog mapping); default OFF pending A/B `spec_repair/exp_{1,2}` on corrected descriptive queries |
+| `agent_eval.spec_category_repair` | **ON (default flipped)** — A/B on corrected descriptive queries (n=196 descriptive, 348 reqs/arm): task_success 0.480→0.587 (+10.7pp), spec `category_unverified` 107→2, ask_user 9.7%→3.1%, FilterTool category-not-found ~40→14, SQL timeouts 19→2; no kind regression (exclusion 1.00, similar 0.85, unanswerable 1.00 both arms). Residual descriptive failures now dominated by FilterTool timeouts + LookupTool bad_reference cascades, not spec layer. Runs: `spec_repair/exp_{1,2}` |
 | `multi_turn` eval | disabled in all arms |
 | dense retrieval (`dense_retrieval.yaml`) | opt-in, OFF at runtime |
 | VI translator (`vi_translate_llm`) | demo-path only |
@@ -538,8 +538,15 @@ evidence per item in §3 ledger and §6.
 - **descriptive_queries index-space bug** — FIXED 2026-02: stale pre-v3
   `item_idx` silently corrupted all descriptive targets; rebuilt via
   `investigations/retrieval_benchmark/rebuild_descriptive_queries.py`
-  (stable Domain::ASIN keying); clean re-run in flight via spec_repair
-  arms.
+  (stable Domain::ASIN keying); clean re-run COMPLETE via spec_repair
+  arms (first target-aware descriptive metrics: task_success 0.480/0.587).
+- **End-of-run MemoryError** — `run_agent_eval.py:1285 mapping_hash(user2id)`
+  sorts 17.76M users in RAM after scoring; crashes when ≥2 eval processes
+  hold corpora concurrently (seen on both spec_repair arms at completion —
+  trajectories + stdout summary intact, only final artifact write lost).
+  Workaround: run evals sequentially near completion, or stream/hash
+  user2id lazily. Also: `--resume` is invalidated by ANY source change —
+  `_source_fingerprint()` hashes all of package/+scripts/+configs.
 - **`constrained` kind coverage hole** — RESOLVED 2026-02: price was
   NULL-masked with the behavioral aggregates, but it is merchant-catalog
   metadata (same class as title/store, already shown unverified) with no

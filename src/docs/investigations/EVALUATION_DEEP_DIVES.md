@@ -213,6 +213,16 @@ between artifact generation and corpus rebuilds is a real reproducibility
 hazard; the fix pattern is to key persistent artifacts by stable IDs
 (`Domain::ASIN`), never by positional indices.
 
+**Clean re-run (2026-02, `spec_repair/exp_{1,2}`):** first target-aware
+descriptive metrics on the corrected file — baseline `task_success` **0.480**
+(n=196; the old 0.407 was process-level on corrupted targets). This run doubled
+as the `spec_category_repair` A/B (§4 addendum): repair ON → **0.587**
+(+10.7pp), spec `category_unverified` 107→2, `ask_user` 9.7%→3.1%, FilterTool
+category-not-found ~40→14, SQL timeouts 19→2, no kind regression → flag
+default flipped ON. Residual descriptive failures are now FilterTool timeouts
+and LookupTool `bad_reference` cascades — the spec layer is no longer the
+binding constraint for this kind.
+
 ---
 
 ## 5. Synthesis — what the mechanisms jointly imply
