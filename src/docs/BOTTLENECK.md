@@ -577,3 +577,5 @@ evidence per item in §3 ledger and §6.
 | Rerank evals | `experiments/rerank_eval/exp_001/`, `experiments/agent_eval/rerank_descriptive/exp_1/` |
 | Sampled-pool eval | `experiments/candidate_recall/exp_004/` |
 | Paper survey (35 frameworks) | `cloned_repos/investigations/framework_review/REPORT.md` |
+| User-history density vs InstructRec/MemRec | `investigations/user_history_density/REPORT.md` + `stats.json` |
+| LLM-rerank failure diagnosis (3 variants) | `investigations/rerank_diagnose_v2/`, `rerank_diagnose_listwise/`, `rerank_diagnose_profile/` + `scripts/evaluation/rerank_diagnose.py` |
