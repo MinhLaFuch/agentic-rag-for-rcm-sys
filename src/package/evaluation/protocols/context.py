@@ -30,6 +30,7 @@ POOL_MODES = (
     "category_coarse",         # soft: primary target's (domain, main_category)
     "category_fine_min100",    # soft: leaf cat, steps up when pool < min_pool_size
     "category_history_coarse", # soft non-oracle: user's majority (domain, main_category)
+    "category_query_implied",  # soft non-oracle: request/trajectory-implied categories ∪ history main cat
 )
 
 # sampled-pool literature references
@@ -89,6 +90,8 @@ class ProtocolContext:
         self._main_members: dict[tuple[str, str], np.ndarray] = {}
         self._domain_members: dict[str, np.ndarray] = {}
         self._cat_members_cache: dict[str | None, np.ndarray] = {}
+        self._cat_any_members: dict[str, np.ndarray] = {}
+        self._univ_mask: np.ndarray | None = None
         self._sorted_pool_cache: dict[tuple, tuple[np.ndarray, dict[int, int]]] = {}
         self._cat_ranks_cache: dict[tuple, list[int]] = {}
 
@@ -254,6 +257,35 @@ class ProtocolContext:
         self._load_popularity()
         return int(self._pop[item_idx])  # type: ignore[index]
 
+    def members_for_category(self, cat: str) -> np.ndarray:
+        """Visible-universe items having ANY item_categories row equal to ``cat``.
+
+        Unlike :meth:`members_of_leaf` (deepest row per item only), this matches
+        FilterTool ``categories_any`` semantics — request/trajectory-implied
+        categories can sit at any taxonomy depth.
+        """
+        self._load_corpus()
+        if cat not in self._cat_any_members:
+            conn = sqlite3.connect(f"file:{self.corpus_db}?mode=ro", uri=True)
+            try:
+                names = [
+                    r[0]
+                    for r in conn.execute(
+                        "SELECT item_id FROM item_categories WHERE category = ?", (cat,)
+                    )
+                ]
+            finally:
+                conn.close()
+            if self._univ_mask is None:
+                mask = np.zeros(self.num_items, dtype=bool)
+                mask[self._univ_idx] = True  # type: ignore[index]
+                self._univ_mask = mask
+            idxs = [self.item2id[n] for n in names if n in self.item2id]
+            self._cat_any_members[cat] = np.array(
+                [i for i in idxs if self._univ_mask[i]], dtype=np.int64  # type: ignore[index]
+            )
+        return self._cat_any_members[cat]
+
     def cat_of_idx(self, item_idx: int) -> str | None:
         return self._cat_map.get(self.id2name.get(int(item_idx), ""))
 
@@ -352,12 +384,17 @@ class ProtocolContext:
         mode: str,
         *,
         min_pool_size: int = DEFAULT_MIN_POOL_SIZE,
+        implied_cats: Sequence[str] | None = None,
     ) -> PoolSelection:
         """Resolve the evaluation pool for one request.
 
         ``targets`` are item_idx values; the primary target (first) drives
         oracle modes. ``category_history_coarse`` is the non-oracle variant
-        driven only by the user's fit history.
+        driven only by the user's fit history. ``category_query_implied``
+        unions the request/trajectory-implied categories (``implied_cats``)
+        with the user's majority main category — non-oracle because every
+        implied category comes from the request text, its seed item, or the
+        agent's own filter arguments, never from the targets.
         """
         self._load_corpus()
         univ = self._univ_idx  # type: ignore[assignment]
@@ -370,6 +407,33 @@ class ProtocolContext:
             mc = self.user_main_cat(user_idx)
             if mc is not None and len(self._main_members.get(mc, ())) > 0:
                 return PoolSelection(("main", mc), self._main_members[mc], "history_main_category")
+            dom = self.user_domain(user_idx)
+            if dom is not None and len(self._domain_members.get(dom, ())) > 0:
+                return PoolSelection(("domain", dom), self._domain_members[dom], "history_domain_fallback")
+            return PoolSelection(("full",), univ, "cold_full_catalog_fallback")
+
+        if mode == "category_query_implied":
+            cats = [c for c in dict.fromkeys(implied_cats or ()) if c]
+            parts = [self.members_for_category(c) for c in cats]
+            used_implied = any(len(p) > 0 for p in parts)
+            parts = [p for p in parts if len(p) > 0]
+            mc = self.user_main_cat(user_idx)
+            used_hist = mc is not None and len(self._main_members.get(mc, ())) > 0
+            if used_hist:
+                parts.append(self._main_members[mc])  # type: ignore[index]
+            if parts:
+                members = np.unique(np.concatenate(parts))
+                resolution = "+".join(
+                    s
+                    for s, ok in (
+                        ("query_implied", used_implied),
+                        ("history_main", used_hist),
+                    )
+                    if ok
+                )
+                return PoolSelection(
+                    ("implied", tuple(sorted(set(cats))), mc), members, resolution
+                )
             dom = self.user_domain(user_idx)
             if dom is not None and len(self._domain_members.get(dom, ())) > 0:
                 return PoolSelection(("domain", dom), self._domain_members[dom], "history_domain_fallback")

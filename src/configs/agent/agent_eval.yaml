@@ -34,10 +34,14 @@ agent_eval:
   availability_dates: true  # true = nạp item_availability.parquet (Date First Available, causal) làm nguồn visibility bổ sung cho first_seen_ts; A/B flag — default ON since exp_3 (gains replicate; exclusion delta proven planner-sampling confound)
   user_history_context: false  # true = inject N item title mua gần nhất (fit split, causal) vào planner system prompt làm personalization context; A/B flag — default OFF cho tới khi eval arm validate; chỉ inject cho kind personalized/similar (exp_3: inject mọi kind làm descriptive tụt ~0.13)
   user_history_max_items: 10   # số item history gần nhất đưa vào context khi user_history_context bật
-  protocol_metrics: []         # soft metric modes: category_coarse | category_fine_min100 | category_history_coarse
+  protocol_metrics: [category_history_coarse, category_query_implied]  # soft metric modes: category_coarse | category_fine_min100 | category_history_coarse | category_query_implied
                                # mỗi mode thêm cột <mode>_recall@k / <mode>_hit_rate@k / <mode>_targets_in_pool —
                                # chấm top-k trong pool category-constrained; recall@k/hit_rate@k gốc vẫn là
                                # HARD metric (full visible catalog). [] = tắt (không overhead).
+                               # Default = 2 non-oracle modes (§6.7): history-coarse + query-implied
+                               # (request/trajectory categories ∪ history main cat) — full-catalog
+                               # columns vẫn là anchor; oracle modes (category_coarse/fine_min100)
+                               # chỉ bật qua overlay cho diagnostic.
   experiment_dir: null      # null = tự cấp exp_NNN/ dưới outputs.agent_eval; campaign overlay set đường tuyệt đối
                             # tới campaigns/<id>/<exp>/run_N/ để config.yaml/metrics.json nằm chung run dir
   item_knn_reuse_cache: false  # true = load ItemKNN từ cache đã validate (data_hash + provenance + checksum)

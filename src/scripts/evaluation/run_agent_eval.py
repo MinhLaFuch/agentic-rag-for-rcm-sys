@@ -131,6 +131,9 @@ def _soft_protocol_metrics(
     targets = [int(t) for t in (request.targets or [])]
     rec_ids = list(dict.fromkeys(trajectory.get("recommended") or []))[:k]
     topk_idx = {item2id[i] for i in rec_ids if i in item2id}
+    implied_cats = _implied_categories(request, trajectory, ctx, item2id) if (
+        "category_query_implied" in modes
+    ) else None
     for mode in modes:
         prefix = f"{mode}_"
         if request.user_idx is None or not targets:
@@ -140,7 +143,9 @@ def _soft_protocol_metrics(
             out[f"{prefix}hit_rate@{k}"] = None
             continue
         try:
-            sel = ctx.select_pool(int(request.user_idx), targets, mode)
+            sel = ctx.select_pool(
+                int(request.user_idx), targets, mode, implied_cats=implied_cats
+            )
             _, pool_rank_of = ctx.sorted_pool(sel.key, sel.members)
         except Exception:
             out[f"{prefix}targets_in_pool"] = None
@@ -158,6 +163,45 @@ def _soft_protocol_metrics(
         hits = len(topk_idx & in_pool)
         out[f"{prefix}recall@{k}"] = hits / len(in_pool)
         out[f"{prefix}hit_rate@{k}"] = float(hits > 0)
+    return out
+
+
+def _implied_categories(
+    request: AgentRequest,
+    trajectory: dict[str, Any],
+    ctx: ProtocolContext,
+    item2id: dict[str, int],
+) -> list[str]:
+    """Categories the request/trajectory implies — non-oracle pool inputs.
+
+    Sources: the request's own ``category`` field (verbatim in the request
+    text), the similar-kind ``seed_item_id``'s deepest category, and the
+    ``categories_any``/``categories_all`` arguments the agent actually used
+    in FilterTool/SearchTool steps. ``exclude_categories_*`` never counts —
+    an exclusion is not an implied pool member.
+    """
+    out: list[str] = []
+    if request.category:
+        out.append(str(request.category))
+    if request.seed_item_id:
+        sidx = item2id.get(str(request.seed_item_id))
+        if sidx is not None:
+            leaf = ctx.cat_of_idx(int(sidx))
+            if leaf:
+                out.append(leaf)
+    for step in trajectory.get("steps") or []:
+        args = step.get("args") or {}
+        holders = [args]
+        filters = args.get("filters")
+        if isinstance(filters, dict):
+            holders.append(filters)
+        for holder in holders:
+            for key in ("categories_any", "categories_all"):
+                value = holder.get(key)
+                if isinstance(value, str):
+                    out.append(value)
+                elif isinstance(value, (list, tuple)):
+                    out.extend(str(x) for x in value)
     return out
 
 

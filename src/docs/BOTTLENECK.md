@@ -418,16 +418,27 @@ can't express the request.
    tokens only 0.03% of titles; safely-cleanable promo-only fraction <1%
    with high collateral risk on spec/compat titles (New Vegas, iPad Pro
    2020); revisit only if retrieval A/B shows title noise hurting.
-7. **Metric protocol direction (decided 2026-11-27, deferred)**: full-catalog
-   stays the honesty anchor; category pools are diagnostics, not primary.
-   Planned later: (a) promote `category_history_coarse` toward primary —
-   only deployable pool mode, but `targets_in_pool`≈0.2 needs a coverage
-   caveat; (b) fix coverage with query-implied pools (union of
-   history-category + categories the request/FilterTool actually narrows
-   to). Oracle modes (`category_coarse`, `category_fine_min100`) stay
+7. **Metric protocol direction (decided 2026-11-27, IMPLEMENTED 2026-11-28)**:
+   full-catalog stays the honesty anchor; category pools are diagnostics, not
+   primary. DONE: (a) `category_history_coarse` + new `category_query_implied`
+   are now the DEFAULT `agent_eval.protocol_metrics` (non-oracle modes only;
+   oracle modes stay overlay-gated); (b) query-implied pools implemented —
+   pool = union of request/trajectory-implied categories (request.category,
+   seed_item deepest cat, FilterTool/SearchTool categories_any/all args —
+   never exclude_*, never targets) ∪ user's history main category, with
+   `members_for_category` any-row item_categories matching (FilterTool
+   semantics, not deepest-row) and history→domain→full fallback chain.
+   Offline coverage on campaign_005 exp_5 requests (196 targets):
+   history_coarse 55/196 (28.1%) vs query_implied 56/196 (28.6%) — marginal
+   gain from request fields alone (cold_text already 100% via history;
+   trajectory FilterTool cats in agent_eval runs are the richer source).
+   Pool semantics differ where it matters: cold_text pools = the request's
+   own category (deployable constraint), not the user's majority cat.
+   Oracle modes (`category_coarse`, `category_fine_min100`) stay
    diagnostic-only — pools built from the target's own category leak the
-   answer. Wiring done: `run_agent_eval.py` + `candidate_recall.py`
-   (`protocol_metrics` config/CLI), verified on candidate_recall exp_005.
+   answer. Wiring: `run_agent_eval._soft_protocol_metrics` +
+   `protocols/context.select_pool(implied_cats=)` + `protocol_eval` case
+   fields (category, seed_item_id), verified live on exp_5 requests.
 
 ## 7. Conventions & constraints
 

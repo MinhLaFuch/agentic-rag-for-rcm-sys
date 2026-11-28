@@ -47,6 +47,8 @@ def _load_cases(requests_path: Path, item2id: dict[str, int]) -> list[dict]:
                     "request_id": row["request_id"],
                     "user_idx": int(row["user_idx"]),
                     "targets": targets,
+                    "category": row.get("category"),
+                    "seed_item_id": row.get("seed_item_id"),
                 })
     return cases
 

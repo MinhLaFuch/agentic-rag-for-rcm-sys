@@ -28,6 +28,30 @@ def _target_cats(ctx: ProtocolContext, cases: Sequence[Mapping]) -> dict[int, st
     }
 
 
+def _implied_cats(ctx: ProtocolContext, case: Mapping) -> list[str]:
+    """Request-implied categories for ``category_query_implied`` pools.
+
+    Sources are all non-oracle: the request's own ``category`` field (it
+    appears verbatim in the request text for constrained/cold_text kinds)
+    and the ``seed_item_id``'s deepest category (the similar-kind seed is
+    part of the request). ``implied_categories`` may also be precomputed
+    by callers that have trajectory access.
+    """
+    out: list[str] = []
+    cat = case.get("category")
+    if cat:
+        out.append(str(cat))
+    out.extend(str(x) for x in (case.get("implied_categories") or ()))
+    seed = case.get("seed_item_id")
+    if seed:
+        sidx = ctx.item2id.get(str(seed))
+        if sidx is not None:
+            leaf = ctx.cat_of_idx(int(sidx))
+            if leaf:
+                out.append(leaf)
+    return out
+
+
 def _history_excluded_positions(
     ctx: ProtocolContext,
     user_idx: int,
@@ -272,7 +296,14 @@ def evaluate_category_constrained(
     targets_in_pool = 0
     req_selections = []
     for c in cases:
-        sel = ctx.select_pool(int(c["user_idx"]), c["targets"], mode, min_pool_size=min_pool_size)
+        implied = _implied_cats(ctx, c)
+        sel = ctx.select_pool(
+            int(c["user_idx"]),
+            c["targets"],
+            mode,
+            min_pool_size=min_pool_size,
+            implied_cats=implied or None,
+        )
         pool_s, pool_rank_of = ctx.sorted_pool(sel.key, sel.members)
         u_hist = ctx.history_items(int(c["user_idx"]))
         hist_in_pool = [h for h in u_hist if h in pool_rank_of]
@@ -372,6 +403,7 @@ def evaluate_all_protocols(
         ("category_coarse", "category_coarse"),
         ("category_fine_min100", "category_fine_min100"),
         ("category_history_coarse", "category_history_coarse"),
+        ("category_query_implied", "category_query_implied"),
     ):
         results[name] = evaluate_category_constrained(
             ctx, cases, mode, min_pool_size=min_pool_size, seeds=seeds, ks=ks
