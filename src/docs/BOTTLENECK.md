@@ -540,6 +540,15 @@ evidence per item in §3 ledger and §6.
   `investigations/retrieval_benchmark/rebuild_descriptive_queries.py`
   (stable Domain::ASIN keying); clean re-run in flight via spec_repair
   arms.
+- **`constrained` kind coverage hole** — RESOLVED 2026-02: price was
+  NULL-masked with the behavioral aggregates, but it is merchant-catalog
+  metadata (same class as title/store, already shown unverified) with no
+  causal reconstruction; only `average_rating`/`rating_number` genuinely
+  leak future interactions. New `price_visible` policy masks just those
+  two (causal `item_popularity`/`item_rating` proxies still apply);
+  capability arm `price_visible/exp_1` in flight. InteRecAgent precedent:
+  price is an ordinary queryable catalog column there — their eval has
+  no temporal protocol so leakage never arose.
 
 ### 7.4 The one-line summary
 
