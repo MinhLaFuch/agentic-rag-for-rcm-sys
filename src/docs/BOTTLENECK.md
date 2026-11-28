@@ -468,7 +468,76 @@ can't express the request.
    `protocols/context.select_pool(implied_cats=)` + `protocol_eval` case
    fields (category, seed_item_id), verified live on exp_5 requests.
 
-## 7. Conventions & constraints
+## 7. Dropped / deferred / not-useful inventory
+
+Everything evaluated-and-rejected or deliberately parked, in one place —
+for the thesis "what we tried and why it doesn't work" section. Detail +
+evidence per item in §3 ledger and §6.
+
+### 7.1 Measured negative — do NOT re-run without new evidence
+
+| direction | why it fails | evidence |
+|---|---|---|
+| **Doc enrichment** (features/description/review-text → embeddings) | dense dilution Δsim −0.03…−0.06; only ~10–20% targets improve | `semantic_enrichment_probe*.json` |
+| **Doc enrichment → FTS/BM25** | `features` in FTS5: recall@200 .639→.529 (bench_en); long bullets dilute bm25 | `investigations/lexical_probe/` |
+| **Review-text enrichment** | 5.2% new signal cold_text; personalized/similar "hits" are boilerplate junk tokens | `review_text_probe.json` |
+| **F5 inferred categories** (embedding-kNN labels → FilterTool) | guessed cats pollute filter pools; negative both variants | ledger §3 |
+| **F3 always-category prompt** | task_success 0.589 vs 0.679; helps spec_precision but hurts `similar` | ledger §3 |
+| **Learned scorer** (`mode: learned`) | offline rescue doesn't capture live whole-list cost | ledger §3 |
+| **HybridScorer w=4.0** | mixed — task_success up but target_reachable down | ledger §3 |
+| **MultiSignalReranker / LTR** (`train_ltr_reranker.py`) | same family — fails live A/B | `tools/scoring/` |
+| **Union candidate pools** | mechanism works, zero recall gain — pooling can't create recall | ledger §3 |
+| **CF substitution** (ItemKNN/BPR-MF/popularity as agent ranker) | popularity r@10 0.0077 ceiling; agent path adds nothing | F10 baselines |
+| **VI→EN query translator (planner path)** | planner queries already ~96% English; neutral | VI audit |
+| **Planner query replay / bigger budget** | 5/464 request-runs gain targets — not the bottleneck | ledger §3 |
+| **LLM rerank stage** | loses to itemknn/popularity on 1160 sampled pools AND noise-level (20W/18L) on real descriptive trajectories; +$0.025/req | `rerank_eval/exp_001`, `rerank_descriptive/exp_1` |
+| **user_history_context** | personalized recall@10 0.013→0, zero discordant wins anywhere; plan-first planner can't use raw titles | `user_history/exp_5` vs `v3_baseline/exp_1` |
+| **Dense retrieval leg (runtime)** | hybrid/dense did not beat BM25 (recall@100 warm 0.008 vs 0.010) → kept opt-in OFF | `candidate_recall/exp_002` |
+| **Title ad-stuffing cleaning** | promo tokens 0.03% of titles; <1% safely-cleanable; high collateral risk | DECIDED SKIP §6.4 |
+
+### 7.2 Shipped-but-flagged-OFF (available, unproven alone)
+
+| item | state |
+|---|---|
+| `agent.rerank_stage` | OFF — negative on both evals (§6.4); code retained for reproducibility |
+| `agent.soft_filter` + `relax_on_empty` | OFF — bundled with rerank arm, never A/B'd in isolation; only remaining cheap arm if wanted |
+| `agent_eval.user_history_context` | OFF — negative (§6.2) |
+| `multi_turn` eval | disabled in all arms |
+| dense retrieval (`dense_retrieval.yaml`) | opt-in, OFF at runtime |
+| VI translator (`vi_translate_llm`) | demo-path only |
+| oracle pool modes (`category_coarse`, `category_fine_min100`) | diagnostic-only by design — leak the answer if used as metrics |
+
+### 7.3 Deferred / parked (not rejected — awaiting reason to revisit)
+
+- **Scorer refit** — optional; baseline scorer still best measured.
+- **Embedding-based category completion** for uncategorized tail —
+  parked: prior A/B negative + F3 check shows uncategorized items reach
+  recommendations at baseline rate.
+- **`verified_purchase`/`helpful_vote` review fields** — dropped at
+  stage 1; speculative usefulness, never probed for signal.
+- **Embedding-model decision** — demo/VI path only; all-MiniLM vs
+  bge-m3 already probed (bge-m3 no better on enrichment retest).
+- **F7/Q23 protocol sensitivity** — snapshot/no_filter ablations +
+  larger eval set for decision-critical changes; not blocking.
+- **§6.7 residual** — `category_query_implied` coverage gain was
+  marginal offline (28.6% vs 28.1%); richer signal expected from
+  trajectory FilterTool cats in real runs. Oracle modes stay gated.
+- **`cleanup/unused-agent-arms` branch** — merge/delete decision pending.
+- **exp_4 silent crash** (~95%, empty stderr) — unexplained; superseded
+  by v3 re-run; worth a note if it recurs.
+- **Commit/PR scope (Q21/Q22)** — WIP commits now landed through
+  `261e6ab`; `stash@{0}` untouched per constraint; final PR/merge is a
+  user decision (branches are never pushed/merged by agents).
+
+### 7.4 The one-line summary
+
+> Every mechanism that could plausibly close the retrieve/rank gap has
+> been built and measured; the survivors are prompt-level fixes
+> (distill_spec, availability_dates, exclusion filters, clarify
+> precedence). Everything else is either negative (§7.1) or parked
+> pending new evidence (§7.3) — none are blockers for the thesis.
+
+## 8. Conventions & constraints
 
 - Work on separate branches; **NO push, NO merge**. Code under `src/`.
 - GitNexus `impact` before editing existing symbols; `detect_changes` before
@@ -483,7 +552,7 @@ can't express the request.
 - Overlay chains: `CONFIG_OVERLAY_PATH` = profile overlay FIRST, then
   experiment overlay (experiment wins).
 
-## 8. Evidence index
+## 9. Evidence index
 
 | what | path |
 |---|---|
@@ -502,4 +571,9 @@ can't express the request.
 | Distill phase 5 (live A/B) | `docs/investigations/distill_phase5/REPORT.md` |
 | Spec package | `package/evaluation/spec/` (26+ tests) |
 | Extractor + injection | `package/agents/distill.py`, `PlanExecutor(spec_extractor=)` |
-| Eval artifacts | `experiments/agent_eval/{prompt_fix,distill_spec,filter_ab,learned_scorer,hybrid_scorer,union_ab,descriptive_kind}/` |
+| Eval artifacts | `experiments/agent_eval/{prompt_fix,distill_spec,filter_ab,learned_scorer,hybrid_scorer,union_ab,descriptive_kind,v3_baseline,user_history,rerank_descriptive}/` |
+| **Repo guide (module→function map)** | `docs/REPO_GUIDE.md` |
+| **Evaluation report (thesis eval chapter)** | `docs/investigations/EVALUATION_REPORT.md` |
+| Rerank evals | `experiments/rerank_eval/exp_001/`, `experiments/agent_eval/rerank_descriptive/exp_1/` |
+| Sampled-pool eval | `experiments/candidate_recall/exp_004/` |
+| Paper survey (35 frameworks) | `cloned_repos/investigations/framework_review/REPORT.md` |
