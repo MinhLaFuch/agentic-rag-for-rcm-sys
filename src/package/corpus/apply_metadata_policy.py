@@ -5,8 +5,14 @@ import sqlite3
 from ._helper import read_only_authorizer
 from ._sql import FTS_POPULATE_SQL, FTS_TABLE_SCHEMA
 
-POLICIES = ("historical_static_catalog", "snapshot", "no_filter")
+POLICIES = ("historical_static_catalog", "price_visible", "snapshot", "no_filter")
 MUTABLE_FIELDS = ("price", "average_rating", "rating_number")
+# price_visible keeps merchant-catalog price visible (same snapshot-metadata
+# class as title/store, which are already shown unverified) while still masking
+# the behavioral aggregates average_rating/rating_number. Price has no causal
+# reconstruction (purchases do not record price), so the residual approximation
+# is snapshot drift over the val+test window — bounded, labeled non-causal.
+_PRICE_VISIBLE_MASKED = tuple(f for f in MUTABLE_FIELDS if f != "price")
 _PROTECTED_MAIN_TABLES = {"items", "item_categories"}
 
 
@@ -117,7 +123,12 @@ def apply_metadata_policy(corpus, policy: str, *, as_of_timestamp: int,
         return dict(record)
 
     conn = corpus._conn
-    masked = list(MUTABLE_FIELDS) if policy == "historical_static_catalog" else []
+    if policy == "historical_static_catalog":
+        masked = list(MUTABLE_FIELDS)
+    elif policy == "price_visible":
+        masked = list(_PRICE_VISIBLE_MASKED)
+    else:
+        masked = []
     record = {
         "name": policy,
         "version": 2,
@@ -132,7 +143,8 @@ def apply_metadata_policy(corpus, policy: str, *, as_of_timestamp: int,
             "not launch date; title/taxonomy/store values remain static metadata with historical validity unverified"
         ),
         "historical_causal_claim": False,
-        "snapshot_mutable_fields_used": policy == "snapshot",
+        "snapshot_mutable_fields_used": policy in ("snapshot", "price_visible"),
+        "price_visible": policy == "price_visible",
         "popularity_available": bool(popularity),
         "popularity_proxy": (
             "fit-split interaction count per item (causal: only pre-as_of "

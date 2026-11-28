@@ -171,7 +171,7 @@ def main() -> None:
                     help="Chế độ truy vấn (lặp lại được, vd --query-mode history --query-mode category_oracle)")
     ap.add_argument("--protocol-metrics", action="append", choices=list(POOL_MODES), default=None,
                     help="Soft pool-conditional recall modes (lặp lại được); mặc định từ candidate_recall.protocol_metrics")
-    ap.add_argument("--metadata-policy", choices=["historical_static_catalog", "snapshot", "no_filter"], default=None)
+    ap.add_argument("--metadata-policy", choices=["historical_static_catalog", "price_visible", "snapshot", "no_filter"], default=None)
     ap.add_argument("--retrieval", choices=["bm25", "hybrid"], default="bm25")
     ap.add_argument("--allow-missing-corpus-sources", action="store_true")
     ap.add_argument("--tag", help="Explicit existing bundle; does not bypass manifest validation")
