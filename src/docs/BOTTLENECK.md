@@ -579,3 +579,7 @@ evidence per item in §3 ledger and §6.
 | Paper survey (35 frameworks) | `cloned_repos/investigations/framework_review/REPORT.md` |
 | User-history density vs InstructRec/MemRec | `investigations/user_history_density/REPORT.md` + `stats.json` |
 | LLM-rerank failure diagnosis (3 variants) | `investigations/rerank_diagnose_v2/`, `rerank_diagnose_listwise/`, `rerank_diagnose_profile/` + `scripts/evaluation/rerank_diagnose.py` |
+| Dense-history rerank control slice | `investigations/rerank_diagnose_dense/` (64 dense cases, 3 rankers) |
+| Descriptive-kind failure autopsy | `investigations/descriptive_autopsy/` (51 failures staged; spec-layer root cause) |
+| Descriptive target corruption fix | `investigations/retrieval_benchmark/rebuild_descriptive_queries.py` + `descriptive_queries.STALE_pre_v3.jsonl` |
+| **Mechanism-level deep dives (thesis)** | `docs/investigations/EVALUATION_DEEP_DIVES.md` |

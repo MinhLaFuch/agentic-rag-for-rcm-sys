@@ -4,6 +4,9 @@
 > its artifact (`experiments/.../metrics.json` or `investigations/*.json`).
 > Companion docs: `docs/BOTTLENECK.md` (running ledger),
 > `docs/REPO_GUIDE.md` (system map),
+> `docs/investigations/EVALUATION_DEEP_DIVES.md` (mechanism-level findings:
+> rerank failure modes, descriptive autopsy, history-density comparison,
+> data-quality incident),
 > `cloned_repos/investigations/framework_review/REPORT.md` (paper survey).
 > Generated 2026-11-28, corpus v3, branch `tools-building`.
 
@@ -109,6 +112,15 @@ Pool-metric coverage (`targets_in_pool`): cold_text 0.75,
 exclusion 0.467, personalized 0.525, similar 0.425–0.45,
 descriptive 0.279.
 
+> **⚠ Data-quality correction (post-hoc):** all descriptive-kind
+> *target-based* numbers in this report — `hit@10`, `targets_in_pool`,
+> oracle retrieval rates, and the hit-rate columns in §6.1 — were measured
+> against a **stale item_idx space** (pre-v3 `item2id`); the held-out
+> "targets" pointed at unrelated items. Process-level `task_success`
+> (0.407) remains valid; target-based descriptive metrics are void.
+> Fixed via `investigations/retrieval_benchmark/rebuild_descriptive_queries.py`
+> — see `EVALUATION_DEEP_DIVES.md` §4. A clean descriptive re-run is pending.
+
 **Interpretation:** the agent *behaves* correctly almost everywhere
 (task_success ≥0.85 on 5/7 kinds). Exact-target hits remain rare —
 consistent with §4 diagnosis, not a behavior failure.
@@ -204,7 +216,7 @@ descriptive requests as baseline subset, v3):
 | metric | baseline | rerank ON |
 |---|---|---|
 | task_success | 0.349 | 0.372 (discordant **20W/18L**, p≈0.87) |
-| hit_rate@10 | 3 hits | 0 |
+| hit_rate@10 | 3 hits | 0 *(corrupted targets — see §3 note)* |
 | n_steps | 0.99 | 1.28 (+rerank step) |
 | cost/request | — | +~$0.025 |
 
