@@ -17,6 +17,7 @@ dataset:
 experiments:
   # ---- planner (bit1=0) ----
   - name: exp_000   # planner, reflect OFF, distill OFF
+    description: "planner, reflect=0, distill=off — bare planner baseline"
     agent_config: {agents: ["planner"], reflect_rounds: 0, distill_spec: false}
     evaluation_config: &eval_pins
       per_segment: 20
@@ -25,26 +26,33 @@ experiments:
       spec_category_repair: true   # shipped default ON; auto-guarded when distill_spec=false
       metadata_policy: "historical_static_catalog"  # causal policy
   - name: exp_001   # planner, reflect OFF, distill ON
+    description: "planner, reflect=0, distill=on"
     agent_config: {agents: ["planner"], reflect_rounds: 0, distill_spec: true}
     evaluation_config: *eval_pins
   - name: exp_010   # planner, reflect ON, distill OFF
+    description: "planner, reflect=1, distill=off"
     agent_config: {agents: ["planner"], reflect_rounds: 1, distill_spec: false}
     evaluation_config: *eval_pins
   - name: exp_011   # planner, reflect ON, distill ON
+    description: "planner, reflect=1, distill=on"
     agent_config: {agents: ["planner"], reflect_rounds: 1, distill_spec: true}
     evaluation_config: *eval_pins
   # ---- planner_memory (bit1=1) ----
   - name: exp_100   # planner_memory, reflect OFF, distill OFF
+    description: "planner_memory, reflect=0, distill=off"
     agent_config: {agents: ["planner_memory"], reflect_rounds: 0, distill_spec: false}
     evaluation_config: *eval_pins
   - name: exp_101   # planner_memory, reflect OFF, distill ON
+    description: "planner_memory, reflect=0, distill=on"
     agent_config: {agents: ["planner_memory"], reflect_rounds: 0, distill_spec: true}
     evaluation_config: *eval_pins
   - name: exp_110   # planner_memory, reflect ON, distill OFF
+    description: "planner_memory, reflect=1, distill=off"
     agent_config: {agents: ["planner_memory"], reflect_rounds: 1, distill_spec: false}
     evaluation_config: *eval_pins
   # ---- exp_111: SHIPPED CONFIG + POOL_EVAL ----
   - name: exp_111   # planner_memory, reflect ON, distill ON
+    description: "planner_memory, reflect=1, distill=on — SHIPPED CONFIG + pool_eval"
     agent_config: {agents: ["planner_memory"], reflect_rounds: 1, distill_spec: true}
     evaluation_config:
       <<: *eval_pins
