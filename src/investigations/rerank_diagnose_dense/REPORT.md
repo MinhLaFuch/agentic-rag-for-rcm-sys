@@ -137,3 +137,50 @@ memrec-style profile variant is a net negative even in the dense regime.
 - New investigation artifacts only: `build_dense_cases.py`,
   `probe_dense_users.py`, `analyze_pools.py`, `requests_dense.jsonl`,
   `listwise/`, `profile/`, `pools.jsonl`, `stats.json`, this report.
+
+---
+
+## Addendum (2026-02): candidate-side item memory — `listwise_itemmem`
+
+**Variant:** new `--variant listwise_itemmem` in `rerank_diagnose.py`. Each
+candidate line gains `also_bought=` — titles of its top-5 fit-split itemknn
+neighbors ("users who bought this also bought…"), computed from
+`knn.similarity` rows (causal, pre-as_of). Needs **zero user history** — the
+only memory mechanism that sidesteps cold-start entirely. Same 64 dense
+pools, 63 completed (1 LLM timeout), 152 targets; artifact
+`itemmem/pools.jsonl`.
+
+| ranker | top1 | top10 | median | mean |
+|---|---|---|---|---|
+| **LLM listwise+itemmem** | 16.5% | **64.5%** | **5.5** | 12.1 |
+| popularity | 20.4% | 62.5% | 4.5 | 24.9 |
+| itemknn | 15.8% | 60.5% | 5.0 | 17.7 |
+| LLM listwise | 11.7% | 51.3% | 8.5 | 23.3 |
+| LLM listwise+profile | 10.4% | 44.8% | 11.0 | 23.1 |
+
+Per-kind (top10): **personalized** llm 59/77 (76.6%) vs itemknn 61.0% /
+popularity 62.3% — the LLM *beats both baselines decisively*; **similar**
+llm 39/75 (52.0%) vs 60.0% / 62.7% — still loses (seed-anchored transitions
+dominate).
+
+`spearman_vs_prior` = −0.23 (vs −0.42 plain listwise): itemmem moves the LLM
+*toward* the collaborative signal but it still doesn't defer to it.
+
+**Sparse control** (`rerank_diagnose_itemmem/`, original 48-case suite,
+89 targets): llm top10 26.97% / median 24 — better than listwise (24.7/32)
+and pointwise-vs-top10 similar (29.2/27), still below itemknn 32.6% /
+popularity 34.8%. On `similar` (n=77) it loses 26% vs ~31–35%; `personalized`
+cell is tiny (n=12, 4 vs 5/4 — tie).
+
+**Interpretation — the rerank chapter's closing result:**
+
+1. Candidate-side item memory is the **only** memory mechanism that works
+   here, precisely because it requires no user history — CF signal
+   translated to item-side text is usable by the LLM.
+2. But it only pays off **where user context exists to condition on**
+   (dense personalized: +15pp over baselines). On the full sparse
+   distribution it remains a net loss — the domain-sparsity verdict stands.
+3. Practical implication: `rerank_stage` stays OFF for production, but the
+   mechanism is now understood at the mechanism level — LLM rerank is not
+   "worse at ranking," it is "unable to add value without user-side signal,
+   and even with item-side signal only where user-side text exists."

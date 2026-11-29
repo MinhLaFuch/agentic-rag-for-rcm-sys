@@ -76,6 +76,9 @@ def _line_v2(cand: dict, features_chars: int) -> str:
     features = cand.get("features") or cand.get("description")
     if features:
         parts.append(f"features={_truncate(features, features_chars)}")
+    also_bought = cand.get("also_bought")
+    if also_bought:
+        parts.append(f"also_bought={_truncate(also_bought, 200)}")
     return " | ".join(parts)
 
 
@@ -102,6 +105,25 @@ class ListwiseReranker(LLMReranker):
             "topical items.\n"
             'Respond with ONLY a JSON object: {"ranking": ["<item_id>", ...]} '
             "containing EVERY candidate item_id exactly once, best first."
+        )
+
+
+class ListwiseItemMemReranker(ListwiseReranker):
+    """Listwise + candidate-side itemknn neighbors rendered as text.
+
+    Each candidate gets `also_bought=` — titles of its top fit-split itemknn
+    neighbors ("users who bought this also bought…"). Needs zero user
+    history, so it tests whether CF signal translated to *item-side* text
+    helps where user-side memory is starved.
+    """
+
+    def _system_prompt(self) -> str:
+        base = super()._system_prompt()
+        return base.replace(
+            "and product features.",
+            "product features, and also_bought (titles of items frequently "
+            "co-purchased with this item — a collaborative signal computed "
+            "from other users' behavior, not this user's).",
         )
 
     def build_messages(self, request_context, candidates):
@@ -225,10 +247,13 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--spec", default="pool100_uniform")
     ap.add_argument("--model", default="gpt-5.5")
-    ap.add_argument("--variant", choices=["pointwise", "listwise", "listwise_profile"],
+    ap.add_argument("--variant", choices=["pointwise", "listwise", "listwise_profile",
+                                          "listwise_itemmem"],
                     default="pointwise",
                     help="pointwise = production; listwise = fixed interface; "
-                         "listwise_profile = listwise + CF-as-text preference profile")
+                         "listwise_profile = listwise + CF-as-text preference profile; "
+                         "listwise_itemmem = listwise + per-candidate itemknn "
+                         "neighbor titles (also_bought)")
     ap.add_argument("--output", type=Path,
                     default=Path("investigations/rerank_diagnose"))
     args = ap.parse_args()
@@ -259,7 +284,9 @@ def main() -> None:
     llm_cfg["model"] = args.model
     _local = threading.local()
 
-    rerank_cls = ListwiseReranker if args.variant != "pointwise" else LLMReranker
+    rerank_cls = {"pointwise": LLMReranker, "listwise": ListwiseReranker,
+                  "listwise_profile": ListwiseReranker,
+                  "listwise_itemmem": ListwiseItemMemReranker}[args.variant]
 
     def _reranker() -> LLMReranker:
         r = getattr(_local, "reranker", None)
@@ -271,12 +298,44 @@ def main() -> None:
 
     # ---- phase 1: assemble all inputs (CPU-side, deterministic) ----------- #
     t0 = time.time()
+
+    # itemmem: precompute also_bought text for every unique pool item.
+    # knn.similarity row i = top-k fit-split co-purchase neighbors of item i.
+    itemmem_text: dict[int, str] = {}
+    if args.variant == "listwise_itemmem" and getattr(knn, "similarity", None) is not None:
+        sim = knn.similarity.tocsr()
+        unique_idx = sorted({int(i) for job in jobs for i in job["pool"]})
+        nbr_idx: dict[int, list[int]] = {}
+        for ii in unique_idx:
+            if 0 <= ii < sim.shape[0]:
+                row = sim.getrow(ii)
+                order = np.argsort(-row.data)[:8]
+                nbr_idx[ii] = [int(row.indices[j]) for j in order if row.data[j] > 0]
+        all_nbr_names = {n for v in nbr_idx.values() for n in v}
+        name_of = {i: ctx.id2name.get(i) for i in all_nbr_names}
+        metas = loader.get_many([n for n in name_of.values() if n])
+        for ii, nbrs in nbr_idx.items():
+            titles = []
+            for ni in nbrs:
+                nm = name_of.get(ni)
+                title = ((metas.get(nm) or {}).get("title") if nm else None) or (nm or "")
+                if title:
+                    titles.append(str(title)[:60])
+            itemmem_text[ii] = "; ".join(titles[:5])
+        print(f"itemmem: {len(itemmem_text)} items with neighbor text", flush=True)
+
     prepared = []
     for job in jobs:
         c, pool = job["case"], job["pool"]
         scores = np.asarray(scorer.score(int(c["user_idx"]), np.asarray(pool, dtype=np.int64)),
                             dtype=np.float64)
         cands = _assemble_candidates(ctx, loader, pool, scores)
+        if itemmem_text:
+            for cand in cands:
+                idx = item2id.get(str(cand.get("item_id")))
+                ab = itemmem_text.get(idx) if idx is not None else None
+                if ab:
+                    cand["also_bought"] = ab
         pop_of = {}
         for cand in cands:
             iid_str = str(cand["item_id"])

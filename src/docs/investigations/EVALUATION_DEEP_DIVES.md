@@ -104,16 +104,33 @@ it lags (40% vs ~60%). The aggregate profile variant *hurts* even with dense
 history (44.8% < 51.3%) — the 10-title `user_context` already carries the
 signal; facet statistics dilute it. spearman vs prior stays ≈ −0.42.
 
-### 1.6 Rerank verdict for the thesis
+### 1.6 Candidate-side item memory — the closing variant (2026-02)
+
+`listwise_itemmem` adds per-candidate `also_bought=` text: titles of each
+candidate's top-5 **fit-split itemknn neighbors** — CF signal translated to
+item-side language, requiring **zero user history**. Same dense pools:
+
+| ranker | top10 | median |
+|---|---:|---:|
+| **LLM + itemmem** | **64.5%** | 5.5 |
+| popularity | 62.5% | 4.5 |
+| itemknn | 60.5% | 5.0 |
+| LLM listwise | 51.3% | 8.5 |
+
+First LLM win over CF — driven entirely by `personalized` (76.6% vs ~61%;
+`similar` still loses 52% vs ~61%). Sparse control suite: 26.9% vs 32.6%/34.8%
+— still a net loss where user context is thin.
+
+### 1.7 Rerank verdict for the thesis
 
 > LLM reranking was evaluated under two protocols (1,160 sampled pools +
-> 86 real trajectories) and three interface variants, plus a dense-history
-> control slice. It underperforms collaborative-filtering baselines in all
-> conditions; fixing score compression, seed opacity, popularity visibility,
-> and CF-as-text framing does not close the gap. Where user history exists the
-> deficit halves but does not vanish; where it doesn't (the majority of our
-> user population), memory-augmented approaches have no substrate to work
-> with. We retain the simpler retrieve→rank pipeline.
+> 86 real trajectories), four interface variants, and a dense-history
+> control slice. User-side memory mechanisms (raw titles, aggregate profiles)
+> starve on this domain's shallow histories; candidate-side item memory —
+> the only variant needing no user history — wins decisively on dense
+> personalized requests but remains a net loss on the full sparse
+> distribution. LLM rerank adds value only where user-side text context
+> exists; we retain the simpler retrieve→rank pipeline.
 
 ---
 

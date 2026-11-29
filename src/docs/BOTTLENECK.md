@@ -420,6 +420,13 @@ can't express the request.
    ⇒ `agent.rerank_stage.enabled` stays **OFF**; reported as a negative
    result. SoftFilterTool/relax_on_empty remain available flag-gated
    (untested in isolation — separate question from rerank).
+   **Mechanism closed 2026-02 — `listwise_itemmem` variant**: candidate-side
+   itemknn neighbor titles (`also_bought=`, zero user history needed) is the
+   ONLY memory mechanism that works here — dense personalized top10 76.6%
+   vs itemknn 61.0%/pop 62.3% (first LLM win over CF), but sparse suite still
+   loses (26.9% vs 32.6%/34.8%). LLM rerank adds value only where user-side
+   text context exists; on the full distribution the domain-sparsity verdict
+   stands. `investigations/rerank_diagnose_{dense/itemmem,itemmem}/`.
    Report:
    `docs/investigations/amazon_source_compare/REPORT.md`.
 5. **Exclusion SQL timeouts — ROOT-CAUSED + FIXED 2026-11-25**
@@ -490,7 +497,7 @@ evidence per item in §3 ledger and §6.
 | **CF substitution** (ItemKNN/BPR-MF/popularity as agent ranker) | popularity r@10 0.0077 ceiling; agent path adds nothing | F10 baselines |
 | **VI→EN query translator (planner path)** | planner queries already ~96% English; neutral | VI audit |
 | **Planner query replay / bigger budget** | 5/464 request-runs gain targets — not the bottleneck | ledger §3 |
-| **LLM rerank stage** | loses to itemknn/popularity on 1160 sampled pools AND noise-level (20W/18L) on real descriptive trajectories; +$0.025/req | `rerank_eval/exp_001`, `rerank_descriptive/exp_1` + `investigations/rerank_diagnose_{v2,listwise,profile}/` (3 interface variants, all lose) + `investigations/rerank_diagnose_dense/` (dense-history slice: deficit halves but CF improves equally) |
+| **LLM rerank stage** | loses to itemknn/popularity on 1160 sampled pools AND noise-level (20W/18L) on real descriptive trajectories; +$0.025/req | `rerank_eval/exp_001`, `rerank_descriptive/exp_1` + `investigations/rerank_diagnose_{v2,listwise,profile}/` (3 interface variants, all lose) + `rerank_diagnose_dense/` (dense slice: deficit halves but CF improves equally) + `listwise_itemmem` (candidate-side itemknn text: WINS dense personalized 76.6% vs ~61%, still loses sparse 26.9% vs ~33%) |
 | **user_history_context** | personalized recall@10 0.013→0, zero discordant wins anywhere; plan-first planner can't use raw titles | `user_history/exp_5` vs `v3_baseline/exp_1` |
 | **Dense retrieval leg (runtime)** | hybrid/dense did not beat BM25 (recall@100 warm 0.008 vs 0.010) → kept opt-in OFF | `candidate_recall/exp_002` |
 | **Title ad-stuffing cleaning** | promo tokens 0.03% of titles; <1% safely-cleanable; high collateral risk | DECIDED SKIP §6.4 |
