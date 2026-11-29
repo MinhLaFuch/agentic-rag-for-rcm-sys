@@ -19,12 +19,18 @@ parameter_grid:
   multi_turn:
     - true
 
+# SHARED PROTOCOL PINS — identical for all 8 cells, NOT ablation dimensions.
+# These define "the shipped stack + eval protocol" the campaign measures;
+# only parameter_grid keys (agents, inference_mode, reflect_rounds,
+# multi_turn) vary between cells. Factor ablations for spec_category_repair
+# / soft_filter / temperature already exist as standalone arms — do not
+# re-run them here.
 evaluation_config:
   per_segment: 20
-  request_scope: "all"  # realistic + oracle kinds -> 348 requests (incl. descriptive + constrained set)
+  request_scope: "all"  # realistic + oracle kinds -> 348 requests (incl. descriptive)
   descriptive_queries_path: "investigations/retrieval_benchmark/descriptive_queries.jsonl"  # CORRECTED item_idx space — never null here
-  spec_category_repair: true   # shipped default ON; OFF ablation already exists (spec_repair/exp_1)
-  metadata_policy: "historical_static_catalog"  # causal policy; price_visible arm exists separately
+  spec_category_repair: true   # shipped default ON
+  metadata_policy: "historical_static_catalog"  # causal policy
 
 default_agents: [planner, planner_memory]
 agent_config_defaults:
