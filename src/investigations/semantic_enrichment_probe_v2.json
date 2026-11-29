@@ -1,0 +1,6780 @@
+{
+ "run": "experiments\\agent_eval\\descriptive_kind\\exp_5\\run_1",
+ "kind_filter": "descriptive",
+ "model": "BAAI/bge-m3",
+ "query_side": "raw Vietnamese request text (no EN translations exist for descriptive_kind requests; bge-m3 is multilingual)",
+ "concat_char_cap": 16000,
+ "n_missed": 191,
+ "n_requests": 191,
+ "n_items_embedded_docs": 2768,
+ "elapsed_s": 582.4,
+ "summary": {
+  "title": {
+   "n": 77,
+   "mean_delta_vs_baseline": 0.0,
+   "pct_improved": 0.0,
+   "pct_headroom": 100.0,
+   "mean_abs_delta_arm": null
+  },
+  "concat": {
+   "n": 77,
+   "mean_delta_vs_baseline": -0.00979,
+   "pct_improved": 32.5,
+   "pct_headroom": 100.0,
+   "mean_abs_delta_arm": null
+  },
+  "desc200": {
+   "n": 77,
+   "mean_delta_vs_baseline": 0.00521,
+   "pct_improved": 46.8,
+   "pct_headroom": 100.0,
+   "mean_abs_delta_arm": null
+  },
+  "weighted_a0.5": {
+   "n": 77,
+   "mean_delta_vs_baseline": -0.01123,
+   "pct_improved": 33.8,
+   "pct_headroom": 100.0,
+   "mean_abs_delta_arm": null
+  },
+  "weighted_a0.7": {
+   "n": 77,
+   "mean_delta_vs_baseline": -0.00836,
+   "pct_improved": 31.2,
+   "pct_headroom": 100.0,
+   "mean_abs_delta_arm": null
+  },
+  "weighted_a0.9": {
+   "n": 77,
+   "mean_delta_vs_baseline": -0.00365,
+   "pct_improved": 26.0,
+   "pct_headroom": 100.0,
+   "mean_abs_delta_arm": null
+  },
+  "_baseline": {
+   "n": 77,
+   "mean_delta_target_minus_worstrec": 0.17338,
+   "pct_headroom_baseline": 40.3
+  }
+ },
+ "per_target": [
+  {
+   "request_id": "descriptive-sparse-0",
+   "kind": "descriptive",
+   "item_id": "Video_Games::B08JP2FT27",
+   "title": {
+    "sim_target": 0.55958,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.59521,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.55958,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.56029,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.56001,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.55972,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-0",
+   "kind": "descriptive",
+   "item_id": "Video_Games::B08N7PX4WX",
+   "title": {
+    "sim_target": 0.64247,
+    "sim_worst_rec": 0.55303,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.66426,
+    "sim_worst_rec": 0.56622,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.66076,
+    "sim_worst_rec": 0.5584,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.65354,
+    "sim_worst_rec": 0.58766,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.64911,
+    "sim_worst_rec": 0.57381,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.64468,
+    "sim_worst_rec": 0.55996,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-1",
+   "kind": "descriptive",
+   "item_id": "Video_Games::B00NETKFJU",
+   "title": {
+    "sim_target": 0.73753,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.75178,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.70851,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.72676,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.73107,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.73538,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-cold-1",
+   "kind": "descriptive",
+   "item_id": "Video_Games::B08Q42V4TY",
+   "title": {
+    "sim_target": 0.63883,
+    "sim_worst_rec": 0.35844,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.60363,
+    "sim_worst_rec": 0.35343,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.63883,
+    "sim_worst_rec": 0.35844,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.60491,
+    "sim_worst_rec": 0.36505,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.61848,
+    "sim_worst_rec": 0.36262,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.63205,
+    "sim_worst_rec": 0.36018,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-2",
+   "kind": "descriptive",
+   "item_id": "Video_Games::B076GYVWRY",
+   "title": {
+    "sim_target": 0.64321,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.65061,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.64321,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.66113,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.65396,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.64679,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-1",
+   "kind": "descriptive",
+   "item_id": "Video_Games::B09XV4PSK8",
+   "title": {
+    "sim_target": 0.65957,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.63735,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.65957,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.63938,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.64745,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.65553,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-cold-2",
+   "kind": "descriptive",
+   "item_id": "Video_Games::B07T85XHX6",
+   "title": {
+    "sim_target": 0.52967,
+    "sim_worst_rec": 0.32717,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.60368,
+    "sim_worst_rec": 0.33758,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.6114,
+    "sim_worst_rec": 0.32717,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.56301,
+    "sim_worst_rec": 0.33899,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.54968,
+    "sim_worst_rec": 0.34114,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.53634,
+    "sim_worst_rec": 0.33253,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-cold-3",
+   "kind": "descriptive",
+   "item_id": "Video_Games::B09QRWMVD7",
+   "title": {
+    "sim_target": 0.63773,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.61671,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.63773,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.61503,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.62411,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.63319,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-2",
+   "kind": "descriptive",
+   "item_id": "Video_Games::B09FBW2988",
+   "title": {
+    "sim_target": 0.56681,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.55914,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.59352,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.54294,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.55249,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.56203,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-3",
+   "kind": "descriptive",
+   "item_id": "Video_Games::B09CW63H33",
+   "title": {
+    "sim_target": 0.66732,
+    "sim_worst_rec": 0.55427,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.63908,
+    "sim_worst_rec": 0.52053,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.66732,
+    "sim_worst_rec": 0.55427,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.65441,
+    "sim_worst_rec": 0.54506,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.65958,
+    "sim_worst_rec": 0.5521,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.66474,
+    "sim_worst_rec": 0.55703,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-3",
+   "kind": "descriptive",
+   "item_id": "Video_Games::B015NKL2YO",
+   "title": {
+    "sim_target": 0.71817,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.73609,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.74241,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.7294,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.72491,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.72042,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-4",
+   "kind": "descriptive",
+   "item_id": "Video_Games::B0941XMYPV",
+   "title": {
+    "sim_target": 0.49448,
+    "sim_worst_rec": 0.36035,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.5255,
+    "sim_worst_rec": 0.37182,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.52717,
+    "sim_worst_rec": 0.36035,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.49814,
+    "sim_worst_rec": 0.37448,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.49667,
+    "sim_worst_rec": 0.36883,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.49521,
+    "sim_worst_rec": 0.36317,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-5",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B0BG56H1NZ",
+   "title": {
+    "sim_target": 0.57285,
+    "sim_worst_rec": 0.36558,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.56089,
+    "sim_worst_rec": 0.35785,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.57285,
+    "sim_worst_rec": 0.35304,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.58602,
+    "sim_worst_rec": 0.3737,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.58075,
+    "sim_worst_rec": 0.37492,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.57548,
+    "sim_worst_rec": 0.36869,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-6",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B0BM64W6NY",
+   "title": {
+    "sim_target": 0.66096,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.64535,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.66096,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.65501,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.65739,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.65977,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-4",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B0BWGV4DCS",
+   "title": {
+    "sim_target": 0.67127,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.6491,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.67127,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.67025,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.67066,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.67107,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-5",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B08CM3B4WC",
+   "title": {
+    "sim_target": 0.68844,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.64973,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.68844,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.65354,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.6675,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.68146,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-8",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B0BMH2BCFZ",
+   "title": {
+    "sim_target": 0.60422,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.56178,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.55224,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.56857,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.58283,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.59709,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-9",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B0007ZCIUI",
+   "title": {
+    "sim_target": 0.59831,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.59109,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.59486,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.58724,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.59167,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.5961,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-cold-4",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B07171L4FT",
+   "title": {
+    "sim_target": 0.53709,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.494,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.53709,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.50665,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.51882,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.531,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-6",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B07C9W8DJK",
+   "title": {
+    "sim_target": 0.545,
+    "sim_worst_rec": 0.32014,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.55858,
+    "sim_worst_rec": 0.34835,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.57732,
+    "sim_worst_rec": 0.33963,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.55155,
+    "sim_worst_rec": 0.35653,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.54893,
+    "sim_worst_rec": 0.34197,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.54631,
+    "sim_worst_rec": 0.32742,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-7",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B01BFK66P6",
+   "title": {
+    "sim_target": 0.48672,
+    "sim_worst_rec": 0.39206,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.49875,
+    "sim_worst_rec": 0.37087,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.49465,
+    "sim_worst_rec": 0.39159,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.48859,
+    "sim_worst_rec": 0.38509,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.48785,
+    "sim_worst_rec": 0.39432,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.4871,
+    "sim_worst_rec": 0.39281,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-10",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B07MBFG9W2",
+   "title": {
+    "sim_target": 0.70236,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.67215,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.70236,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.66746,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.68142,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.69538,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-11",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B00JVF64WS",
+   "title": {
+    "sim_target": 0.4918,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.5003,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.46519,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.51082,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.50321,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.4956,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-cold-5",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B08F56X6QN",
+   "title": {
+    "sim_target": 0.55053,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.58922,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.56444,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.59665,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.5782,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.55975,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-12",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B0BBQ4SHC1",
+   "title": {
+    "sim_target": 0.57708,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.58484,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.61168,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.56544,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.5701,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.57475,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-8",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B005OC00XG",
+   "title": {
+    "sim_target": 0.69816,
+    "sim_worst_rec": 0.42859,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.6906,
+    "sim_worst_rec": 0.39602,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.70562,
+    "sim_worst_rec": 0.44087,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.67724,
+    "sim_worst_rec": 0.41463,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.68561,
+    "sim_worst_rec": 0.42576,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.69398,
+    "sim_worst_rec": 0.42921,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-13",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B084P3SM82",
+   "title": {
+    "sim_target": 0.63131,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.63852,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.63131,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.65518,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.64563,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.63608,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-14",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B0BTR6295J",
+   "title": {
+    "sim_target": 0.68229,
+    "sim_worst_rec": 0.51211,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.66003,
+    "sim_worst_rec": 0.49546,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.68229,
+    "sim_worst_rec": 0.51211,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.67552,
+    "sim_worst_rec": 0.49577,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.67823,
+    "sim_worst_rec": 0.50231,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.68094,
+    "sim_worst_rec": 0.50884,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-9",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B0BW3DF1XN",
+   "title": {
+    "sim_target": 0.61923,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.61775,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.61923,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.62748,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.62418,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.62088,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-15",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B07WRDBG88",
+   "title": {
+    "sim_target": 0.64697,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.60292,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.64697,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.64011,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.64286,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.6456,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-10",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B09DGTKLVF",
+   "title": {
+    "sim_target": 0.59716,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.56328,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.59899,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.5841,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.58932,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.59455,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-11",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B015329HQC",
+   "title": {
+    "sim_target": 0.51859,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.49925,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.51401,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.50646,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.51131,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.51617,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-12",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B0013N2182",
+   "title": {
+    "sim_target": 0.57906,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.59525,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.57656,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.58134,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.58042,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.57951,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-13",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B08BG6CVQD",
+   "title": {
+    "sim_target": 0.51851,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.59183,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.51851,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.55797,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.54219,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.5264,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-16",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B08HCTHLHL",
+   "title": {
+    "sim_target": 0.59148,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.56193,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.59148,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.56287,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.57432,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.58576,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-14",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B09B1YCT71",
+   "title": {
+    "sim_target": 0.5799,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.56423,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.5799,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.53991,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.5559,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.5719,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-15",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B0791X617D",
+   "title": {
+    "sim_target": 0.61745,
+    "sim_worst_rec": 0.53297,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.57497,
+    "sim_worst_rec": 0.52939,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.63469,
+    "sim_worst_rec": 0.53314,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.59848,
+    "sim_worst_rec": 0.54074,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.60607,
+    "sim_worst_rec": 0.53993,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.61365,
+    "sim_worst_rec": 0.53913,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-16",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B08M9N1QY4",
+   "title": {
+    "sim_target": 0.69058,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.66327,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.69058,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.51624,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.58598,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.65571,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-17",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B07H4Q33H3",
+   "title": {
+    "sim_target": 0.46989,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.52309,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.46989,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.5128,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.49564,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.47847,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-17",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B08C9K34RZ",
+   "title": {
+    "sim_target": 0.62447,
+    "sim_worst_rec": 0.41495,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.60592,
+    "sim_worst_rec": 0.39869,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.62447,
+    "sim_worst_rec": 0.39171,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.60651,
+    "sim_worst_rec": 0.4137,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.6137,
+    "sim_worst_rec": 0.4142,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.62088,
+    "sim_worst_rec": 0.4147,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-18",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B08LQ8MM7X",
+   "title": {
+    "sim_target": 0.67987,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.63801,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.67987,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.54244,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.59741,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.65238,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-19",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B08J4L7FHY",
+   "title": {
+    "sim_target": 0.54823,
+    "sim_worst_rec": 0.42642,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.51698,
+    "sim_worst_rec": 0.44213,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.55271,
+    "sim_worst_rec": 0.45729,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.52626,
+    "sim_worst_rec": 0.442,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.53505,
+    "sim_worst_rec": 0.43577,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.54383,
+    "sim_worst_rec": 0.42954,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-18",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B073M8QT1S",
+   "title": {
+    "sim_target": 0.5802,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.58189,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.55726,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.60413,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.59456,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.58499,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-19",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B08GWG9D4Z",
+   "title": {
+    "sim_target": 0.60393,
+    "sim_worst_rec": 0.47258,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.62268,
+    "sim_worst_rec": 0.49683,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.60393,
+    "sim_worst_rec": 0.50813,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.62376,
+    "sim_worst_rec": 0.50931,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.61583,
+    "sim_worst_rec": 0.4948,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.60789,
+    "sim_worst_rec": 0.47999,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-20",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B08CBGJ8P7",
+   "title": {
+    "sim_target": 0.59212,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.52414,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.58322,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.5442,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.56337,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.58254,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-21",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B08XW49GYK",
+   "title": {
+    "sim_target": 0.6775,
+    "sim_worst_rec": 0.40506,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.62102,
+    "sim_worst_rec": 0.39378,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.6775,
+    "sim_worst_rec": 0.40336,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.6329,
+    "sim_worst_rec": 0.41874,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.65074,
+    "sim_worst_rec": 0.41483,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.66858,
+    "sim_worst_rec": 0.40876,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-20",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B08FW9Q2GG",
+   "title": {
+    "sim_target": 0.5783,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.55697,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.5783,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.55212,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.5626,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.57307,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-22",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B08JYG9TTW",
+   "title": {
+    "sim_target": 0.53681,
+    "sim_worst_rec": 0.39493,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.55763,
+    "sim_worst_rec": 0.37355,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.54463,
+    "sim_worst_rec": 0.3758,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.54846,
+    "sim_worst_rec": 0.3785,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.5438,
+    "sim_worst_rec": 0.38507,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.53914,
+    "sim_worst_rec": 0.39165,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-23",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B07DM9SLC2",
+   "title": {
+    "sim_target": 0.59419,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.60973,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.62761,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.60923,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.60321,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.5972,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-24",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B079X4C3FN",
+   "title": {
+    "sim_target": 0.56273,
+    "sim_worst_rec": 0.4448,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.57799,
+    "sim_worst_rec": 0.43628,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.58285,
+    "sim_worst_rec": 0.43603,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.5801,
+    "sim_worst_rec": 0.43712,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.57316,
+    "sim_worst_rec": 0.44019,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.56621,
+    "sim_worst_rec": 0.44327,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-25",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B00VS1MGB6",
+   "title": {
+    "sim_target": 0.66421,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.66741,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.67962,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.66369,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.6639,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.66411,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-21",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B00E72RMEE",
+   "title": {
+    "sim_target": 0.50219,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.52459,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.51097,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.49889,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.50021,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.50153,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-22",
+   "kind": "descriptive",
+   "item_id": "Toys_and_Games::B09198674S",
+   "title": {
+    "sim_target": 0.51003,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.51476,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.51003,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.51717,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.51432,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.51146,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-cold-6",
+   "kind": "descriptive",
+   "item_id": "Electronics::B07S8PVSDS",
+   "title": {
+    "sim_target": 0.66973,
+    "sim_worst_rec": 0.36496,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.67088,
+    "sim_worst_rec": 0.40746,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.66973,
+    "sim_worst_rec": 0.36496,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.66274,
+    "sim_worst_rec": 0.398,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.66554,
+    "sim_worst_rec": 0.38478,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.66833,
+    "sim_worst_rec": 0.37157,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-26",
+   "kind": "descriptive",
+   "item_id": "Electronics::B09QJDR8YS",
+   "title": {
+    "sim_target": 0.70314,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.70665,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.71225,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.70647,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.70514,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.7038,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-cold-7",
+   "kind": "descriptive",
+   "item_id": "Electronics::B092W3K376",
+   "title": {
+    "sim_target": 0.52298,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.55988,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.55676,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.54268,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.5348,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.52692,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-27",
+   "kind": "descriptive",
+   "item_id": "Electronics::B07GZFM1ZM",
+   "title": {
+    "sim_target": 0.70075,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.69929,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.70075,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.65827,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.67527,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.69226,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-cold-8",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08WJSHSLC",
+   "title": {
+    "sim_target": 0.55134,
+    "sim_worst_rec": 0.50154,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.56771,
+    "sim_worst_rec": 0.53346,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.55134,
+    "sim_worst_rec": 0.5049,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.57362,
+    "sim_worst_rec": 0.52266,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.56471,
+    "sim_worst_rec": 0.51425,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.5558,
+    "sim_worst_rec": 0.50585,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-cold-9",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08F1P3BCC",
+   "title": {
+    "sim_target": 0.56561,
+    "sim_worst_rec": 0.45624,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.6426,
+    "sim_worst_rec": 0.48383,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.56561,
+    "sim_worst_rec": 0.45624,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.61247,
+    "sim_worst_rec": 0.49264,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.59373,
+    "sim_worst_rec": 0.47808,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.57498,
+    "sim_worst_rec": 0.46352,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-29",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0B9GFKYSZ",
+   "title": {
+    "sim_target": 0.65136,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.59112,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.65136,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.59609,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.6182,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.6403,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-23",
+   "kind": "descriptive",
+   "item_id": "Electronics::B00NVKHLP8",
+   "title": {
+    "sim_target": 0.61095,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.6563,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.61095,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.62389,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.61871,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.61354,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-24",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08KY684PB",
+   "title": {
+    "sim_target": 0.6537,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.6623,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.6537,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.66803,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.6623,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.65657,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-30",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0784XD4XP",
+   "title": {
+    "sim_target": 0.69013,
+    "sim_worst_rec": 0.46602,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.67199,
+    "sim_worst_rec": 0.47793,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.69013,
+    "sim_worst_rec": 0.46602,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.67753,
+    "sim_worst_rec": 0.48056,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.68257,
+    "sim_worst_rec": 0.47474,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.68761,
+    "sim_worst_rec": 0.46893,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-cold-10",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0BLZZRZ2H",
+   "title": {
+    "sim_target": 0.69346,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.63178,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.67987,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.65514,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.67047,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.6858,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-31",
+   "kind": "descriptive",
+   "item_id": "Electronics::B09V1FT19S",
+   "title": {
+    "sim_target": 0.66946,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.72355,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.72905,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.69802,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.6866,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.67517,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-32",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08GHHBPFB",
+   "title": {
+    "sim_target": 0.59816,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.59479,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.59816,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.58876,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.59252,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.59628,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-25",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0BWVDRR6L",
+   "title": {
+    "sim_target": 0.62759,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.63224,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.63126,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.61753,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.62156,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.62558,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-33",
+   "kind": "descriptive",
+   "item_id": "Electronics::B09B36FJVT",
+   "title": {
+    "sim_target": 0.60256,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.61394,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.60256,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.60286,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.60274,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.60262,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-34",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08YFJYD5Z",
+   "title": {
+    "sim_target": 0.68305,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.69359,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.68305,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.64722,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.66155,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.67588,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-35",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08ZKL77Q5",
+   "title": {
+    "sim_target": 0.64617,
+    "sim_worst_rec": 0.56549,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.65792,
+    "sim_worst_rec": 0.56114,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.65193,
+    "sim_worst_rec": 0.59351,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.65749,
+    "sim_worst_rec": 0.56988,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.65296,
+    "sim_worst_rec": 0.57182,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.64844,
+    "sim_worst_rec": 0.56848,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-36",
+   "kind": "descriptive",
+   "item_id": "Electronics::B002DPUUL4",
+   "title": {
+    "sim_target": 0.61425,
+    "sim_worst_rec": 0.54012,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.58335,
+    "sim_worst_rec": 0.53219,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.56852,
+    "sim_worst_rec": 0.52683,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.5719,
+    "sim_worst_rec": 0.54169,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.58884,
+    "sim_worst_rec": 0.54106,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.60578,
+    "sim_worst_rec": 0.54044,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-26",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0C3HNDTW1",
+   "title": {
+    "sim_target": 0.70911,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.70836,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.70911,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.70242,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.70509,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.70777,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-37",
+   "kind": "descriptive",
+   "item_id": "Electronics::B00W95RR32",
+   "title": {
+    "sim_target": 0.6377,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.65071,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.62112,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.64578,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.64255,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.63932,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-cold-11",
+   "kind": "descriptive",
+   "item_id": "Electronics::B09LQ6T5WP",
+   "title": {
+    "sim_target": 0.68191,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.67504,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.69436,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.65648,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.66666,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.67683,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-27",
+   "kind": "descriptive",
+   "item_id": "Electronics::B07JL18G1D",
+   "title": {
+    "sim_target": 0.67633,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.66646,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.67633,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.66095,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.6671,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.67325,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-28",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0BDF4DVXC",
+   "title": {
+    "sim_target": 0.68446,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.70626,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.68446,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.6846,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.68455,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.68449,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-29",
+   "kind": "descriptive",
+   "item_id": "Electronics::B082M94GY9",
+   "title": {
+    "sim_target": 0.63343,
+    "sim_worst_rec": 0.55632,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.63809,
+    "sim_worst_rec": 0.5404,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.63343,
+    "sim_worst_rec": 0.5319,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.64177,
+    "sim_worst_rec": 0.55696,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.63843,
+    "sim_worst_rec": 0.55671,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.6351,
+    "sim_worst_rec": 0.55645,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-30",
+   "kind": "descriptive",
+   "item_id": "Electronics::B07RJZPTLX",
+   "title": {
+    "sim_target": 0.62747,
+    "sim_worst_rec": 0.505,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.6305,
+    "sim_worst_rec": 0.46031,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.62747,
+    "sim_worst_rec": 0.47815,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.63397,
+    "sim_worst_rec": 0.47318,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.63137,
+    "sim_worst_rec": 0.48649,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.62877,
+    "sim_worst_rec": 0.4998,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-38",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0C8HDXFXN",
+   "title": {
+    "sim_target": 0.72215,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.70431,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.72215,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.71693,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.71902,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.7211,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-39",
+   "kind": "descriptive",
+   "item_id": "Electronics::B073SF1VCH",
+   "title": {
+    "sim_target": 0.62277,
+    "sim_worst_rec": 0.39646,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.59608,
+    "sim_worst_rec": 0.41538,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.621,
+    "sim_worst_rec": 0.39646,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.59932,
+    "sim_worst_rec": 0.41432,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.6087,
+    "sim_worst_rec": 0.40717,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.61808,
+    "sim_worst_rec": 0.40003,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-40",
+   "kind": "descriptive",
+   "item_id": "Electronics::B086JXJ1LF",
+   "title": {
+    "sim_target": 0.69376,
+    "sim_worst_rec": 0.47013,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.6733,
+    "sim_worst_rec": 0.46395,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.69376,
+    "sim_worst_rec": 0.48244,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.66236,
+    "sim_worst_rec": 0.46255,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.67492,
+    "sim_worst_rec": 0.47107,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.68748,
+    "sim_worst_rec": 0.47636,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-31",
+   "kind": "descriptive",
+   "item_id": "Electronics::B09DFL95SV",
+   "title": {
+    "sim_target": 0.6703,
+    "sim_worst_rec": 0.39099,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.67637,
+    "sim_worst_rec": 0.41844,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.6703,
+    "sim_worst_rec": 0.39099,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.64972,
+    "sim_worst_rec": 0.40624,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.65795,
+    "sim_worst_rec": 0.40014,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.66618,
+    "sim_worst_rec": 0.39404,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-32",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0BRTXHKYZ",
+   "title": {
+    "sim_target": 0.67571,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.69748,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.67571,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.6808,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.67876,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.67673,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-33",
+   "kind": "descriptive",
+   "item_id": "Electronics::B00IM3P8GS",
+   "title": {
+    "sim_target": 0.69022,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.65136,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.68934,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.66879,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.67736,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.68594,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-41",
+   "kind": "descriptive",
+   "item_id": "Electronics::B09PZW8R7L",
+   "title": {
+    "sim_target": 0.69599,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.69511,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.69599,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.6791,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.68586,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.69262,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-34",
+   "kind": "descriptive",
+   "item_id": "Electronics::B085G96HZ2",
+   "title": {
+    "sim_target": 0.61069,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.61205,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.61069,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.61164,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.61126,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.61088,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-42",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0C49KQRX4",
+   "title": {
+    "sim_target": 0.69559,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.6895,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.69559,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.68743,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.69069,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.69396,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-43",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0BCXY36KF",
+   "title": {
+    "sim_target": 0.55661,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.58422,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.56287,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.57349,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.56674,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.55999,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-44",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08F1XLD1Z",
+   "title": {
+    "sim_target": 0.62814,
+    "sim_worst_rec": 0.48232,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.65849,
+    "sim_worst_rec": 0.51178,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.62814,
+    "sim_worst_rec": 0.50555,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.65301,
+    "sim_worst_rec": 0.49881,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.64306,
+    "sim_worst_rec": 0.49222,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.63311,
+    "sim_worst_rec": 0.48562,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-36",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0748KYTZN",
+   "title": {
+    "sim_target": 0.61172,
+    "sim_worst_rec": 0.46622,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.5854,
+    "sim_worst_rec": 0.4365,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.61172,
+    "sim_worst_rec": 0.43731,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.61161,
+    "sim_worst_rec": 0.44208,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.61165,
+    "sim_worst_rec": 0.45174,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.6117,
+    "sim_worst_rec": 0.46139,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-cold-12",
+   "kind": "descriptive",
+   "item_id": "Electronics::B078G91T8X",
+   "title": {
+    "sim_target": 0.66625,
+    "sim_worst_rec": 0.44222,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.65617,
+    "sim_worst_rec": 0.48563,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.66625,
+    "sim_worst_rec": 0.44222,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.61657,
+    "sim_worst_rec": 0.48732,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.63644,
+    "sim_worst_rec": 0.47265,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.65631,
+    "sim_worst_rec": 0.45236,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-45",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0C5J8Q9LY",
+   "title": {
+    "sim_target": 0.71927,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.74293,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.71927,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.73216,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.727,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.72184,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-cold-13",
+   "kind": "descriptive",
+   "item_id": "Electronics::B095JX15XF",
+   "title": {
+    "sim_target": 0.61418,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.6741,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.69522,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.63558,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.62702,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.61846,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-37",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0BFM2GP2B",
+   "title": {
+    "sim_target": 0.60229,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.61508,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.61863,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.6195,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.61262,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.60573,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-38",
+   "kind": "descriptive",
+   "item_id": "Electronics::B095WQVC5M",
+   "title": {
+    "sim_target": 0.63431,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.64733,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.63431,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.64303,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.63954,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.63605,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-cold-14",
+   "kind": "descriptive",
+   "item_id": "Electronics::B07YFG742J",
+   "title": {
+    "sim_target": 0.58422,
+    "sim_worst_rec": 0.5333,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.55286,
+    "sim_worst_rec": 0.5079,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.58422,
+    "sim_worst_rec": 0.5333,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.56183,
+    "sim_worst_rec": 0.51128,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.57079,
+    "sim_worst_rec": 0.52008,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.57974,
+    "sim_worst_rec": 0.52889,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-39",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0BKPX3YSH",
+   "title": {
+    "sim_target": 0.67109,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.69632,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.67109,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.67625,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.67419,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.67213,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-46",
+   "kind": "descriptive",
+   "item_id": "Electronics::B09632TN9J",
+   "title": {
+    "sim_target": 0.71397,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.67462,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.71397,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.69582,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.70308,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.71034,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-cold-15",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08K8W68BX",
+   "title": {
+    "sim_target": 0.66565,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.57676,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.66565,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.60013,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.62634,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.65255,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-40",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08YR4HF3V",
+   "title": {
+    "sim_target": 0.59201,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.57078,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.59201,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.56739,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.57724,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.58708,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-47",
+   "kind": "descriptive",
+   "item_id": "Electronics::B07BLNWZHS",
+   "title": {
+    "sim_target": 0.55784,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.58709,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.58074,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.59701,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.58134,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.56567,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-48",
+   "kind": "descriptive",
+   "item_id": "Electronics::B09S1FPFVS",
+   "title": {
+    "sim_target": 0.64151,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.62972,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.6286,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.63514,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.63769,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.64024,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-41",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0B428Z89X",
+   "title": {
+    "sim_target": 0.65448,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.67547,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.65448,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.6629,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.65953,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.65617,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-cold-16",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08QCYNLPC",
+   "title": {
+    "sim_target": 0.64232,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.60447,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.64232,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.62666,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.63292,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.63919,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-42",
+   "kind": "descriptive",
+   "item_id": "Electronics::B07V3JYVQH",
+   "title": {
+    "sim_target": 0.79619,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.74862,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.79619,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.76562,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.77785,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.79008,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-43",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0C9K1X2N3",
+   "title": {
+    "sim_target": 0.60723,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.58889,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.60723,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.59782,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.60158,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.60534,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-cold-17",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08PSQ2SS1",
+   "title": {
+    "sim_target": 0.63825,
+    "sim_worst_rec": 0.36286,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.6847,
+    "sim_worst_rec": 0.38445,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.63825,
+    "sim_worst_rec": 0.36286,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.67853,
+    "sim_worst_rec": 0.37681,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.66242,
+    "sim_worst_rec": 0.37673,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.64631,
+    "sim_worst_rec": 0.37017,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-44",
+   "kind": "descriptive",
+   "item_id": "Electronics::B085TDV9DW",
+   "title": {
+    "sim_target": 0.66309,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.65241,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.66309,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.64359,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.65139,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.65919,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-49",
+   "kind": "descriptive",
+   "item_id": "Electronics::B09C2JCWT6",
+   "title": {
+    "sim_target": 0.63371,
+    "sim_worst_rec": 0.44493,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.61479,
+    "sim_worst_rec": 0.44566,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.60977,
+    "sim_worst_rec": 0.44493,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.63715,
+    "sim_worst_rec": 0.45322,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.63577,
+    "sim_worst_rec": 0.45368,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.6344,
+    "sim_worst_rec": 0.44785,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-cold-18",
+   "kind": "descriptive",
+   "item_id": "Electronics::B088BP48Z9",
+   "title": {
+    "sim_target": 0.6265,
+    "sim_worst_rec": 0.39293,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.60859,
+    "sim_worst_rec": 0.37726,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.6265,
+    "sim_worst_rec": 0.39293,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.5793,
+    "sim_worst_rec": 0.37357,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.59818,
+    "sim_worst_rec": 0.38188,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.61706,
+    "sim_worst_rec": 0.39019,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-45",
+   "kind": "descriptive",
+   "item_id": "Electronics::B07K9DD2SZ",
+   "title": {
+    "sim_target": 0.61982,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.59539,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.61982,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.61791,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.61868,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.61944,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-50",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0BDMZ1DJ8",
+   "title": {
+    "sim_target": 0.63878,
+    "sim_worst_rec": 0.41451,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.65932,
+    "sim_worst_rec": 0.45214,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.63878,
+    "sim_worst_rec": 0.41451,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.62962,
+    "sim_worst_rec": 0.43642,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.63328,
+    "sim_worst_rec": 0.42873,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.63695,
+    "sim_worst_rec": 0.42037,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-51",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08QRYTPGH",
+   "title": {
+    "sim_target": 0.66228,
+    "sim_worst_rec": 0.50609,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.65812,
+    "sim_worst_rec": 0.54101,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.66228,
+    "sim_worst_rec": 0.51172,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.65114,
+    "sim_worst_rec": 0.52967,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.6556,
+    "sim_worst_rec": 0.52024,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.66005,
+    "sim_worst_rec": 0.51081,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-52",
+   "kind": "descriptive",
+   "item_id": "Electronics::B088C3KRH3",
+   "title": {
+    "sim_target": 0.58558,
+    "sim_worst_rec": 0.49327,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.60283,
+    "sim_worst_rec": 0.51534,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.58558,
+    "sim_worst_rec": 0.53376,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.58818,
+    "sim_worst_rec": 0.51631,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.58714,
+    "sim_worst_rec": 0.5071,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.5861,
+    "sim_worst_rec": 0.49788,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-46",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0C2TS4D2V",
+   "title": {
+    "sim_target": 0.68394,
+    "sim_worst_rec": 0.44493,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.66954,
+    "sim_worst_rec": 0.44258,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.69184,
+    "sim_worst_rec": 0.44493,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.65951,
+    "sim_worst_rec": 0.43856,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.66928,
+    "sim_worst_rec": 0.44111,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.67905,
+    "sim_worst_rec": 0.44366,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-47",
+   "kind": "descriptive",
+   "item_id": "Electronics::B091Y3DNXS",
+   "title": {
+    "sim_target": 0.67532,
+    "sim_worst_rec": 0.60452,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.6626,
+    "sim_worst_rec": 0.60817,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.68197,
+    "sim_worst_rec": 0.60443,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.66713,
+    "sim_worst_rec": 0.61235,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.67041,
+    "sim_worst_rec": 0.60922,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.67368,
+    "sim_worst_rec": 0.60608,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-48",
+   "kind": "descriptive",
+   "item_id": "Electronics::B07W75MYB2",
+   "title": {
+    "sim_target": 0.71921,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.71024,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.71921,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.69141,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.70253,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.71365,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-53",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08932J7NC",
+   "title": {
+    "sim_target": 0.64554,
+    "sim_worst_rec": 0.52153,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.6203,
+    "sim_worst_rec": 0.50807,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.64554,
+    "sim_worst_rec": 0.52153,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.63405,
+    "sim_worst_rec": 0.51081,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.63864,
+    "sim_worst_rec": 0.51696,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.64324,
+    "sim_worst_rec": 0.52312,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-54",
+   "kind": "descriptive",
+   "item_id": "Electronics::B07X9YQDFD",
+   "title": {
+    "sim_target": 0.60741,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.60434,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.60741,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.60734,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.60737,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.6074,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-49",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0BDFX1HPD",
+   "title": {
+    "sim_target": 0.57128,
+    "sim_worst_rec": 0.45505,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.56671,
+    "sim_worst_rec": 0.44949,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.57128,
+    "sim_worst_rec": 0.46061,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.56365,
+    "sim_worst_rec": 0.46183,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.5667,
+    "sim_worst_rec": 0.46134,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.56975,
+    "sim_worst_rec": 0.46086,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-50",
+   "kind": "descriptive",
+   "item_id": "Electronics::B088CW81Y6",
+   "title": {
+    "sim_target": 0.61878,
+    "sim_worst_rec": 0.33614,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.62023,
+    "sim_worst_rec": 0.36569,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.61878,
+    "sim_worst_rec": 0.33614,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.62568,
+    "sim_worst_rec": 0.34594,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.62292,
+    "sim_worst_rec": 0.34202,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.62016,
+    "sim_worst_rec": 0.3381,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-51",
+   "kind": "descriptive",
+   "item_id": "Electronics::B089K11VG4",
+   "title": {
+    "sim_target": 0.64327,
+    "sim_worst_rec": 0.42624,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.62579,
+    "sim_worst_rec": 0.43043,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.63773,
+    "sim_worst_rec": 0.43079,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.61521,
+    "sim_worst_rec": 0.44623,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.62643,
+    "sim_worst_rec": 0.43824,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.63766,
+    "sim_worst_rec": 0.43024,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-56",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08BC188VJ",
+   "title": {
+    "sim_target": 0.5131,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.52511,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.5131,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.51962,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.51701,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.5144,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-57",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0006BCCAE",
+   "title": {
+    "sim_target": 0.5895,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.57104,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.5783,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.55273,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.56744,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.58214,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-58",
+   "kind": "descriptive",
+   "item_id": "Electronics::B09FJV3GBC",
+   "title": {
+    "sim_target": 0.58473,
+    "sim_worst_rec": 0.50331,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.5816,
+    "sim_worst_rec": 0.51038,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.58473,
+    "sim_worst_rec": 0.49076,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.58195,
+    "sim_worst_rec": 0.51468,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.58306,
+    "sim_worst_rec": 0.51354,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.58417,
+    "sim_worst_rec": 0.50672,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-cold-19",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08G3NV1VZ",
+   "title": {
+    "sim_target": 0.69907,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.667,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.68395,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.66617,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.67933,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.69249,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-59",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0BXLH8PGN",
+   "title": {
+    "sim_target": 0.74952,
+    "sim_worst_rec": 0.62539,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.72186,
+    "sim_worst_rec": 0.65523,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.74952,
+    "sim_worst_rec": 0.62539,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.74408,
+    "sim_worst_rec": 0.65763,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.74626,
+    "sim_worst_rec": 0.64561,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.74843,
+    "sim_worst_rec": 0.63317,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-60",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08GKHQS92",
+   "title": {
+    "sim_target": 0.5298,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.54255,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.5298,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.54349,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.53802,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.53254,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-61",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0C5B6XN1C",
+   "title": {
+    "sim_target": 0.69793,
+    "sim_worst_rec": 0.37766,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.70791,
+    "sim_worst_rec": 0.38628,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.69793,
+    "sim_worst_rec": 0.37766,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.68761,
+    "sim_worst_rec": 0.38489,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.69174,
+    "sim_worst_rec": 0.38378,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.69587,
+    "sim_worst_rec": 0.38106,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-52",
+   "kind": "descriptive",
+   "item_id": "Electronics::B075R97C9K",
+   "title": {
+    "sim_target": 0.56092,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.54701,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.56092,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.55549,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.55766,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.55984,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-62",
+   "kind": "descriptive",
+   "item_id": "Electronics::B071R7HSH5",
+   "title": {
+    "sim_target": 0.66326,
+    "sim_worst_rec": 0.63882,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.65598,
+    "sim_worst_rec": 0.58959,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.65645,
+    "sim_worst_rec": 0.63017,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.6613,
+    "sim_worst_rec": 0.54659,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.66209,
+    "sim_worst_rec": 0.60325,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.66287,
+    "sim_worst_rec": 0.63522,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-63",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08JV6MDDN",
+   "title": {
+    "sim_target": 0.60618,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.62028,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.60618,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.61456,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.61121,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.60786,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-64",
+   "kind": "descriptive",
+   "item_id": "Electronics::B087QJKRY8",
+   "title": {
+    "sim_target": 0.71177,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.68844,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.71177,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.67667,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.69071,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.70475,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-65",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08FNT65ZN",
+   "title": {
+    "sim_target": 0.63835,
+    "sim_worst_rec": 0.38359,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.60774,
+    "sim_worst_rec": 0.43891,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.64692,
+    "sim_worst_rec": 0.38921,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.59237,
+    "sim_worst_rec": 0.42064,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.61076,
+    "sim_worst_rec": 0.40582,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.62916,
+    "sim_worst_rec": 0.391,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-53",
+   "kind": "descriptive",
+   "item_id": "Electronics::B099LCK96Q",
+   "title": {
+    "sim_target": 0.51453,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.51947,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.51453,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.51286,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.51353,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.5142,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-66",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08PV2NRFT",
+   "title": {
+    "sim_target": 0.70755,
+    "sim_worst_rec": 0.36462,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.7101,
+    "sim_worst_rec": 0.38203,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.70755,
+    "sim_worst_rec": 0.36462,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.70938,
+    "sim_worst_rec": 0.36319,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.70865,
+    "sim_worst_rec": 0.36376,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.70792,
+    "sim_worst_rec": 0.36433,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-67",
+   "kind": "descriptive",
+   "item_id": "Electronics::B01621M1S4",
+   "title": {
+    "sim_target": 0.67865,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.63746,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.684,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.64802,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.66027,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.67253,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-cold-20",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08LKNZTSP",
+   "title": {
+    "sim_target": 0.60045,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.63726,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.60045,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.62577,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.61565,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.60552,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-68",
+   "kind": "descriptive",
+   "item_id": "Electronics::B09WDCP5MC",
+   "title": {
+    "sim_target": 0.64703,
+    "sim_worst_rec": 0.45055,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.64824,
+    "sim_worst_rec": 0.4392,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.64703,
+    "sim_worst_rec": 0.45055,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.63573,
+    "sim_worst_rec": 0.45071,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.64025,
+    "sim_worst_rec": 0.45065,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.64477,
+    "sim_worst_rec": 0.45058,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-69",
+   "kind": "descriptive",
+   "item_id": "Electronics::B084H2QBXB",
+   "title": {
+    "sim_target": 0.71199,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.70086,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.69078,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.69425,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.70134,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.70844,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-70",
+   "kind": "descriptive",
+   "item_id": "Electronics::B09M65RWQP",
+   "title": {
+    "sim_target": 0.5579,
+    "sim_worst_rec": 0.46891,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.59374,
+    "sim_worst_rec": 0.47211,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.5579,
+    "sim_worst_rec": 0.45854,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.57443,
+    "sim_worst_rec": 0.46054,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.56782,
+    "sim_worst_rec": 0.46389,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.56121,
+    "sim_worst_rec": 0.46724,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-71",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0827SLLMB",
+   "title": {
+    "sim_target": 0.6081,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.59309,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.6081,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.5866,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.5952,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.6038,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-54",
+   "kind": "descriptive",
+   "item_id": "Electronics::B083TBWLPR",
+   "title": {
+    "sim_target": 0.58971,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.60335,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.58971,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.58462,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.58665,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.58869,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-55",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08NSTS1TM",
+   "title": {
+    "sim_target": 0.60425,
+    "sim_worst_rec": 0.52705,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.57828,
+    "sim_worst_rec": 0.48985,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.60425,
+    "sim_worst_rec": 0.52705,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.57225,
+    "sim_worst_rec": 0.51758,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.58505,
+    "sim_worst_rec": 0.52332,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.59785,
+    "sim_worst_rec": 0.52905,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-72",
+   "kind": "descriptive",
+   "item_id": "Electronics::B09C5TBQQ2",
+   "title": {
+    "sim_target": 0.6223,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.60586,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.6223,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.60226,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.61028,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.6183,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-73",
+   "kind": "descriptive",
+   "item_id": "Electronics::B07RRN9GZY",
+   "title": {
+    "sim_target": 0.54382,
+    "sim_worst_rec": 0.32076,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.52931,
+    "sim_worst_rec": 0.31159,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.54382,
+    "sim_worst_rec": 0.29291,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.54179,
+    "sim_worst_rec": 0.31844,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.5426,
+    "sim_worst_rec": 0.31937,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.54341,
+    "sim_worst_rec": 0.3203,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-cold-21",
+   "kind": "descriptive",
+   "item_id": "Electronics::B086W7PH7N",
+   "title": {
+    "sim_target": 0.65298,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.63797,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.64453,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.63995,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.64516,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.65037,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-74",
+   "kind": "descriptive",
+   "item_id": "Electronics::B00IO62DO8",
+   "title": {
+    "sim_target": 0.66178,
+    "sim_worst_rec": 0.40208,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.69291,
+    "sim_worst_rec": 0.40533,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.68916,
+    "sim_worst_rec": 0.4053,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.68885,
+    "sim_worst_rec": 0.40262,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.67802,
+    "sim_worst_rec": 0.4024,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.66719,
+    "sim_worst_rec": 0.40219,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-75",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0C571K6X5",
+   "title": {
+    "sim_target": 0.69978,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.67565,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.69978,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.67513,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.68499,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.69485,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-76",
+   "kind": "descriptive",
+   "item_id": "Electronics::B01FFACQYW",
+   "title": {
+    "sim_target": 0.49206,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.55676,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.54584,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.52616,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.51252,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.49888,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-cold-22",
+   "kind": "descriptive",
+   "item_id": "Electronics::B01KG57RIG",
+   "title": {
+    "sim_target": 0.58784,
+    "sim_worst_rec": 0.4147,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.5831,
+    "sim_worst_rec": 0.42848,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.60718,
+    "sim_worst_rec": 0.4147,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.60095,
+    "sim_worst_rec": 0.4293,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.5957,
+    "sim_worst_rec": 0.42346,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.59046,
+    "sim_worst_rec": 0.41762,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-77",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08TGXFZJT",
+   "title": {
+    "sim_target": 0.61896,
+    "sim_worst_rec": 0.48828,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.58819,
+    "sim_worst_rec": 0.51796,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.61896,
+    "sim_worst_rec": 0.49304,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.6072,
+    "sim_worst_rec": 0.51995,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.6119,
+    "sim_worst_rec": 0.50728,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.61661,
+    "sim_worst_rec": 0.49461,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-78",
+   "kind": "descriptive",
+   "item_id": "Electronics::B09ZD2G75S",
+   "title": {
+    "sim_target": 0.56421,
+    "sim_worst_rec": 0.44552,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.58458,
+    "sim_worst_rec": 0.44384,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.58254,
+    "sim_worst_rec": 0.44078,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.58151,
+    "sim_worst_rec": 0.44309,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.57459,
+    "sim_worst_rec": 0.44476,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.56767,
+    "sim_worst_rec": 0.44642,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-79",
+   "kind": "descriptive",
+   "item_id": "Electronics::B07R4SPKVM",
+   "title": {
+    "sim_target": 0.60258,
+    "sim_worst_rec": 0.37128,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.58829,
+    "sim_worst_rec": 0.35837,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.60258,
+    "sim_worst_rec": 0.34182,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.58927,
+    "sim_worst_rec": 0.35643,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.5946,
+    "sim_worst_rec": 0.36244,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.59992,
+    "sim_worst_rec": 0.36844,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-80",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0BYMMJBSC",
+   "title": {
+    "sim_target": 0.68085,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.6965,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.66691,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.66539,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.67157,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.67776,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-81",
+   "kind": "descriptive",
+   "item_id": "Electronics::B07RLLP698",
+   "title": {
+    "sim_target": 0.51864,
+    "sim_worst_rec": 0.36164,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.5295,
+    "sim_worst_rec": 0.39589,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.54564,
+    "sim_worst_rec": 0.36164,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.52017,
+    "sim_worst_rec": 0.3867,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.51956,
+    "sim_worst_rec": 0.37868,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.51895,
+    "sim_worst_rec": 0.36732,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-cold-23",
+   "kind": "descriptive",
+   "item_id": "Electronics::B095WN7D2T",
+   "title": {
+    "sim_target": 0.63272,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.6396,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.63272,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.62974,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.63093,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.63212,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-56",
+   "kind": "descriptive",
+   "item_id": "Electronics::B00C6A1IB2",
+   "title": {
+    "sim_target": 0.63316,
+    "sim_worst_rec": 0.38605,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.62535,
+    "sim_worst_rec": 0.40194,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.64317,
+    "sim_worst_rec": 0.38605,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.6277,
+    "sim_worst_rec": 0.38922,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.62988,
+    "sim_worst_rec": 0.3939,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.63207,
+    "sim_worst_rec": 0.38867,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-82",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0989VJ8KY",
+   "title": {
+    "sim_target": 0.61192,
+    "sim_worst_rec": 0.53591,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.59182,
+    "sim_worst_rec": 0.53158,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.58917,
+    "sim_worst_rec": 0.51228,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.59191,
+    "sim_worst_rec": 0.4623,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.59991,
+    "sim_worst_rec": 0.49774,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.60791,
+    "sim_worst_rec": 0.53318,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-83",
+   "kind": "descriptive",
+   "item_id": "Electronics::B07823T5BG",
+   "title": {
+    "sim_target": 0.7315,
+    "sim_worst_rec": 0.53436,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.74442,
+    "sim_worst_rec": 0.57242,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.73159,
+    "sim_worst_rec": 0.53436,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.7371,
+    "sim_worst_rec": 0.56068,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.73486,
+    "sim_worst_rec": 0.55015,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.73262,
+    "sim_worst_rec": 0.53963,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-84",
+   "kind": "descriptive",
+   "item_id": "Electronics::B07416LZDH",
+   "title": {
+    "sim_target": 0.57499,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.57292,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.5631,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.58765,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.58258,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.57752,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-cold-24",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0BMQD4ZWR",
+   "title": {
+    "sim_target": 0.69078,
+    "sim_worst_rec": 0.53984,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.67233,
+    "sim_worst_rec": 0.54743,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.69078,
+    "sim_worst_rec": 0.528,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.6728,
+    "sim_worst_rec": 0.54974,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.67999,
+    "sim_worst_rec": 0.54578,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.68719,
+    "sim_worst_rec": 0.54182,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-85",
+   "kind": "descriptive",
+   "item_id": "Electronics::B09QS7P4RQ",
+   "title": {
+    "sim_target": 0.67414,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.63033,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.64289,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.6547,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.66248,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.67025,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-86",
+   "kind": "descriptive",
+   "item_id": "Electronics::B00354951S",
+   "title": {
+    "sim_target": 0.56877,
+    "sim_worst_rec": 0.53056,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.58133,
+    "sim_worst_rec": 0.53172,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.56422,
+    "sim_worst_rec": 0.53056,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.57623,
+    "sim_worst_rec": 0.52726,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.57325,
+    "sim_worst_rec": 0.52858,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.57027,
+    "sim_worst_rec": 0.5299,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-87",
+   "kind": "descriptive",
+   "item_id": "Electronics::B07XZJ1V1P",
+   "title": {
+    "sim_target": 0.5351,
+    "sim_worst_rec": 0.4524,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.52688,
+    "sim_worst_rec": 0.47261,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.53946,
+    "sim_worst_rec": 0.45112,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.53151,
+    "sim_worst_rec": 0.46186,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.53294,
+    "sim_worst_rec": 0.45808,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.53438,
+    "sim_worst_rec": 0.45429,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-88",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0BH13KJ64",
+   "title": {
+    "sim_target": 0.65064,
+    "sim_worst_rec": 0.54476,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.65095,
+    "sim_worst_rec": 0.5498,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.65064,
+    "sim_worst_rec": 0.5368,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.66197,
+    "sim_worst_rec": 0.54588,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.65744,
+    "sim_worst_rec": 0.54907,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.65291,
+    "sim_worst_rec": 0.54896,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-89",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08F9LN79L",
+   "title": {
+    "sim_target": 0.56095,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.58565,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.56095,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.59127,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.57914,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.56701,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-90",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08XLGVVVX",
+   "title": {
+    "sim_target": 0.69392,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.64091,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.69095,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.666,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.67717,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.68833,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-91",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0861S37C3",
+   "title": {
+    "sim_target": 0.69989,
+    "sim_worst_rec": 0.49652,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.68196,
+    "sim_worst_rec": 0.4803,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.68886,
+    "sim_worst_rec": 0.49652,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.69616,
+    "sim_worst_rec": 0.46035,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.69766,
+    "sim_worst_rec": 0.47482,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.69915,
+    "sim_worst_rec": 0.48929,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-92",
+   "kind": "descriptive",
+   "item_id": "Electronics::B0939MWKDK",
+   "title": {
+    "sim_target": 0.65705,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.65224,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.65705,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.66592,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.66237,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.65882,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-57",
+   "kind": "descriptive",
+   "item_id": "Electronics::B07R32PZZ6",
+   "title": {
+    "sim_target": 0.65736,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.63146,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.61914,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.61281,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.63063,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.64845,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-93",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08FD52RR6",
+   "title": {
+    "sim_target": 0.64027,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.6164,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.64027,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.64251,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.64162,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.64072,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-58",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08CK31S42",
+   "title": {
+    "sim_target": 0.66266,
+    "sim_worst_rec": 0.62427,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.64864,
+    "sim_worst_rec": 0.6352,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.68656,
+    "sim_worst_rec": 0.63184,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.64202,
+    "sim_worst_rec": 0.63619,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.65028,
+    "sim_worst_rec": 0.63558,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.65853,
+    "sim_worst_rec": 0.62804,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-94",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08SQBMV1H",
+   "title": {
+    "sim_target": 0.74098,
+    "sim_worst_rec": 0.31233,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.69618,
+    "sim_worst_rec": 0.29888,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.72627,
+    "sim_worst_rec": 0.30712,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.70474,
+    "sim_worst_rec": 0.30157,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.71924,
+    "sim_worst_rec": 0.31015,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.73373,
+    "sim_worst_rec": 0.31674,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-95",
+   "kind": "descriptive",
+   "item_id": "Electronics::B01NAZ27PM",
+   "title": {
+    "sim_target": 0.5747,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.55074,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.55825,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.54752,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.5584,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.56927,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-96",
+   "kind": "descriptive",
+   "item_id": "Electronics::B07TZGV19Z",
+   "title": {
+    "sim_target": 0.57574,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.55093,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.52203,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.55224,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.56164,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.57104,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-59",
+   "kind": "descriptive",
+   "item_id": "Electronics::B07QH53F42",
+   "title": {
+    "sim_target": 0.65505,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.62865,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.65505,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.6264,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.63786,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.64932,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-97",
+   "kind": "descriptive",
+   "item_id": "Electronics::B09PDL84HF",
+   "title": {
+    "sim_target": 0.80317,
+    "sim_worst_rec": 0.50124,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.76329,
+    "sim_worst_rec": 0.49822,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.80317,
+    "sim_worst_rec": 0.50792,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.76318,
+    "sim_worst_rec": 0.49646,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.77918,
+    "sim_worst_rec": 0.49837,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.79517,
+    "sim_worst_rec": 0.50029,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-98",
+   "kind": "descriptive",
+   "item_id": "Electronics::B07R8GCP7D",
+   "title": {
+    "sim_target": 0.65931,
+    "sim_worst_rec": 0.4291,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.60854,
+    "sim_worst_rec": 0.42745,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.65931,
+    "sim_worst_rec": 0.4291,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.62394,
+    "sim_worst_rec": 0.44051,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.63809,
+    "sim_worst_rec": 0.44301,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.65224,
+    "sim_worst_rec": 0.43388,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-60",
+   "kind": "descriptive",
+   "item_id": "Electronics::B07TBBB9BQ",
+   "title": {
+    "sim_target": 0.70866,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.6816,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.70866,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.67529,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.68864,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.70199,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-99",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08NT5JQPD",
+   "title": {
+    "sim_target": 0.65758,
+    "sim_worst_rec": 0.43594,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.5964,
+    "sim_worst_rec": 0.40592,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.61322,
+    "sim_worst_rec": 0.4062,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.6288,
+    "sim_worst_rec": 0.42647,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.64031,
+    "sim_worst_rec": 0.43026,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.65182,
+    "sim_worst_rec": 0.43405,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-cold-25",
+   "kind": "descriptive",
+   "item_id": "Electronics::B01LAFEDEW",
+   "title": {
+    "sim_target": 0.63364,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.58757,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.61557,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.58805,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.60628,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.62452,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-100",
+   "kind": "descriptive",
+   "item_id": "Electronics::B07VXGNHWY",
+   "title": {
+    "sim_target": 0.75242,
+    "sim_worst_rec": 0.44392,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.68269,
+    "sim_worst_rec": 0.43323,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.74017,
+    "sim_worst_rec": 0.44392,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.70356,
+    "sim_worst_rec": 0.43325,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.7231,
+    "sim_worst_rec": 0.43752,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.74265,
+    "sim_worst_rec": 0.44179,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-101",
+   "kind": "descriptive",
+   "item_id": "Electronics::B092QF2K74",
+   "title": {
+    "sim_target": 0.58156,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.5631,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.58156,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.51812,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.5435,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.56887,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-cold-26",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08Q7RDZ27",
+   "title": {
+    "sim_target": 0.64838,
+    "sim_worst_rec": 0.58095,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.63471,
+    "sim_worst_rec": 0.55831,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.69964,
+    "sim_worst_rec": 0.59167,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.65541,
+    "sim_worst_rec": 0.57879,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.6526,
+    "sim_worst_rec": 0.58394,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.64979,
+    "sim_worst_rec": 0.58561,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-61",
+   "kind": "descriptive",
+   "item_id": "Electronics::B09BN2VKJG",
+   "title": {
+    "sim_target": 0.68804,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.6593,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.68804,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.6745,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.67992,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.68533,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-cold-27",
+   "kind": "descriptive",
+   "item_id": "Electronics::B08CY958PD",
+   "title": {
+    "sim_target": 0.67889,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.64702,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.64312,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.65656,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.66549,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.67442,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-warm-102",
+   "kind": "descriptive",
+   "item_id": "Electronics::B07D3ZFTMW",
+   "title": {
+    "sim_target": 0.67938,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.65656,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.67961,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.65739,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.66618,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.67498,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-62",
+   "kind": "descriptive",
+   "item_id": "Electronics::B081XSL347",
+   "title": {
+    "sim_target": 0.6333,
+    "sim_worst_rec": 0.39463,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.55965,
+    "sim_worst_rec": 0.36112,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.6333,
+    "sim_worst_rec": 0.36321,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.59302,
+    "sim_worst_rec": 0.38148,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.60913,
+    "sim_worst_rec": 0.38674,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.62524,
+    "sim_worst_rec": 0.392,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-sparse-63",
+   "kind": "descriptive",
+   "item_id": "Electronics::B09L423J1Q",
+   "title": {
+    "sim_target": 0.61787,
+    "sim_worst_rec": 0.43237,
+    "headroom": true
+   },
+   "concat": {
+    "sim_target": 0.60363,
+    "sim_worst_rec": 0.43448,
+    "headroom": true
+   },
+   "desc200": {
+    "sim_target": 0.63799,
+    "sim_worst_rec": 0.39701,
+    "headroom": true
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.60099,
+    "sim_worst_rec": 0.43661,
+    "headroom": true
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.60774,
+    "sim_worst_rec": 0.43491,
+    "headroom": true
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.6145,
+    "sim_worst_rec": 0.43322,
+    "headroom": true
+   }
+  },
+  {
+   "request_id": "descriptive-warm-103",
+   "kind": "descriptive",
+   "item_id": "Electronics::B088BKY69Y",
+   "title": {
+    "sim_target": 0.62435,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "concat": {
+    "sim_target": 0.63754,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "desc200": {
+    "sim_target": 0.62435,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.5": {
+    "sim_target": 0.63459,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.7": {
+    "sim_target": 0.6305,
+    "sim_worst_rec": null,
+    "headroom": false
+   },
+   "weighted_a0.9": {
+    "sim_target": 0.6264,
+    "sim_worst_rec": null,
+    "headroom": false
+   }
+  }
+ ],
+ "target_sim_delta_all_missed": {
+  "concat": {
+   "n": 191,
+   "mean": -0.0066,
+   "median": -0.00781,
+   "pct_up": 40.3
+  },
+  "desc200": {
+   "n": 191,
+   "mean": 0.00135,
+   "median": 0.0,
+   "pct_up": 23.0
+  },
+  "weighted_a0.5": {
+   "n": 191,
+   "mean": -0.0096,
+   "median": -0.00816,
+   "pct_up": 36.6
+  },
+  "weighted_a0.7": {
+   "n": 191,
+   "mean": -0.00576,
+   "median": -0.0049,
+   "pct_up": 36.6
+  },
+  "weighted_a0.9": {
+   "n": 191,
+   "mean": -0.00192,
+   "median": -0.00163,
+   "pct_up": 36.6
+  }
+ },
+ "note_empty_recommended": "114/191 missed targets belong to requests whose trajectory recommended list is EMPTY (upstream candidate-pool failure); the worst-recommended headroom criterion is undefined for them. Among the remaining 77, 100% of missed targets already beat the worst recommended item under the title-only baseline — i.e. these misses are not dense-ranking failures that doc enrichment could fix."
+}

@@ -36,10 +36,12 @@ CREATE TABLE item_categories (
 )
 """
 
-# FTS5 full-text search table for title, store, brand, main_category, categories, and features
+# FTS5 full-text search table for title, store, brand, main_category, and categories
+# NOTE: `features` is intentionally excluded — lexical_probe showed long bullet
+# lists dilute bm25 precision (recall@200 .639->.529 on bench_en queries).
 FTS_TABLE_SCHEMA = """
 CREATE VIRTUAL TABLE items_fts USING fts5(
-    title, store, brand, main_category, categories, features, tokenize='porter unicode61'
+    title, store, brand, main_category, categories, tokenize='porter unicode61'
 )
 """
 
@@ -64,7 +66,7 @@ CATEGORIES_INDEXES = [
 # SQL to populate FTS5 table from items and item_categories
 # External-content FTS cannot include categories directly, so we copy rowids
 FTS_POPULATE_SQL = """
-INSERT INTO items_fts(rowid, title, store, brand, main_category, categories, features)
+INSERT INTO items_fts(rowid, title, store, brand, main_category, categories)
 SELECT i.rowid, i.title, i.store, i.brand, i.main_category,
        COALESCE((SELECT group_concat(c.category, ' ') FROM item_categories c
                  WHERE c.item_id = i.item_id), ''),

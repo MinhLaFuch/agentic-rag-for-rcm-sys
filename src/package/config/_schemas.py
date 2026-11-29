@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 
 # Allowed values duplicated here (not imported) to keep package.config a leaf layer.
 AGENT_NAMES = ("baseline", "type1", "planner", "planner_memory")
-METADATA_POLICIES = ("historical_static_catalog", "snapshot", "no_filter")
+METADATA_POLICIES = ("historical_static_catalog", "price_visible", "snapshot", "no_filter")
 QUERY_NORMALIZATIONS = ("raw", "ascii_fold")
 QUERY_MODES = ("history", "category_oracle")
 SPLIT_NAMES = ("validation", "test")
@@ -20,6 +20,48 @@ TOOL_VALIDATION_MODELS = ("knn", "popularity")
 REQUEST_SCOPES = ("realistic", "oracle", "all")
 
 _BASE_CONFIG = {"extra": "forbid"}
+
+
+class RerankStageConfig(BaseModel):
+    """LLM rerank stage block inside agent.yaml (package.agents.rerank).
+
+    When enabled and the request kind is in ``kinds``, the agent reranks the
+    retrieved candidate set with one extra LLM call after tool execution and
+    before answer composition. ``model=None`` reuses the planner's provider;
+    a model name builds a dedicated provider from agent/llm.yaml settings.
+    """
+
+    model_config = _BASE_CONFIG
+
+    enabled: bool = Field(default=False, description="Run the LLM rerank stage")
+    kinds: list[str] = Field(
+        default_factory=lambda: ["descriptive", "personalized", "similar"],
+        description="Request kinds eligible for reranking",
+    )
+    candidate_cap: int = Field(default=50, gt=0, description="Max candidates scored per request")
+    model: str | None = Field(default=None, description="Model override; null reuses agent/llm.yaml model")
+    features_chars: int = Field(default=200, gt=0, description="Max chars of item features/description in the prompt")
+    max_tokens: int = Field(default=4000, gt=0, description="Token budget for the rerank completion")
+    temperature: float = Field(default=0.0, ge=0.0, le=2.0, description="Rerank sampling temperature")
+
+
+class SoftFilterConfig(BaseModel):
+    """Soft-constraint retrieval block inside agent.yaml.
+
+    ``enabled`` adds SoftFilterTool (package.tools.retrieval.soft_filter_tool)
+    to the planner toolkit: soft/preference constraints are scored per
+    candidate instead of hard-excluding, so retrieval rarely returns empty.
+    ``relax_on_empty`` makes FilterTool drop its lowest-priority constraint
+    once and retry when a filter set matches 0 items. Both default OFF.
+    """
+
+    model_config = _BASE_CONFIG
+
+    enabled: bool = Field(default=False, description="Expose SoftFilterTool to the planner")
+    relax_on_empty: bool = Field(
+        default=False,
+        description="FilterTool auto-relaxes the lowest-priority constraint once on an empty result",
+    )
 
 
 class AgentConfig(BaseModel):
@@ -34,6 +76,14 @@ class AgentConfig(BaseModel):
     max_tokens: int = Field(gt=0, description="Max tokens per LLM call")
     temperature: float = Field(ge=0.0, le=2.0, description="LLM temperature")
     type1: Type1Config = Field(description="Type1Agent-specific config")
+    rerank_stage: RerankStageConfig = Field(
+        default_factory=RerankStageConfig,
+        description="Optional LLM rerank stage over retrieved candidates (default off)",
+    )
+    soft_filter: SoftFilterConfig = Field(
+        default_factory=SoftFilterConfig,
+        description="Optional soft-constraint retrieval tool + FilterTool empty-pool relaxation (default off)",
+    )
 
     @field_validator("temperature")
     @classmethod
@@ -136,6 +186,10 @@ class AgentEvalConfig(BaseModel):
         default=None,
         description="JSONL of AgentRequest dicts overriding build_requests entirely; null = normal generation",
     )
+    request_kinds: list[str] | None = Field(
+        default=None,
+        description="Allowlist of request kinds to run (e.g. fast iteration tier); null = all kinds",
+    )
     enable_session: bool = Field(default=False, description="Create a fresh Session per request")
     metadata_policy: str = Field(default="historical_static_catalog", description="Metadata masking policy")
     use_prebuilt_corpus: bool = Field(default=True, description="Load prebuilt corpus instead of building in RAM")
@@ -149,9 +203,28 @@ class AgentEvalConfig(BaseModel):
         default=False,
         description="Pre-planner query distillation: one extractor LLM call per request, spec JSON injected into the planner system prompt",
     )
+    spec_category_repair: bool = Field(
+        default=False,
+        description="Second-pass LLM repair of distiller category labels that fail catalog verification (maps VI/paraphrased labels to real catalog categories); requires distill_spec",
+    )
     availability_dates: bool = Field(
         default=False,
         description="Use details['Date First Available'] (item_availability.parquet cạnh corpus) as an additional causal visibility source alongside first_seen_ts",
+    )
+    user_history_context: bool = Field(
+        default=False,
+        description="Inject the user's causal fit-split purchase history (last N item titles) into the planner system prompt as personalization context",
+    )
+    user_history_max_items: int = Field(
+        default=10, gt=0,
+        description="Max recent purchase-history items shown to the planner when user_history_context is on",
+    )
+    protocol_metrics: list[str] = Field(
+        default_factory=list,
+        description="Soft protocol pools scored per request "
+                    "(category_coarse | category_fine_min100 | category_history_coarse); "
+                    "empty disables. recall@k/hit_rate@k stay the hard full-catalog metrics; "
+                    "each enabled mode emits <mode>_recall@k / <mode>_hit_rate@k / <mode>_targets_in_pool",
     )
     experiment_dir: str | None = Field(
         default=None,
@@ -430,6 +503,11 @@ class CandidateRecallConfig(BaseModel):
     seed_items: int = Field(gt=0, description="Recent items seeding ItemCF")
     query_items: int = Field(gt=0, description="Recent titles joined into semantic query")
     query_modes: list[str] = Field(description="history | category_oracle query modes")
+    protocol_metrics: list[str] = Field(
+        default_factory=list,
+        description="Soft pool-conditional recall modes "
+        "(category_coarse | category_fine_min100 | category_history_coarse | full_catalog)",
+    )
     metadata_policy: str = Field(description="Metadata masking policy")
     query_normalization: str = Field(description="Query preprocessing mode")
     use_prebuilt_corpus: bool = Field(description="Load prebuilt corpus instead of building in RAM")
@@ -644,6 +722,7 @@ class DemoConfig(BaseModel):
     ann_index_path: str | None = Field(default=None, description="Persisted FAISS ANN index directory for fast runtime dense search")
     bm25_index_path: str | None = Field(default=None, description="Persisted SparseBM25Index directory for sub-100ms lexical search")
     translate_vietnamese: bool = Field(default=True, description="Automatically translate Vietnamese queries to English catalog terms in SearchTool")
+    vi_translate_mode: str = Field(default="dict", description="dict | llm — dict = phrase map only; llm = dict fast-path + LLM translation for long/low-coverage VI queries")
     fallback_to_bm25: bool = Field(default=True, description="Allow explicit logged fallback to BM25 in demo runtime if hybrid artifact/encoder fails")
 
     @field_validator("scorer_mode")
@@ -658,6 +737,13 @@ class DemoConfig(BaseModel):
     def validate_retrieval_mode(cls, v: str) -> str:
         if v not in ("bm25", "hybrid"):
             raise ValueError("retrieval_mode must be 'bm25' or 'hybrid'")
+        return v
+
+    @field_validator("vi_translate_mode")
+    @classmethod
+    def validate_vi_translate_mode(cls, v: str) -> str:
+        if v not in ("dict", "llm"):
+            raise ValueError("vi_translate_mode must be 'dict' or 'llm'")
         return v
 
     @field_validator("default_language")
@@ -789,9 +875,17 @@ class PlannerPromptsConfig(BaseModel):
         default="",
         description="Optional block appended to the planner system prompt when agent_eval.distill_spec injects a spec; {spec_json} placeholder",
     )
+    user_history_block: str = Field(
+        default="",
+        description="Optional block appended to the planner system prompt when a user_context (purchase history) is passed to PlanExecutor.run; {history_lines} placeholder",
+    )
     memory_guidance: str = Field(
         default="",
         description="MemoryTool-specific rules + few-shot examples; injected via {memory_guidance} only when the toolkit actually contains MemoryTool",
+    )
+    soft_filter_block: str = Field(
+        default="",
+        description="Hard-vs-soft constraint guidance; appended to the planner system prompt only when the toolkit actually contains SoftFilterTool (agent.soft_filter.enabled)",
     )
 
 

@@ -17,6 +17,7 @@ class DemoItem:
     average_rating: float | None
     rating_number: int | None
     main_category: str | None
+    image_url: str | None = None  # product image URL (sidecar item_images.parquet); None = no image
 
 
 @dataclass

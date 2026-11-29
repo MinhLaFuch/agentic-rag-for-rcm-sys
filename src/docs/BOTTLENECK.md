@@ -38,7 +38,7 @@ r@10 = 0.0077 on 50k validation users; low exact-target recall there may be
 | 2 | Intrinsic next-item unpredictability | popularity r@10 = 0.0077 (F10 baselines) | research-level, no quick fix |
 | 3 | Catalog eligibility | `first_seen` proxy hides ~17–24% of targets at pool stage | data ceiling; ~7pp vs availability-date protocol (q13d). **`details["Date First Available"]` exists in raw meta (93.6% VG coverage) and is causal-safe — pipeline currently drops it** (see amazon_source_compare) |
 | 4 | Retrieval mechanics | given weak queries, EN-BM25+dense near achievable; VI stack is demo-path only | mostly exhausted |
-| 5 | Ranking/scoring | all 3 learned variants fail live A/B; baseline best measured | closed pending new evidence |
+| 5 | Ranking/scoring | all 3 learned variants fail live A/B; LLM rerank stage negative on both pool + trajectory evals; baseline best measured | **closed** — no ranking-side fix found |
 
 Stage funnel (campaign_005 exp_5): 72.5% of targets die at `retrieve`,
 17% at `pool` (temporal-hidden), **zero reach `rank_input`**.
@@ -60,6 +60,8 @@ Stage funnel (campaign_005 exp_5): 72.5% of targets die at `retrieve`,
 | Q9 causal `average_rating` proxy | — | implemented; price/rating_number correctly stay fail-loud |
 | Prompt fix (`categories_exclude` bogus example → `exclude_item_ids`) | exp_2_baseline | preventative — invented-key rate was already 0; exp_2 rerun complete |
 | **distill_spec (Phase 5, this branch)** | prompt_fix exp_2 | **net positive** — see §5 |
+| LLM rerank stage (`a695964`, flag OFF) | pool eval exp_001 + rerank_descriptive exp_1 | **negative both** — loses to itemknn/popularity on sampled pools; 20W/18L noise on real descriptive trajectories — §6.4 |
+| user_history_context (kind-gated personalized/similar) | v3_baseline exp_1 vs user_history exp_5 (238 req, v3) | **negative** — personalized hit/recall@10 0.013→0, answer_ok −1, zero wins anywhere; similar flat 0.85=0.85; flag stays OFF — §6.2 |
 
 ## 4. Investigation Q&A digest (Q1–Q23 + E-Q1–E-Q11)
 
@@ -260,10 +262,61 @@ can't express the request.
    fallback at 0.8 passes labels tools reject). **Fix committed
    `5e5e22c`**: planner prompt now requires short SearchTool queries +
    FilterTool-driven retrieval from spec for descriptive requests +
-   warns spec labels are unverified guesses. **exp_2 RUNNING**
-   (`descriptive_kind/exp_2/run_1`, same 348 requests). Standard kinds
-   held: exclusion 1.000, cold_text 0.950, personalized ok 1.000 —
-   combined config is stable under the bigger request mix.
+   warns spec labels are unverified guesses. **exp_2** (contended by a
+   concurrent backfill): descriptive 0.388 but cold_text collapsed
+   0.95→0.30. **exp_3 clean rerun proved it was the PROMPT, not
+   contention**: cold_text 0.150 — v1 rule demanded planner verify
+   exact catalog labels it cannot see → dropped ALL category filters
+   → domain-only SearchTool timeouts. **Prompt v2 `aff8f4b`** (leaf-
+   first: category_leaf always → categories_any, FilterTool
+   self-validates): **exp_4** cold_text **1.000**, similar 0.950,
+   exclusion 0.975, descriptive SQL-budget hits 54→11 — but
+   unanswerable regressed 1.00→0.33 (leaf-first overrode clarify
+   guidance → retrieval attempted on fake categories). **Prompt v3
+   `239b5b1`** (clarify only when leaf AND coarse both unverified):
+   **exp_5 = best arm ever on this eval** — unanswerable **1.000**,
+   cold_text **1.000**, descriptive task_success **0.403** (best;
+   exp_1 0.010 → exp_2 0.388 → exp_3 0.276 → exp_4 0.230 → exp_5
+   0.403), sql budget hits **6**, clarify 0.29, exclusion 0.975,
+   similar 0.950, ambiguous 1.000. Request-content gap CLOSED at
+   prompt level; remaining descriptive headroom is retrieval quality
+   (task_success_relevant ≈ target-hit over 2M catalog — see
+   protocol_compare/REPORT.md for why absolute numbers stay low vs
+   papers). Iteration infra: `request_kinds` allowlist
+   (`agent_eval.request_kinds`, `experiments/agent_eval/
+   fast_tier_overlay.yaml` = descriptive+cold_text+exclusion, 256
+   reqs ~65min) for fast prompt experiments; full 348 for milestones.
+   **vi_translate_llm exp_1 DONE 2026-11-26 — NEUTRAL, mechanism never
+   engaged**: `vi_translate_mode=llm` (AdaptiveViTranslator, commit
+   5b44e92) on the same 256 fast-tier requests → descriptive
+   task_success 0.357 vs exp_5 0.403 (paired sign test p≈0.17, run
+   variance), cold_text 1.000, exclusion 0.975 — all within noise.
+   Cause: planner routes descriptive retrieval through FilterTool +
+   distilled spec, NOT SearchTool — only **4/256 trajectories called
+   SearchTool**, so the VI→EN translator had nothing to translate.
+   The earlier "VI→EN retrieval gap" (BM25 0.005 / dense 0.32 recall@10
+   in retrieval_benchmark) applies to channels the agent doesn't use
+   for this kind. Descriptive residual failures remain FilterTool
+   category-label near-misses (~61 tool_errors) + clarify draws.
+   `vi_translate_mode` stays opt-in (default dict); revisit only if
+   SearchTool usage grows. Also DONE same day: descriptive data-ceiling
+   probe (`descriptive_data_ceiling.json`) — 78.7% of EN-translated
+   query tokens already live in indexed fields and coverage is
+   identical for successes vs failures → ceiling is MATCHING, not
+   missing description/features data. And `user_history_context`
+   implemented (commit e5d5971, default OFF): causal fit-split purchase
+   titles injected into planner system prompt — fixes the
+   history-withheld oversight vs papers; `user_history_overlay.yaml`
+   (full 348) queued for eval. **exp_4 run_1 CRASHED 2026-11-27 ~95%
+   (330/348 trajectories written to `user_history_run4_trajectories.jsonl`,
+   all valid JSON; process died silently — stderr.log empty, stdout.log
+   buffered tail at [273/348], no metrics.json/scored.jsonl/report.md;
+   no run_agent_eval process alive ~19h later). Re-run DONE on corpus v3
+   (`user_history/exp_5` vs `v3_baseline/exp_1`, 238 req): NEGATIVE —
+   personalized hit/recall@10 0.013→0.000, answer_status_ok −1, zero
+   discordant wins on any kind; similar flat (0.85 both). Mechanism:
+   plan-first single-shot planner can't act on raw history titles.
+   `agent_eval.user_history_context` stays OFF — see §3 ledger.**
 2. **distill_spec flag-default — DECIDED 2026-11-25: ON** — exp_4 met all
    pre-staged criteria (unanswerable 1.00 ≥0.33, cold_text 0.95 ≥0.95, no
    kind regression >10pp); `agent_eval.distill_spec: true` committed.
@@ -321,6 +374,59 @@ can't express the request.
    ("user", "electronics") matching review boilerplate, not product
    signal. Enrichment question fully closed — do not pursue further
    for this eval. verified_purchase/helpful_vote stay speculative.
+   **2026-11-27 re-probes (post catalog-v3 merge `8d6c2dc`) — still
+   closed, now on both retrieval channels:**
+   - Dense, fair retest (`semantic_enrichment_probe_v2.py/.json`,
+     bge-m3 multilingual + raw VI queries, 191 missed descriptive
+     targets, concat vs field-weighted α vs desc200): concat −0.0066,
+     weighted fusion negative at every α, desc200 neutral. Structural
+     finding: 114/191 misses had EMPTY candidate pools — upstream
+     retrieval failure, doc content can't fix it.
+   - FTS/BM25 (`investigations/lexical_probe/`, probe_fts.sqlite +
+     results.json, 2.64M items, top-1500): adding `features` to FTS5
+     HURTS — recall@200 drops .639→.529 (bench_en), .126→.105
+     (dict_en); paired 55% worse vs 35.6% better. `brand`-only ≈
+     neutral. Long bullet lists dilute bm25 precision. **Action for
+     corpus rebuild: keep `features`/`brand`/`release_date` as items
+     columns but EXCLUDE `features` (and description) from
+     FTS_TABLE_SCHEMA/FTS_POPULATE_SQL in package/corpus/_sql.py.**
+   - Planner visibility (`target_presence_exp5.py/.json`): 95.8% of
+     missed targets never appeared in ANY tool output; ~125/191
+     missed descriptive plans had no RankTool (raw popularity order).
+     Planner is plan-first single-shot — it never sees item text at
+     all; only the post-hoc answer composer does, post-selection.
+     ⇒ No doc-enrichment variant can reach the planner; the only
+     surviving direction is an LLM rerank stage over real candidate
+     pools (see sampled-pool eval for literature-comparable numbers).
+   **LLM rerank stage — IMPLEMENTED then CLOSED NEGATIVE 2026-11-28**
+   (`a695964`, flag-gated OFF by default): `package/agents/rerank/`
+   reorders real retrieved candidates (kind-gated, candidate_cap,
+   gpt-5.5, sees title/brand/store/category/price/rating/features≤200ch
+   + prior_score) plus SoftFilterTool/relax_on_empty for the retrieve
+   death. Two evals, both negative:
+   - Sampled-pool floor check (`rerank_eval/exp_001`, gpt-5.5, 1160
+     pools, v3 corpus): llm_rerank loses to itemknn/popularity on
+     nearly every spec/metric (pool10_uniform HR@1 0.285 vs itemknn
+     0.349; pool100_uniform 0.047 vs 0.086); only marginal pool100_catneg
+     HR@1 edge within noise. Diagnosis: next-item pools give the LLM no
+     query signal and no CF/popularity behavioral data — text plausibility
+     can't replace collaboration.
+   - Production-path A/B (`rerank_descriptive/exp_1`, same 86
+     descriptive requests as descriptive_kind/exp_5 subset, v3 corpus):
+     task_success 0.372 vs 0.349 baseline but discordant 20W/18L
+     (McNemar p≈0.87 — noise); hit_rate@10 3→0 hits; n_steps +0.29;
+     cost +~$0.025/req. No measurable benefit even on descriptive,
+     its home turf.
+   ⇒ `agent.rerank_stage.enabled` stays **OFF**; reported as a negative
+   result. SoftFilterTool/relax_on_empty remain available flag-gated
+   (untested in isolation — separate question from rerank).
+   **Mechanism closed 2026-02 — `listwise_itemmem` variant**: candidate-side
+   itemknn neighbor titles (`also_bought=`, zero user history needed) is the
+   ONLY memory mechanism that works here — dense personalized top10 76.6%
+   vs itemknn 61.0%/pop 62.3% (first LLM win over CF), but sparse suite still
+   loses (26.9% vs 32.6%/34.8%). LLM rerank adds value only where user-side
+   text context exists; on the full distribution the domain-sparsity verdict
+   stands. `investigations/rerank_diagnose_{dense/itemmem,itemmem}/`.
    Report:
    `docs/investigations/amazon_source_compare/REPORT.md`.
 5. **Exclusion SQL timeouts — ROOT-CAUSED + FIXED 2026-11-25**
@@ -343,8 +449,155 @@ can't express the request.
    changes), optional scorer refit, embedding-based category completion
    (parked — prior A/B negative, F3 check shows uncategorized items reach
    recommendations at baseline rate).
+   Title ad-stuffing cleaning — DECIDED SKIP (2026-11-27): promo-badge
+   tokens only 0.03% of titles; safely-cleanable promo-only fraction <1%
+   with high collateral risk on spec/compat titles (New Vegas, iPad Pro
+   2020); revisit only if retrieval A/B shows title noise hurting.
+7. **Metric protocol direction (decided 2026-11-27, IMPLEMENTED 2026-11-28)**:
+   full-catalog stays the honesty anchor; category pools are diagnostics, not
+   primary. DONE: (a) `category_history_coarse` + new `category_query_implied`
+   are now the DEFAULT `agent_eval.protocol_metrics` (non-oracle modes only;
+   oracle modes stay overlay-gated); (b) query-implied pools implemented —
+   pool = union of request/trajectory-implied categories (request.category,
+   seed_item deepest cat, FilterTool/SearchTool categories_any/all args —
+   never exclude_*, never targets) ∪ user's history main category, with
+   `members_for_category` any-row item_categories matching (FilterTool
+   semantics, not deepest-row) and history→domain→full fallback chain.
+   Offline coverage on campaign_005 exp_5 requests (196 targets):
+   history_coarse 55/196 (28.1%) vs query_implied 56/196 (28.6%) — marginal
+   gain from request fields alone (cold_text already 100% via history;
+   trajectory FilterTool cats in agent_eval runs are the richer source).
+   Pool semantics differ where it matters: cold_text pools = the request's
+   own category (deployable constraint), not the user's majority cat.
+   Oracle modes (`category_coarse`, `category_fine_min100`) stay
+   diagnostic-only — pools built from the target's own category leak the
+   answer. Wiring: `run_agent_eval._soft_protocol_metrics` +
+   `protocols/context.select_pool(implied_cats=)` + `protocol_eval` case
+   fields (category, seed_item_id), verified live on exp_5 requests.
 
-## 7. Conventions & constraints
+## 7. Dropped / deferred / not-useful inventory
+
+Everything evaluated-and-rejected or deliberately parked, in one place —
+for the thesis "what we tried and why it doesn't work" section. Detail +
+evidence per item in §3 ledger and §6.
+
+### 7.1 Measured negative — do NOT re-run without new evidence
+
+| direction | why it fails | evidence |
+|---|---|---|
+| **Doc enrichment** (features/description/review-text → embeddings) | dense dilution Δsim −0.03…−0.06; only ~10–20% targets improve | `semantic_enrichment_probe*.json` |
+| **Doc enrichment → FTS/BM25** | `features` in FTS5: recall@200 .639→.529 (bench_en); long bullets dilute bm25 | `investigations/lexical_probe/` |
+| **Review-text enrichment** | 5.2% new signal cold_text; personalized/similar "hits" are boilerplate junk tokens | `review_text_probe.json` |
+| **F5 inferred categories** (embedding-kNN labels → FilterTool) | guessed cats pollute filter pools; negative both variants | ledger §3 |
+| **F3 always-category prompt** | task_success 0.589 vs 0.679; helps spec_precision but hurts `similar` | ledger §3 |
+| **Learned scorer** (`mode: learned`) | offline rescue doesn't capture live whole-list cost | ledger §3 |
+| **HybridScorer w=4.0** | mixed — task_success up but target_reachable down | ledger §3 |
+| **MultiSignalReranker / LTR** (`train_ltr_reranker.py`) | same family — fails live A/B | `tools/scoring/` |
+| **Union candidate pools** | mechanism works, zero recall gain — pooling can't create recall | ledger §3 |
+| **CF substitution** (ItemKNN/BPR-MF/popularity as agent ranker) | popularity r@10 0.0077 ceiling; agent path adds nothing | F10 baselines |
+| **VI→EN query translator (planner path)** | planner queries already ~96% English; neutral | VI audit |
+| **Planner query replay / bigger budget** | 5/464 request-runs gain targets — not the bottleneck | ledger §3 |
+| **LLM rerank stage** | loses to itemknn/popularity on 1160 sampled pools AND noise-level (20W/18L) on real descriptive trajectories; +$0.025/req | `rerank_eval/exp_001`, `rerank_descriptive/exp_1` + `investigations/rerank_diagnose_{v2,listwise,profile}/` (3 interface variants, all lose) + `rerank_diagnose_dense/` (dense slice: deficit halves but CF improves equally) + `listwise_itemmem` (candidate-side itemknn text: WINS dense personalized 76.6% vs ~61%, still loses sparse 26.9% vs ~33%) |
+| **user_history_context** | personalized recall@10 0.013→0, zero discordant wins anywhere; plan-first planner can't use raw titles | `user_history/exp_5` vs `v3_baseline/exp_1` |
+| **Dense retrieval leg (runtime)** | hybrid/dense did not beat BM25 (recall@100 warm 0.008 vs 0.010) → kept opt-in OFF | `candidate_recall/exp_002` |
+| **Title ad-stuffing cleaning** | promo tokens 0.03% of titles; <1% safely-cleanable; high collateral risk | DECIDED SKIP §6.4 |
+
+### 7.2 Shipped-but-flagged-OFF (available, unproven alone)
+
+| item | state |
+|---|---|
+| `agent.rerank_stage` | OFF — negative on both evals (§6.4); dense-history slice halves the deficit but CF improves equally (`rerank_diagnose_dense`); code retained for reproducibility |
+| `agent.soft_filter` + `relax_on_empty` | **A/B'd + replicated 2026-02 — NEGATIVE, stays OFF** (`soft_filter/exp_{1,2}` identical config, repair ON, reflect OFF): descriptive task_success 0.648 / **0.551** vs `spec_repair/exp_2` baseline 0.587 — replication fell *below* baseline; invented_ids 4.6%/9.7% (later traced to `user_id:"unknown"` sentinels — metric false-positive, fixed in `dc83de0`), n_steps +~1. exp_1's +6.1pp was noise. No kind regression either arm |
+| `agent_eval.user_history_context` | OFF — negative (§6.2) |
+| `agent_eval.spec_category_repair` | **ON (default flipped)** — A/B on corrected descriptive queries (n=196 descriptive, 348 reqs/arm): task_success 0.480→0.587 (+10.7pp), spec `category_unverified` 107→2, ask_user 9.7%→3.1%, FilterTool category-not-found ~40→14, SQL timeouts 19→2; no kind regression (exclusion 1.00, similar 0.85, unanswerable 1.00 both arms). Residual descriptive failures now dominated by FilterTool timeouts + LookupTool bad_reference cascades, not spec layer. Runs: `spec_repair/exp_{1,2}` |
+| `multi_turn` eval | disabled in all arms |
+| dense retrieval (`dense_retrieval.yaml`) | opt-in, OFF at runtime |
+| VI translator (`vi_translate_llm`) | demo-path only |
+| oracle pool modes (`category_coarse`, `category_fine_min100`) | diagnostic-only by design — leak the answer if used as metrics |
+
+### 7.3 Deferred / parked (not rejected — awaiting reason to revisit)
+
+- **Scorer refit** — optional; baseline scorer still best measured.
+- **Embedding-based category completion** for uncategorized tail —
+  parked: prior A/B negative + F3 check shows uncategorized items reach
+  recommendations at baseline rate.
+- **`verified_purchase`/`helpful_vote` review fields** — dropped at
+  stage 1; speculative usefulness, never probed for signal.
+- **Embedding-model decision** — demo/VI path only; all-MiniLM vs
+  bge-m3 already probed (bge-m3 no better on enrichment retest).
+- **F7/Q23 protocol sensitivity** — snapshot/no_filter ablations +
+  larger eval set for decision-critical changes; not blocking.
+- **§6.7 residual** — `category_query_implied` coverage gain was
+  marginal offline (28.6% vs 28.1%); richer signal expected from
+  trajectory FilterTool cats in real runs. Oracle modes stay gated.
+- **`cleanup/unused-agent-arms` branch** — merge/delete decision pending.
+- **exp_4 silent crash** (~95%, empty stderr) — unexplained; superseded
+  by v3 re-run; worth a note if it recurs.
+- **Commit/PR scope (Q21/Q22)** — WIP commits now landed through
+  `261e6ab`; `stash@{0}` untouched per constraint; final PR/merge is a
+  user decision (branches are never pushed/merged by agents).
+- **reflect_rounds>0** — RESOLVED 2026-02, biggest single win of the
+  investigation: `reflect_rounds/exp_1` (reflect=1, repair ON, same 348-req
+  suite) vs `spec_repair/exp_2` (reflect=0): **descriptive task_success
+  0.837 vs 0.587 (+25pp)**, answer_status_ok 0.867 vs 0.643; reflection
+  triggered on 64/196 descriptive + 6/40 similar requests; discordant
+  analysis shows error-cascade→empty-rec cases converting to clean
+  successes. No kind regression (exclusion/unanswerable 1.00, similar
+  0.875 vs 0.850). NOTE: `agent.yaml` default was already
+  `reflect_rounds: 1` — every prior eval arm had explicitly disabled it;
+  current default stack = repair ON + reflect ON ≈ 0.837 descriptive.
+- **planner temperature sensitivity** — RESOLVED 2026-02:
+  `temp_sweep/exp_1` (planner temp 0.7, otherwise identical to
+  reflect_rounds/exp_1 stack) vs reflect_rounds/exp_1 (temp 0):
+  descriptive task_success **0.806 vs 0.837** (−3.1pp, within ~5pp noise
+  on n=196); similar improved 0.85→0.95, invented_ids 2.0%,
+  reflections 32.7% of descriptive. Determinism at temp 0 is NOT
+  load-bearing for the reflect/repair wins — sampling noise costs ~3pp.
+- **planner_memory / LLM composer / multi_turn** — CORRECTION 2026-02:
+  these WERE evaluated in `campaigns/campaign_001` (2026-11-10, git
+  880bf5c5 — pre-v3 corpus, pre-distill_spec, pre-corrected queries,
+  small kind set). Verdicts there: planner_memory ≈ planner (no gain);
+  inference.mode=llm ≈ template (unanswerable fixed by reflect, exclusion
+  slightly worse); multi_turn mechanics work (turn_success ~1.0). Old
+  stack differs enough that directional re-validation on the current
+  stack is optional, not required.
+- **descriptive_queries index-space bug** — FIXED 2026-02: stale pre-v3
+  `item_idx` silently corrupted all descriptive targets; rebuilt via
+  `investigations/retrieval_benchmark/rebuild_descriptive_queries.py`
+  (stable Domain::ASIN keying); clean re-run COMPLETE via spec_repair
+  arms (first target-aware descriptive metrics: task_success 0.480/0.587).
+- **End-of-run MemoryError** — `run_agent_eval.py:1285 mapping_hash(user2id)`
+  sorts 17.76M users in RAM after scoring; crashes when ≥2 eval processes
+  hold corpora concurrently (seen on both spec_repair arms at completion —
+  trajectories + stdout summary intact, only final artifact write lost).
+  Workaround: run evals sequentially near completion, or stream/hash
+  user2id lazily. Also: `--resume` is invalidated by ANY source change —
+  `_source_fingerprint()` hashes all of package/+scripts/+configs.
+- **`constrained` kind coverage hole** — RESOLVED + MEASURED 2026-02:
+  price was NULL-masked with the behavioral aggregates, but it is
+  merchant-catalog metadata (same class as title/store, already shown
+  unverified) with no causal reconstruction; only `average_rating`/
+  `rating_number` genuinely leak future interactions. New `price_visible`
+  policy masks just those two (causal `item_popularity`/`item_rating`
+  proxies still apply). First-ever constrained arm `price_visible/exp_1`
+  (n=40, repair OFF snapshot): **task_success 0.925,
+  constraint_satisfaction 0.925** — the agent handles `price_max`
+  correctly when the field exists. Caveat: descriptive read 0.423 on this
+  arm (repair OFF, pre-flip config) vs 0.480 same-config baseline —
+  within run noise but worth watching whether visible price perturbs
+  FilterTool ordering. InteRecAgent precedent: price is an ordinary
+  queryable catalog column there — their eval has no temporal protocol
+  so leakage never arose.
+
+### 7.4 The one-line summary
+
+> Every mechanism that could plausibly close the retrieve/rank gap has
+> been built and measured; the survivors are prompt-level fixes
+> (distill_spec, availability_dates, exclusion filters, clarify
+> precedence). Everything else is either negative (§7.1) or parked
+> pending new evidence (§7.3) — none are blockers for the thesis.
+
+## 8. Conventions & constraints
 
 - Work on separate branches; **NO push, NO merge**. Code under `src/`.
 - GitNexus `impact` before editing existing symbols; `detect_changes` before
@@ -359,7 +612,7 @@ can't express the request.
 - Overlay chains: `CONFIG_OVERLAY_PATH` = profile overlay FIRST, then
   experiment overlay (experiment wins).
 
-## 8. Evidence index
+## 9. Evidence index
 
 | what | path |
 |---|---|
@@ -378,4 +631,15 @@ can't express the request.
 | Distill phase 5 (live A/B) | `docs/investigations/distill_phase5/REPORT.md` |
 | Spec package | `package/evaluation/spec/` (26+ tests) |
 | Extractor + injection | `package/agents/distill.py`, `PlanExecutor(spec_extractor=)` |
-| Eval artifacts | `experiments/agent_eval/{prompt_fix,distill_spec,filter_ab,learned_scorer,hybrid_scorer,union_ab,descriptive_kind}/` |
+| Eval artifacts | `experiments/agent_eval/{prompt_fix,distill_spec,filter_ab,learned_scorer,hybrid_scorer,union_ab,descriptive_kind,v3_baseline,user_history,rerank_descriptive}/` |
+| **Repo guide (module→function map)** | `docs/REPO_GUIDE.md` |
+| **Evaluation report (thesis eval chapter)** | `docs/investigations/EVALUATION_REPORT.md` |
+| Rerank evals | `experiments/rerank_eval/exp_001/`, `experiments/agent_eval/rerank_descriptive/exp_1/` |
+| Sampled-pool eval | `experiments/candidate_recall/exp_004/` |
+| Paper survey (35 frameworks) | `cloned_repos/investigations/framework_review/REPORT.md` |
+| User-history density vs InstructRec/MemRec | `investigations/user_history_density/REPORT.md` + `stats.json` |
+| LLM-rerank failure diagnosis (3 variants) | `investigations/rerank_diagnose_v2/`, `rerank_diagnose_listwise/`, `rerank_diagnose_profile/` + `scripts/evaluation/rerank_diagnose.py` |
+| Dense-history rerank control slice | `investigations/rerank_diagnose_dense/` (64 dense cases, 3 rankers) |
+| Descriptive-kind failure autopsy | `investigations/descriptive_autopsy/` (51 failures staged; spec-layer root cause) |
+| Descriptive target corruption fix | `investigations/retrieval_benchmark/rebuild_descriptive_queries.py` + `descriptive_queries.STALE_pre_v3.jsonl` |
+| **Mechanism-level deep dives (thesis)** | `docs/investigations/EVALUATION_DEEP_DIVES.md` |

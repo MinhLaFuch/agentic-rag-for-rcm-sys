@@ -18,7 +18,9 @@ SYSTEM_PROMPT = _planner_prompts["system_prompt"]
 RETRY_NOTICE = _planner_prompts["retry_notice"]
 REFLECT_NOTICE = _planner_prompts["reflect_notice"]
 DISTILL_BLOCK = _planner_prompts.get("distilled_spec_block", "")
+USER_HISTORY_BLOCK = _planner_prompts.get("user_history_block", "")
 MEMORY_GUIDANCE = _planner_prompts.get("memory_guidance", "")
+SOFT_FILTER_BLOCK = _planner_prompts.get("soft_filter_block", "")
 
 
 class PlanExecutor:
@@ -103,7 +105,7 @@ class PlanExecutor:
         self.last_usage["latency_seconds"] += resp.latency_seconds or 0.0
         return resp
 
-    def plan(self, user_request: str) -> list[dict[str, Any]]:
+    def plan(self, user_request: str, user_context: str | None = None) -> list[dict[str, Any]]:
         # Inject session state into the system prompt only when session is provided and has actual content
         # (i.e., this is a multi-turn conversation with prior turns)
         if self.session and (self.session.turns or self.session.shown_items or self.session.constraints or self.session.feedback):
@@ -129,10 +131,16 @@ class PlanExecutor:
             session_state=session_state,
             memory_guidance=MEMORY_GUIDANCE if "MemoryTool" in self.tools else "",
         )
+        if "SoftFilterTool" in self.tools and SOFT_FILTER_BLOCK:
+            # Appended (not a {placeholder}) so SYSTEM_PROMPT.format callers that
+            # predate the block keep working — same pattern as DISTILL_BLOCK.
+            system = system + "\n" + SOFT_FILTER_BLOCK
         if distill_spec and DISTILL_BLOCK:
             system = system + "\n" + DISTILL_BLOCK.format(
                 spec_json=json.dumps(distill_spec, ensure_ascii=False)
             )
+        if user_context and USER_HISTORY_BLOCK:
+            system = system + "\n" + USER_HISTORY_BLOCK.format(history_lines=user_context)
         messages = [LLMMessage(role="system", content=system), LLMMessage(role="user", content=user_request)]
         self.last_plan, self.last_question, self.last_truncated = [], None, False
         self.last_reflections, self.last_first_attempt_ok, self.last_attempt_plans = 0, True, []
@@ -161,8 +169,9 @@ class PlanExecutor:
         self._messages = messages  # system + request (+ any JSON-retry exchange); reflect rebuilds from the first two
         return steps
 
-    def run(self, user_request: str) -> list[dict[str, Any]]:
-        results = self._execute(self.plan(user_request), user_request)
+    def run(self, user_request: str, user_context: str | None = None,
+            context_ids: set[str] | None = None) -> list[dict[str, Any]]:
+        results = self._execute(self.plan(user_request, user_context), user_request, context_ids)
         problem = _reflect_problem(results, self.last_question, self.reflect_quality_threshold)
         self.last_first_attempt_ok = problem is None
         messages = [*self._messages[:2], LLMMessage(role="assistant", content=self.last_response.text)]
@@ -187,7 +196,7 @@ class PlanExecutor:
             steps = steps[: self.max_steps]
             self.last_plan, self.last_question = steps, question
             self.last_attempt_plans.append(steps)
-            new_results = self._execute(steps, user_request)
+            new_results = self._execute(steps, user_request, context_ids)
             new_quality = _compute_execution_quality(new_results)
 
             # Quality gate: only accept reflected plan if it improves
@@ -231,8 +240,8 @@ class PlanExecutor:
                 items = data.get("items", [])
                 shown_items.extend([i.get("item_id") for i in items if isinstance(i, dict) and "item_id" in i])
 
-            # FilterTool/SearchTool/SimilarTool provide candidates
-            if tool_name in ("FilterTool", "SearchTool", "SimilarTool"):
+            # FilterTool/SearchTool/SimilarTool/SoftFilterTool provide candidates
+            if tool_name in ("FilterTool", "SearchTool", "SimilarTool", "SoftFilterTool"):
                 step_candidates = data.get("candidates", [])
                 candidates.extend(step_candidates)
 
@@ -244,7 +253,8 @@ class PlanExecutor:
         self.session.add_shown_items(shown_items)
         self.session.set_candidates(candidates, ranked)
 
-    def _execute(self, steps: list[dict[str, Any]], user_request: str) -> list[dict[str, Any]]:
+    def _execute(self, steps: list[dict[str, Any]], user_request: str,
+                 context_ids: set[str] | None = None) -> list[dict[str, Any]]:
         results: list[dict[str, Any]] = []
         for step in steps:
             started = time.perf_counter()
@@ -263,7 +273,7 @@ class PlanExecutor:
             else:
                 # Resolve session references first (for invented ID check)
                 args_for_check = _resolve_session_refs_only(raw_args, self.session)
-                session_valid_ids = self.session.get_valid_ids() if self.session else set()
+                session_valid_ids = (self.session.get_valid_ids() if self.session else set()) | set(context_ids or ())
                 if invented := _invented_ids(args_for_check, user_request, session_valid_ids):
                     entry["error"] = f"id(s) not found in the request or session (invented?): {invented}"
                     entry["invented_ids"] = invented  # the tool is NOT executed with an id the user never gave

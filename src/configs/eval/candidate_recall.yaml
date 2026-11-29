@@ -8,6 +8,8 @@ candidate_recall:
   seed_items: 10            # số item gần nhất làm seed cho ItemCF
   query_items: 3            # số title gần nhất ghép thành semantic query
   query_modes: [history]    # history (realistic offline proxy) và/hoặc category_oracle (oracle upper bound — KHÔNG báo cáo như kết quả thật)
+  protocol_metrics: []      # soft metric modes: category_coarse | category_fine_min100 | category_history_coarse | category_query_implied (query_implied cần request-level implied cats — chỉ có nghĩa trong agent_eval/protocol_eval)
+                            # mỗi mode thêm <mode>_recall / <mode>_hit_rate trên candidate top-N giới hạn trong pool category
   metadata_policy: "historical_static_catalog"  # historical_static_catalog | snapshot | no_filter (legacy corpus v1 không có first_seen_ts)
   query_normalization: "raw"                  # raw | ascii_fold — tiền xử lý query metadata; ascii_fold phải có baseline riêng
   use_prebuilt_corpus: true                   # false = build corpus trong RAM

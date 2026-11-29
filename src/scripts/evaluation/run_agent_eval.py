@@ -45,6 +45,7 @@ import pandas as pd
 from package.agents import PlanExecutor, Type1Agent, build_tools, Session, validate_tool_names
 from package.agents import extract_recommendations, get_agent_limits, get_session_limits
 from package.agents.distill import make_spec_extractor
+from package.agents.rerank import ItemTextLoader, LLMReranker, apply_llm_rerank, get_rerank_config
 from package.evaluation import (
     AGENTS,
     INFERENCE_AGENTS,
@@ -95,12 +96,113 @@ from package.corpus.apply_metadata_policy import apply_metadata_policy
 from package.evaluation.recommender.core.evaluation_protocol import evaluation_protocol
 from package.evaluation.recommender.analysis.cohort_policy_for_paths import cohort_policy_for_paths
 from package.evaluation.recommender.analysis.build_core_model import build_core_model
+from package.evaluation.protocols import ProtocolContext
+from package.evaluation.protocols.context import POOL_MODES
 
 SUMMARY_COLUMNS = (  # printed per (agent, kind); the full set is in metrics.json
     "task_success", "precision@{k}", "recall@{k}", "ndcg@{k}", "map@{k}", "constraint_satisfaction", "tool_selection_ok",
     "asked_clarification", "invented_ids", "n_steps", "first_attempt_ok", "reflections", "llm_latency_seconds", "completion_tokens",
     "answer_status_ok", "answer_grounded", "answer_fallback",
 )
+
+# Request kinds where purchase history is the personalization signal itself;
+# exp_3 showed injecting it into descriptive requests costs ~0.13 task_success
+# (irrelevant purchases distract retrieval planning), so other kinds stay clean.
+_HISTORY_CONTEXT_KINDS = frozenset({"personalized", "similar"})
+
+
+def _soft_protocol_metrics(
+    request: AgentRequest,
+    trajectory: dict[str, Any],
+    ctx: ProtocolContext,
+    modes: list[str],
+    *,
+    item2id: dict[str, int],
+    k: int,
+) -> dict[str, Any]:
+    """Soft (category-constrained) recall/hit-rate per enabled pool mode.
+
+    The existing recall@k / hit_rate@k columns remain the hard full-catalog
+    metrics; these columns re-score the same top-k against only the targets
+    that fall inside the request's protocol pool, isolating ranking quality
+    from category discovery. None when the request has no usable pool.
+    """
+    out: dict[str, Any] = {}
+    targets = [int(t) for t in (request.targets or [])]
+    rec_ids = list(dict.fromkeys(trajectory.get("recommended") or []))[:k]
+    topk_idx = {item2id[i] for i in rec_ids if i in item2id}
+    implied_cats = _implied_categories(request, trajectory, ctx, item2id) if (
+        "category_query_implied" in modes
+    ) else None
+    for mode in modes:
+        prefix = f"{mode}_"
+        if request.user_idx is None or not targets:
+            out[f"{prefix}targets_in_pool"] = None
+            out[f"{prefix}targets_total"] = len(targets) if targets else None
+            out[f"{prefix}recall@{k}"] = None
+            out[f"{prefix}hit_rate@{k}"] = None
+            continue
+        try:
+            sel = ctx.select_pool(
+                int(request.user_idx), targets, mode, implied_cats=implied_cats
+            )
+            _, pool_rank_of = ctx.sorted_pool(sel.key, sel.members)
+        except Exception:
+            out[f"{prefix}targets_in_pool"] = None
+            out[f"{prefix}targets_total"] = len(targets)
+            out[f"{prefix}recall@{k}"] = None
+            out[f"{prefix}hit_rate@{k}"] = None
+            continue
+        in_pool = {t for t in targets if t in pool_rank_of}
+        out[f"{prefix}targets_in_pool"] = len(in_pool)
+        out[f"{prefix}targets_total"] = len(targets)
+        if not in_pool:
+            out[f"{prefix}recall@{k}"] = None
+            out[f"{prefix}hit_rate@{k}"] = None
+            continue
+        hits = len(topk_idx & in_pool)
+        out[f"{prefix}recall@{k}"] = hits / len(in_pool)
+        out[f"{prefix}hit_rate@{k}"] = float(hits > 0)
+    return out
+
+
+def _implied_categories(
+    request: AgentRequest,
+    trajectory: dict[str, Any],
+    ctx: ProtocolContext,
+    item2id: dict[str, int],
+) -> list[str]:
+    """Categories the request/trajectory implies — non-oracle pool inputs.
+
+    Sources: the request's own ``category`` field (verbatim in the request
+    text), the similar-kind ``seed_item_id``'s deepest category, and the
+    ``categories_any``/``categories_all`` arguments the agent actually used
+    in FilterTool/SearchTool steps. ``exclude_categories_*`` never counts —
+    an exclusion is not an implied pool member.
+    """
+    out: list[str] = []
+    if request.category:
+        out.append(str(request.category))
+    if request.seed_item_id:
+        sidx = item2id.get(str(request.seed_item_id))
+        if sidx is not None:
+            leaf = ctx.cat_of_idx(int(sidx))
+            if leaf:
+                out.append(leaf)
+    for step in trajectory.get("steps") or []:
+        args = step.get("args") or {}
+        holders = [args]
+        filters = args.get("filters")
+        if isinstance(filters, dict):
+            holders.append(filters)
+        for holder in holders:
+            for key in ("categories_any", "categories_all"):
+                value = holder.get(key)
+                if isinstance(value, str):
+                    out.append(value)
+                elif isinstance(value, (list, tuple)):
+                    out.extend(str(x) for x in value)
+    return out
 
 
 def empty_trajectory(request: AgentRequest, agent: str, tools_available: list[str]) -> dict[str, Any]:
@@ -230,9 +332,77 @@ def _trajectory_itemcf_seeds(trajectory: dict[str, Any]) -> tuple[set[str], bool
     return seeds, complete
 
 
+def _build_user_history_context(
+    fit_df: pd.DataFrame,
+    user_indices: set[int],
+    id2item: dict[int, str],
+    corpus: Any,
+    max_items: int,
+) -> tuple[dict[int, str], dict[int, frozenset[str]]]:
+    """Per-user causal purchase-history lines (most recent first) for planner context.
+
+    Returns (prompt_text_by_user_idx, catalog_item_ids_by_user_idx); the id set
+    whitelists history items for the planner's invented-id guard so SimilarTool
+    can seed from purchases the user actually made. fit_df is the causal fit
+    split (pre-as_of by construction); item titles come from the corpus `items`
+    table, items missing from the corpus are skipped.
+    """
+    if not user_indices:
+        return {}, {}
+    sub = fit_df[fit_df["user_idx"].isin(user_indices)]
+    if sub.empty:
+        return {}, {}
+    sub = sub.sort_values("timestamp", kind="stable")
+    recent = sub.groupby("user_idx", sort=False).tail(max_items)
+    recent = recent.sort_values(["user_idx", "timestamp"], ascending=[True, False], kind="stable")
+
+    per_user: dict[int, list[str]] = {}
+    item_ids: set[str] = set()
+    for row in recent.itertuples(index=False):
+        item_id = id2item.get(int(row.item_idx))
+        if item_id is None:
+            continue
+        per_user.setdefault(int(row.user_idx), []).append(item_id)
+        item_ids.add(item_id)
+    if not item_ids:
+        return {}, {}
+
+    meta: dict[str, tuple[str, str | None]] = {}
+    ids = sorted(item_ids)
+    for i in range(0, len(ids), 500):
+        chunk = ids[i:i + 500]
+        placeholders = ",".join("?" for _ in chunk)
+        rows, _ = corpus.select(
+            f"SELECT item_id, title, main_category FROM items WHERE item_id IN ({placeholders})",
+            tuple(chunk),
+        )
+        for r in rows:
+            meta[r["item_id"]] = (r.get("title") or "", r.get("main_category"))
+
+    contexts: dict[int, str] = {}
+    context_ids: dict[int, frozenset[str]] = {}
+    for uidx, iids in per_user.items():
+        lines = []
+        seen: list[str] = []
+        for iid in dict.fromkeys(iids):
+            title, main_cat = meta.get(iid, ("", None))
+            label = (title or iid).replace("\n", " ").strip()
+            if main_cat:
+                label = f"{label} ({main_cat})"
+            lines.append(f"- {label} [{iid}]")
+            seen.append(iid)
+        if lines:
+            contexts[uidx] = "\n".join(lines)
+            context_ids[uidx] = frozenset(seen)
+    return contexts, context_ids
+
+
 def run_planner(
     executor: PlanExecutor, request: AgentRequest, agent: str, k: int, *, answerer: Any = None, inference_mode: str | None = None,
-    session_enabled: bool = False,
+    session_enabled: bool = False, user_context: str | None = None,
+    context_ids: set[str] | None = None,
+    reranker: LLMReranker | None = None, item_loader: ItemTextLoader | None = None,
+    rerank_kinds: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     """
     One planner trajectory. `answerer(AgentOutcome) -> Answer` (compose_answer bound to the LLM and mode) adds the final answer;
@@ -251,7 +421,7 @@ def run_planner(
     if session_enabled:
         executor.session = Session(**asdict(get_session_limits()))
     try:
-        results = executor.run(request.text)
+        results = executor.run(request.text, user_context=user_context, context_ids=context_ids)
         traj["steps"] = [
             {**{key: r.get(key) for key in ("tool", "ok", "invented_ids", "latency_seconds", "args", "output_summary", "note", "error_kind")},
              "data": r.get("data") or {},
@@ -267,6 +437,8 @@ def run_planner(
                 first_attempt_ok=executor.last_first_attempt_ok and traj["error"] is None)
     if executor.last_distill is not None:
         traj["distilled_spec"] = executor.last_distill
+    if user_context:
+        traj["user_history_items"] = user_context.count("\n") + 1
     traj["wall_seconds"] = round(time.perf_counter() - started, 3)
 
     # Capture session state if enabled
@@ -276,6 +448,23 @@ def run_planner(
 
     # Restore original session (which is None for single-turn evaluation)
     executor.session = original_session
+
+    # Optional LLM rerank stage (agent.rerank_stage, default off): reorders the
+    # recommendation source rows before recommended[] is finalized and before
+    # the answer composer sees the outcome. Kind-gated like user_context.
+    if (
+        reranker is not None and item_loader is not None
+        and request.kind in rerank_kinds and results
+    ):
+        results, rerank_info = apply_llm_rerank(
+            results,
+            {"request_text": request.text, "kind": request.kind,
+             "user_context": user_context, "seed_item_id": request.seed_item_id},
+            reranker=reranker, item_loader=item_loader,
+        )
+        traj["llm_rerank"] = rerank_info
+        if rerank_info.get("applied"):
+            traj["recommended"] = extract_recommendations(results, k)
 
     if answerer is not None:
         outcome = outcome_from_plan_results(request.text, results, question=executor.last_question, plan_error=traj["error"])
@@ -455,6 +644,13 @@ def main() -> None:
     # resume_identity via _resume_agent_config.
     exclude_tools = validate_tool_names(cfg.get("exclude_tools") or [])
     distill_spec = bool(cfg.get("distill_spec"))
+    spec_category_repair = bool(cfg.get("spec_category_repair")) and distill_spec
+    # Soft protocol metrics (category-constrained pools); each mode adds
+    # <mode>_recall@k / <mode>_hit_rate@k columns scored within the pool.
+    protocol_modes = [str(m) for m in (cfg.get("protocol_metrics") or [])]
+    unknown_modes = [m for m in protocol_modes if m not in POOL_MODES]
+    if unknown_modes:
+        raise SystemExit(f"agent_eval.protocol_metrics has unknown modes {unknown_modes}; expected subset of {POOL_MODES}")
     reflect_rounds = get_agent_limits().reflect_rounds
     inference_mode = get_inference_limits().mode
     request_scope = str(cfg["request_scope"])
@@ -678,6 +874,31 @@ def main() -> None:
     )
     protocol_manifest["dense_retrieval"] = dense_provenance
     protocol_manifest["distill_spec"] = {"enabled": distill_spec}
+    rerank_cfg = get_rerank_config()
+    protocol_manifest["rerank_stage"] = {
+        "enabled": rerank_cfg.enabled, "kinds": list(rerank_cfg.kinds),
+        "candidate_cap": rerank_cfg.candidate_cap, "model": rerank_cfg.model,
+    } if rerank_cfg.enabled else {"enabled": False}
+    protocol_manifest["protocol_metrics"] = {
+        "modes": protocol_modes,
+        "hard": "full_catalog",   # existing recall@k / hit_rate@k score top-k over the whole visible universe
+        "soft": protocol_modes,   # <mode>_recall@k / <mode>_hit_rate@k score top-k within category-constrained pools
+    }
+
+    llm = None
+    needs_llm = any(a in PLANNER_AGENTS for a in agents) or (inference_mode == "llm" and any(a in INFERENCE_AGENTS for a in agents))
+    if needs_llm:
+        llm = build_llm_provider(load_config("agent/llm"))
+        if not llm.health_check():
+            raise SystemExit("LLM health check failed: check configs/agent/llm.yaml and LLM_API_KEY "
+                             "(or set agent_eval.agents to baseline,type1 and inference.mode to template in YAML)")
+    if retrieval_options.get("vi_translate_mode") == "llm":
+        if llm is None:
+            print("[vi_translate] mode=llm but no LLM provider (agents need none) — dict fallback", flush=True)
+        else:
+            retrieval_options["vi_query_llm"] = llm
+            print("[vi_translate] mode=llm — AdaptiveViTranslator active", flush=True)
+    retrieval_options.pop("vi_translate_mode", None)  # consumed above; build_tools takes vi_query_llm
 
     tools = build_tools(
         knn, scorer, user2id, item2id, fit_df, corpus, logger=logger, as_of_timestamp=as_of,
@@ -687,20 +908,15 @@ def main() -> None:
     runners: dict[str, Any] = {}
     if "type1" in agents:
         runners["type1"] = Type1Agent(tools.item_cf, tools.reco, tools.query)
-    llm = None
-    needs_llm = any(a in PLANNER_AGENTS for a in agents) or (inference_mode == "llm" and any(a in INFERENCE_AGENTS for a in agents))
-    if needs_llm:
-        llm = build_llm_provider(load_config("agent/llm"))
-        if not llm.health_check():
-            raise SystemExit("LLM health check failed: check configs/agent/llm.yaml and LLM_API_KEY "
-                             "(or set agent_eval.agents to baseline,type1 and inference.mode to template in YAML)")
     if any(a in PLANNER_AGENTS for a in agents):
         # Single-turn evaluation: no session (session=None).
         # Multi-turn evaluation (agent_eval.enable_session): a fresh Session is created per request inside run_planner.
         # This prevents cross-request contamination of shown_items/candidates/constraints.
         planner_tool_list = tools.for_planner(exclude_tools=exclude_tools)
         planner_memory_tool_list = tools.for_planner_memory(exclude_tools=exclude_tools)
-        spec_extractor = make_spec_extractor(llm, corpus=corpus) if distill_spec else None
+        spec_extractor = (make_spec_extractor(llm, corpus=corpus,
+                                              repair_categories=spec_category_repair)
+                          if distill_spec else None)
         runners["planner"] = PlanExecutor(llm, planner_tool_list, reflect_rounds=reflect_rounds, session=None,
                                           spec_extractor=spec_extractor)
         runners["planner_memory"] = PlanExecutor(llm, planner_memory_tool_list, reflect_rounds=reflect_rounds, session=None,
@@ -711,6 +927,32 @@ def main() -> None:
         planner_tools=tools.for_planner(exclude_tools=exclude_tools),
         memory_tools=tools.for_planner_memory(exclude_tools=exclude_tools) if "planner_memory" in agents else None,
     )
+
+    # Optional LLM rerank stage (agent.rerank_stage in agent.yaml, default off).
+    # One extra LLM call per eligible request reorders the retrieved candidate
+    # set before answer composition; failures keep the tool order.
+    reranker: LLMReranker | None = None
+    item_loader: ItemTextLoader | None = None
+    if rerank_cfg.enabled:
+        rerank_llm = llm
+        if rerank_cfg.model and llm is not None:
+            rerank_llm_cfg = dict(load_config("agent/llm"))
+            rerank_llm_cfg["model"] = rerank_cfg.model
+            rerank_llm = build_llm_provider(rerank_llm_cfg)
+        if rerank_llm is None:
+            print("[rerank_stage] enabled but no LLM provider (agents need none) — stage skipped", flush=True)
+        else:
+            reranker = LLMReranker(
+                rerank_llm,
+                candidate_cap=rerank_cfg.candidate_cap,
+                features_chars=rerank_cfg.features_chars,
+                max_tokens=rerank_cfg.max_tokens,
+                temperature=rerank_cfg.temperature,
+                model=rerank_cfg.model,
+            )
+            item_loader = ItemTextLoader(corpus)
+            print(f"[rerank_stage] enabled: kinds={list(rerank_cfg.kinds)} "
+                  f"cap={rerank_cfg.candidate_cap} model={reranker.model}", flush=True)
 
     def answerer(outcome: Any) -> Any:
         return compose_answer(outcome, llm, mode=inference_mode)
@@ -752,6 +994,11 @@ def main() -> None:
             rng=np.random.default_rng(seed), descriptive_queries=descriptive_queries,
         )
     requests = filter_requests_by_scope(requests, request_scope)
+    request_kinds = cfg.get("request_kinds")
+    if request_kinds:
+        allowed = set(request_kinds)
+        requests = [r for r in requests if r.kind in allowed]
+        print(f"request_kinds filter {sorted(allowed)} -> {len(requests)} requests", flush=True)
     protocol_manifest["request_ids"] = [r.request_id for r in requests]
     protocol_manifest["request_scope"] = request_scope
     protocol_manifest["request_content_sha256"] = hashlib.sha256(
@@ -772,6 +1019,23 @@ def main() -> None:
     counts = pd.Series([f"{r.kind}/{r.segment}" for r in requests]).value_counts().sort_index()
     print("requests:", ", ".join(f"{name}={n}" for name, n in counts.items()), f"| agents: {agents}")
     text_of = {r.request_id: r.text for r in requests}
+
+    # Optional personalization context: causal fit-split purchase history injected
+    # into the planner system prompt (agent_eval.user_history_context).
+    history_ctx: dict[int, str] = {}
+    history_ids: dict[int, frozenset[str]] = {}
+    if bool(cfg.get("user_history_context")):
+        hist_max = int(cfg.get("user_history_max_items") or 10)
+        req_uids: set[int] = set()
+        for r in requests:
+            uidx = r.user_idx if r.user_idx is not None else user2id.get(r.user_id or "")
+            if uidx is not None:
+                req_uids.add(int(uidx))
+        history_ctx, history_ids = _build_user_history_context(fit_df, req_uids, id2item, corpus, hist_max)
+        protocol_manifest["user_history_context"] = {
+            "enabled": True, "max_items": hist_max, "users_with_history": len(history_ctx),
+        }
+        print(f"user_history_context: {len(history_ctx)}/{len(req_uids)} users got history lines", flush=True)
 
     trajectory_name = str(cfg["trajectory_file"])
     if Path(trajectory_name).name != trajectory_name or not trajectory_name.endswith(".jsonl"):
@@ -831,7 +1095,14 @@ def main() -> None:
                 if agent in PLANNER_AGENTS or agent == "type1":
                     with trace_candidates(id2item[t] for t in request.targets if t in id2item) as trace:
                         if agent in PLANNER_AGENTS:
-                            traj = run_planner(runners[agent], request, agent, k, answerer=answerer, inference_mode=inference_mode, session_enabled=session_enabled)
+                            req_uidx = request.user_idx if request.user_idx is not None else user2id.get(request.user_id or "")
+                            hist_ok = req_uidx is not None and request.kind in _HISTORY_CONTEXT_KINDS
+                            traj = run_planner(runners[agent], request, agent, k, answerer=answerer, inference_mode=inference_mode,
+                                               session_enabled=session_enabled,
+                                               user_context=history_ctx.get(req_uidx) if hist_ok else None,
+                                               context_ids=history_ids.get(req_uidx) if hist_ok else None,
+                                               reranker=reranker, item_loader=item_loader,
+                                               rerank_kinds=rerank_cfg.kinds)
                         else:
                             traj = run_type1(runners["type1"], request, k, answerer=answerer, inference_mode=inference_mode)
                     attach_candidate_trace(traj["steps"], trace)
@@ -873,6 +1144,23 @@ def main() -> None:
             raise SystemExit("corpus item listing truncated; cannot establish the ItemCF seed universe")
         visible_item_ids = {r["item_id"] for r in visible_rows}
     itemcf_reachable = _itemcf_reachable(knn.similarity, item2id, visible_item_ids=visible_item_ids)
+
+    # ---- optional soft protocol metrics (category-constrained pools) ----
+    # recall@k / hit_rate@k remain the hard full-catalog metrics; each enabled
+    # mode re-scores top-k against in-pool targets only.
+    protocol_ctx = None
+    if protocol_modes:
+        proto_users = {int(r.user_idx) for r in requests if r.user_idx is not None and r.targets}
+        protocol_ctx = ProtocolContext(
+            item2id=item2id,
+            corpus_db=data_paths.corpus_path,
+            fit_df=fit_df,
+            as_of=as_of,
+            users=proto_users,
+        )
+        print(f"Protocol metrics enabled: {protocol_modes} "
+              f"({len(proto_users)} users with histories)", flush=True)
+
     rows = []
     for t in trajectories:
         # Request-specific ItemCF reachability: candidate space of the seeds this
@@ -886,15 +1174,28 @@ def main() -> None:
                 itemcf_reachable_request = _itemcf_reachable_for_seeds(
                     knn.similarity, seeds, item2id, id2item, visible_item_ids=visible_item_ids
                 )
-        rows.append(score_trajectory(by_id[t["request_id"]], t, item2id=item2id, corpus=corpus, k=k,
-                                     id2item=id2item, itemcf_reachable=itemcf_reachable,
-                                     itemcf_reachable_request=itemcf_reachable_request))
+        row = score_trajectory(by_id[t["request_id"]], t, item2id=item2id, corpus=corpus, k=k,
+                               id2item=id2item, itemcf_reachable=itemcf_reachable,
+                               itemcf_reachable_request=itemcf_reachable_request)
+        if protocol_ctx is not None:
+            row.update(_soft_protocol_metrics(
+                by_id[t["request_id"]], t, protocol_ctx, protocol_modes,
+                item2id=item2id, k=k,
+            ))
+            # explicit hard labels aliasing the full-catalog metrics
+            row["hard_recall@{}".format(k)] = row.get(f"recall@{k}")
+            row["hard_hit_rate@{}".format(k)] = row.get(f"hit_rate@{k}")
+        rows.append(row)
     summary = summarize(rows)
     columns = [c.format(k=k) for c in SUMMARY_COLUMNS]
+    soft_columns = [
+        c for pm in protocol_modes
+        for c in (f"{pm}_recall@{k}", f"{pm}_hit_rate@{k}", f"{pm}_targets_in_pool")
+    ]
     for agent, per_kind in summary.items():
         for kind, per_segment_stats in per_kind.items():
             stats = per_segment_stats["all"]
-            shown = "  ".join(f"{c}={stats[c]:.3f}" for c in columns if c in stats)
+            shown = "  ".join(f"{c}={stats[c]:.3f}" for c in columns + soft_columns if c in stats)
             print(f"{agent:<14} {kind:<13} n={stats['n']:<4} {shown}")
 
     metadata_source_records = {

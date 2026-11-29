@@ -11,3 +11,14 @@ agent:
   type1:              # Type1Agent (plan cố định, không LLM)
     candidate_multiplier: 5   # bước retrieve lấy top_k x hệ số này candidate để RecoModelTool còn chỗ xếp hạng lại
     min_candidates: 50        # ...nhưng không ít hơn chừng này
+  rerank_stage:       # LLM rerank sau tool execution, trước answer composition (package/agents/rerank); mặc định TẮT
+    enabled: false
+    kinds: [descriptive, personalized, similar]   # request kinds được rerank
+    candidate_cap: 50        # số candidate tối đa đưa vào 1 lần rerank (theo thứ tự prior score)
+    model: null              # null = dùng model của agent/llm.yaml; đặt tên model để override (provider riêng)
+    features_chars: 200      # cắt features/description trong prompt
+    max_tokens: 4000         # ngân sách token cho completion rerank
+    temperature: 0.0
+  soft_filter:       # SoftFilterTool — retrieval mềm kiểu InteRecAgent (package/tools/retrieval/soft_filter_tool.py); mặc định TẮT
+    enabled: false   # true = thêm SoftFilterTool vào toolkit planner + hiện block hướng dẫn hard/soft trong prompt
+    relax_on_empty: false  # true = FilterTool tự bỏ 1 constraint ưu tiên thấp nhất rồi chạy lại khi match 0 item

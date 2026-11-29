@@ -177,7 +177,7 @@ def _extract_retrieval_funnel(
     
     for step in steps:
         tool = step.get("tool", "")
-        if step.get("ok") and tool in ("FilterTool", "SearchTool", "SimilarTool"):
+        if step.get("ok") and tool in ("FilterTool", "SearchTool", "SimilarTool", "SoftFilterTool"):
             retrieval_steps.append(step)
         elif step.get("ok") and tool == "RankTool":
             ranking_steps.append(step)

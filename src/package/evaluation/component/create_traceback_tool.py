@@ -28,6 +28,7 @@ TOOL_TO_COMPONENT: dict[str, str] = {
     "SearchTool": "executor",
     "FilterTool": "executor",
     "SimilarTool": "executor",
+    "SoftFilterTool": "executor",
     "RankTool": "executor",
     "LookupTool": "executor",
 }

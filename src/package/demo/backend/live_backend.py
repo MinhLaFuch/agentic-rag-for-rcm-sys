@@ -64,6 +64,7 @@ class LiveBackend:
         self._type1_agent: Type1Agent | None = None
         self._llm: Any = None
         self._item_id_to_metadata: dict[str, dict[str, Any]] = {}
+        self._item_id_to_image_url: dict[str, str] = {}  # sidecar item_images.parquet (all items, not just first 10k)
         self._user_id_to_internal_id: dict[str, int] = {}
         self._internal_id_to_user_id: dict[int, str] = {}
         self._item_id_to_internal_id: dict[str, int] = {}
@@ -147,6 +148,10 @@ class LiveBackend:
             )
             self._item_id_to_metadata = {row["item_id"]: row for row in rows}
 
+        # Load item image URLs from sidecar parquet (covers ALL items; unlike
+        # _item_id_to_metadata which is capped at the first 10k item_ids).
+        self._item_id_to_image_url = self._load_item_images(data_paths)
+
         # Fit ItemKNN
         print("Đang nạp ItemKNN...")
         knn_k = int(baselines_cfg["item_knn"]["k"])
@@ -213,6 +218,12 @@ class LiveBackend:
             corpus_path=data_paths.corpus_path,
             default_embeddings=data_paths.corpus_dir / f"item_embeddings_{data_paths.tag}.npz",
         )
+        vi_mode = retrieval_options.pop("vi_translate_mode", "dict")
+        if vi_mode == "llm":
+            try:
+                retrieval_options["vi_query_llm"] = build_llm_provider(load_config("agent/llm"))
+            except Exception as exc:  # noqa: BLE001 — demo must not die on translator setup
+                print(f"[vi_translate] mode=llm unavailable ({type(exc).__name__}: {exc}) — dict fallback")
         print(f"[runtime scorer] active={self._scorer_provenance['name']} (mode={scorer_mode})")
 
         logger = ToolCallLogger()
@@ -242,6 +253,27 @@ class LiveBackend:
         self._initialized = True
         elapsed = time.time() - start_time
         print(f"Khởi động hoàn tất ({elapsed:.1f}s)")
+
+    @staticmethod
+    def _load_item_images(data_paths: Any) -> dict[str, str]:
+        """Load item_id -> image_url from the item_images.parquet sidecar.
+
+        The parquet sits next to the corpus sqlite (same layout as
+        item_availability.parquet). Missing file or read errors degrade to an
+        empty dict — images are cosmetic and must not break the demo.
+        """
+        path = data_paths.corpus_path.parent / "item_images.parquet"
+        if not path.exists():
+            print(f"Item images: sidecar not found at {path} (run scripts/data_pipeline/build_item_images.py)")
+            return {}
+        try:
+            df = pd.read_parquet(path, columns=["item_id", "image_url"])
+        except Exception as exc:  # noqa: BLE001
+            print(f"Item images: failed to read {path}: {type(exc).__name__}: {exc}")
+            return {}
+        mapping = dict(zip(df["item_id"], df["image_url"]))
+        print(f"Item images: loaded {len(mapping):,} urls from {path}")
+        return mapping
 
     def _ensure_planner(self) -> None:
         """Dựng LLM provider + planner executors lười (chỉ khi cần planner hoặc type1+llm)."""
@@ -414,7 +446,10 @@ class LiveBackend:
                 memory=memory_view,
             )
 
-        result = adapt_from_inference(answer, request=request, item_id_to_metadata=self._item_id_to_metadata, trace=trace)
+        result = adapt_from_inference(
+            answer, request=request, item_id_to_metadata=self._item_id_to_metadata,
+            trace=trace, item_id_to_image_url=self._item_id_to_image_url,
+        )
         result.memory = memory_view
         result.session_turns = len(session.turns) if session is not None else None
         return result
@@ -589,7 +624,10 @@ class LiveBackend:
                 error=f"{type(exc).__name__}: {str(exc)[:200]}",
             )
 
-        return adapt_from_inference(answer, request=request, item_id_to_metadata=self._item_id_to_metadata, trace=None)
+        return adapt_from_inference(
+            answer, request=request, item_id_to_metadata=self._item_id_to_metadata,
+            trace=None, item_id_to_image_url=self._item_id_to_image_url,
+        )
 
     def _respond_intent(self, request: DemoRequest, history: pd.DataFrame) -> DemoResult:
         """Intent search tường minh (keyword + filters), không LLM, không CF rerank."""
@@ -615,6 +653,7 @@ class LiveBackend:
                 item_id=r["item_id"], domain=r.get("domain", ""), title=r.get("title") or "",
                 store=r.get("store"), price=r.get("price"), average_rating=r.get("average_rating"),
                 rating_number=r.get("rating_number"), main_category=r.get("main_category"),
+                image_url=self._item_id_to_image_url.get(r["item_id"]),
             )
             for r in out["items"]
         ]

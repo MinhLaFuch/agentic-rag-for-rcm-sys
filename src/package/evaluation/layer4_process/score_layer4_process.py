@@ -183,7 +183,7 @@ def score_layer4_process(
             # category can false-positive, but it beats the old $N.path-only
             # check which missed value-copied usage entirely.
             used_after_memory = any(
-                step.get("tool") in ("FilterTool", "SearchTool", "SimilarTool")
+                step.get("tool") in ("FilterTool", "SearchTool", "SimilarTool", "SoftFilterTool")
                 and isinstance(step.get("args"), dict)
                 and _args_use_memory(step["args"])
                 for step in steps[memory_idx + 1:]

@@ -22,6 +22,9 @@ def build_runtime_retrieval(config: dict[str, Any], dense_cfg: dict[str, Any], *
         raise ValueError(f"Unknown retrieval mode: {retrieval_mode}")
     fallback_to_bm25 = bool(config.get("fallback_to_bm25", True))
     translate_vietnamese = bool(config.get("translate_vietnamese", True))
+    vi_translate_mode = str(config.get("vi_translate_mode", "dict"))
+    if vi_translate_mode not in {"dict", "llm"}:
+        raise ValueError(f"Unknown vi_translate_mode: {vi_translate_mode}")
     vector_store = None
     query_encoder = None
     dense_search = None
@@ -95,10 +98,12 @@ def build_runtime_retrieval(config: dict[str, Any], dense_cfg: dict[str, Any], *
         print("[runtime retrieval] active=bm25")
     provenance["bm25_backend"] = "sparse_bm25" if bm25_index is not None else "sqlite_fts5"
     provenance["translate_vietnamese"] = translate_vietnamese
+    provenance["vi_translate_mode"] = vi_translate_mode
     return {
         "vector_store": vector_store, "query_encoder": query_encoder,
         "dense_search": dense_search, "bm25_index": bm25_index,
         "fallback_to_bm25": fallback_to_bm25,
         "translate_vietnamese": translate_vietnamese,
+        "vi_translate_mode": vi_translate_mode,
         "rrf_k": int(dense_cfg.get("rrf_k", 60)),
     }, provenance

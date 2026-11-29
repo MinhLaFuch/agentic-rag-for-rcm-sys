@@ -28,7 +28,7 @@ from .._schema import FILTER_KEYS, ITEM_COLUMNS
 from ._helper import _tokenize
 from package.embeddings import VectorStore
 from .indexed_bm25_rows import indexed_bm25_rows
-from .vietnamese_query_translator import VietnameseQueryTranslator
+from .vietnamese_query_translator import AdaptiveViTranslator, VietnameseQueryTranslator
 from .candidate_trace import record_generation
 
 
@@ -74,7 +74,7 @@ class SearchTool(Tool):
                  vector_store: VectorStore | None = None, query_encoder: Any | None = None,
                  rrf_k: int = 60, indexed_topk: bool = False, dense_search: Any | None = None,
                  fallback_to_bm25: bool = False, bm25_index: Any | None = None,
-                 translate_vietnamese: bool = False) -> None:
+                 translate_vietnamese: bool = False, vi_llm: Any | None = None) -> None:
         super().__init__(logger)
         if not isinstance(exact_count, bool):
             raise ValueError("exact_count must be boolean")
@@ -100,7 +100,13 @@ class SearchTool(Tool):
         if not isinstance(translate_vietnamese, bool):
             raise ValueError("translate_vietnamese must be boolean")
         self.translate_vietnamese = translate_vietnamese
-        self._vi_translator = VietnameseQueryTranslator() if translate_vietnamese else None
+        if vi_llm is not None and not translate_vietnamese:
+            raise ValueError("vi_llm requires translate_vietnamese=True")
+        self._vi_translator = (
+            AdaptiveViTranslator(VietnameseQueryTranslator(), vi_llm)
+            if vi_llm is not None
+            else VietnameseQueryTranslator() if translate_vietnamese else None
+        )
         if self.translate_vietnamese:
             self.description = (
                 "Search items by Vietnamese or English query (Hybrid BM25 + Dense RRF over title, store, categories). "
@@ -231,6 +237,7 @@ class SearchTool(Tool):
             }
             if translation_info is not None:
                 out["translated_query"] = effective_query
+                out["translation_backend"] = translation_info.get("translated_by")
             return record_generation(out, "fts_matches" if lexical_probe else "bm25_fetch",
                                      item_ids=indexed_ids, query=lexical_probe)
 
@@ -280,6 +287,7 @@ class SearchTool(Tool):
                 }
                 if translation_info is not None:
                     out["translated_query"] = effective_query
+                    out["translation_backend"] = translation_info.get("translated_by")
                 return record_generation(out, "fts_matches" if lexical_probe else "bm25_fetch",
                                          item_ids=indexed_ids, query=lexical_probe)
             raise
@@ -311,5 +319,6 @@ class SearchTool(Tool):
         }
         if translation_info is not None:
             out["translated_query"] = effective_query
+            out["translation_backend"] = translation_info.get("translated_by")
         return record_generation(out, "lexical_matches_and_dense_fetch", query=lexical_probe,
                                  item_ids=(*indexed_ids, *dense_ids))

@@ -461,8 +461,10 @@ class CampaignRunner:
         )
 
     # agent_config keys the overlay builder knows how to map; anything else is a config error
-    _AGENT_CONFIG_KEYS = {"agents", "inference_mode", "reflect_rounds", "multi_turn", "exclude_tools", "jev"}
-    _EVALUATION_CONFIG_KEYS = {"per_segment", "request_scope"}
+    _AGENT_CONFIG_KEYS = {"agents", "inference_mode", "reflect_rounds", "multi_turn", "exclude_tools", "jev",
+                          "distill_spec"}
+    _EVALUATION_CONFIG_KEYS = {"per_segment", "request_scope", "descriptive_queries_path",
+                               "spec_category_repair", "metadata_policy"}
 
     # agent_config.multi_turn accepts bool or a dict; these keys map onto
     # agent_eval.multi_turn. output_dir is NOT accepted — the campaign owns
@@ -619,6 +621,12 @@ class CampaignRunner:
         if request_scope is not None:
             agent_eval["request_scope"] = request_scope
 
+        # Eval-protocol keys pass straight through to the agent_eval fragment
+        # (descriptive query set, spec repair flag, metadata policy).
+        for key in ("descriptive_queries_path", "spec_category_repair", "metadata_policy"):
+            if key in experiment.evaluation_config:
+                agent_eval[key] = experiment.evaluation_config[key]
+
         # Multi-turn fragment resolved by _multi_turn_plans; every other run
         # gets enabled=false explicitly so a base-yaml enabled=true cannot
         # leak into the grid.
@@ -661,6 +669,11 @@ class CampaignRunner:
         exclude_tools = agent_config.get("exclude_tools")
         if exclude_tools is not None:
             agent_eval["exclude_tools"] = list(exclude_tools)
+
+        # distill_spec is an agent_eval-side flag (pre-planner spec extraction);
+        # it lives in agent_config only so parameter_grid can sweep it.
+        if "distill_spec" in agent_config:
+            agent_eval["distill_spec"] = agent_config["distill_spec"]
 
         # experiment.random_seed drives request sampling via eval/baselines.baselines.seed
         overlay["eval/baselines"] = {"baselines": {"seed": experiment.random_seed}}

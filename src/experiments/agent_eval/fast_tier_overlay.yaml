@@ -1,0 +1,39 @@
+# Fast iteration tier: only the kinds under active development
+# (descriptive 196 + cold_text 20 + exclusion 40 = 256 requests, ~65-70min
+# vs ~87min full). Use for prompt/tool experiments; run the FULL 348
+# (no request_kinds) for milestone validation / flag flips / reports.
+# Edit request_kinds to change the subset.
+agent/agent_eval:
+  agent_eval:
+    agents:
+    - planner
+    allow_missing_corpus_sources: true
+    trajectory_file: fast_tier_run1_trajectories.jsonl
+    campaign_id: null
+    per_segment: 20
+    request_scope: all
+    request_kinds:
+    - descriptive
+    - cold_text
+    - exclusion
+    descriptive_queries_path: investigations/retrieval_benchmark/descriptive_queries.jsonl
+    multi_turn:
+      enabled: false
+    jev:
+      enabled: false
+    experiment_dir: C:\Users\ph181\Documents\Repositories\agentic-rag-for-rcm-sys\src\experiments\agent_eval\fast_tier\exp_1\run_1
+    item_knn_reuse_cache: true
+    distill_spec: true
+    availability_dates: true
+path/data_paths:
+  paths:
+    item_knn_dir: experiments/agent_eval/campaigns/campaign_005/item_knn
+agent/inference:
+  inference:
+    mode: template
+agent/agent:
+  agent:
+    reflect_rounds: 0
+eval/baselines:
+  baselines:
+    seed: 42

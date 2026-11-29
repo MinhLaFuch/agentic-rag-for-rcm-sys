@@ -33,10 +33,10 @@ REQUESTS_JSONL = ROOT / ("experiments/agent_eval/campaigns/campaign_005/"
                          "requests.jsonl")
 
 EXEMPLARS = [
-    'Tôi là user ..., vừa mua <item>. Gợi ý cho tôi 10 sản phẩm tương tự.',
-    'Tôi là user ..., mới đến và chưa mua gì. Tôi muốn tìm 10 sản phẩm thuộc nhóm "Baby Floats".',
-    "Tôi là user .... Gợi ý cho tôi 10 sản phẩm hợp với thói quen mua hàng của tôi.",
-    'Tôi là user .... Gợi ý cho tôi 10 sản phẩm giá dưới 300k, ưu tiên đồ điện tử.',
+    'Tôi là khách hàng ..., vừa mua <item>. Gợi ý cho tôi 10 sản phẩm tương tự.',
+    'Tôi là khách hàng ..., mới đến và chưa mua gì. Tôi muốn tìm 10 sản phẩm thuộc nhóm "Baby Floats".',
+    "Tôi là khách hàng .... Gợi ý cho tôi 10 sản phẩm hợp với thói quen mua hàng của tôi.",
+    'Tôi là khách hàng .... Gợi ý cho tôi 10 sản phẩm giá dưới 300k, ưu tiên đồ điện tử.',
     "Gợi ý cho tôi sản phẩm hay.",
 ]
 
