@@ -506,11 +506,13 @@ def run_type1(
 def _resume_agent_config(cfg: dict[str, Any]) -> dict[str, Any]:
     """agent_eval config as hashed into resume_identity.
 
-    ``multi_turn`` and ``campaign_id`` are excluded: neither affects
-    trajectories (campaign_id is provenance — the trajectory_file name
-    already carries it), so toggling them must not invalidate --resume.
+    ``multi_turn``, ``campaign_id``, ``jev`` and ``pool_eval`` are excluded:
+    none affects trajectories (campaign_id is provenance — the trajectory_file
+    name already carries it; jev/pool_eval are post-hoc passes over saved
+    trajectories), so toggling them must not invalidate --resume.
     """
-    return {k: v for k, v in cfg.items() if k not in ("multi_turn", "campaign_id")}
+    return {k: v for k, v in cfg.items()
+            if k not in ("multi_turn", "campaign_id", "jev", "pool_eval")}
 
 
 def run_optional_multi_turn(cfg: dict[str, Any], exp_dir_candidate: Path) -> dict[str, Any] | None:

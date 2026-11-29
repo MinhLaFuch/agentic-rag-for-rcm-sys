@@ -1,0 +1,19 @@
+# Smoke-test overlay: tiny planner-only run with pool_eval enabled.
+# Usage: CONFIG_OVERLAY_PATH=configs/eval/smoke_pool_overlay.yaml ...
+agent/agent_eval:
+  agent_eval:
+    agents: [planner]
+    per_segment: 3
+    request_scope: "realistic"
+    descriptive_queries_path: null
+    trajectory_file: "smoke_pool_eval_trajectories.jsonl"
+    jev:
+      enabled: false
+    pool_eval:
+      enabled: true
+      pool_sizes: [10]
+      negative_policies: ["domain_matched", "global_random"]
+      rankers: ["scorer", "agent"]
+agent/inference:
+  inference:
+    mode: "template"
