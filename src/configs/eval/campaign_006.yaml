@@ -1,5 +1,5 @@
 campaign_id: "campaign_006"
-description: "Final campaign on current stack (v3 corpus, corrected descriptive queries, spec_category_repair ON): planner/planner_memory x inference template/llm x reflect 0/1, multi_turn eval on every run. Ablation contrasts cover reflect (4 cells), memory (2), inference mode (1). baseline/type1 excluded by request — agent-level factors only."
+description: "Final campaign on current stack (v3 corpus, corrected descriptive queries): planner/planner_memory x reflect 0/1 x distill_spec on/off — 8 cells, template inference only (llm composer measured ~equal at +token cost in campaign_001; dropped). multi_turn eval on every run. Full-factorial ablation: distill x4, reflect x4, memory x4 contrasts. spec_category_repair pinned ON (requires distill_spec; guarded OFF automatically on distill-off cells)."
 
 dataset:
   split: "validation"
@@ -10,31 +10,31 @@ parameter_grid:
   agents:
     - ["planner"]
     - ["planner_memory"]
-  inference_mode:
-    - "template"
-    - "llm"
   reflect_rounds:
     - 0
     - 1
-  multi_turn:
+  distill_spec:
     - true
+    - false
+
+# Campaign-wide agent_config defaults — merged under every experiment's own
+# agent_config (experiment keys win). inference_mode pinned template: base
+# inference.yaml defaults to llm, which campaign_001 showed ~equal at extra
+# token cost — not worth 4 cells. multi_turn opt-in per run; jev judge on.
+agent_config_defaults:
+  inference_mode: "template"
+  multi_turn: true
+  jev: true   # JEV judge pass per run — costs LLM tokens; set false to save
 
 # SHARED PROTOCOL PINS — identical for all 8 cells, NOT ablation dimensions.
-# These define "the shipped stack + eval protocol" the campaign measures;
-# only parameter_grid keys (agents, inference_mode, reflect_rounds,
-# multi_turn) vary between cells. Factor ablations for spec_category_repair
-# / soft_filter / temperature already exist as standalone arms — do not
-# re-run them here.
 evaluation_config:
   per_segment: 20
   request_scope: "all"  # realistic + oracle kinds -> 348 requests (incl. descriptive)
   descriptive_queries_path: "investigations/retrieval_benchmark/descriptive_queries.jsonl"  # CORRECTED item_idx space — never null here
-  spec_category_repair: true   # shipped default ON
+  spec_category_repair: true   # shipped default ON; auto-guarded when distill_spec=false
   metadata_policy: "historical_static_catalog"  # causal policy
 
 default_agents: [planner, planner_memory]
-agent_config_defaults:
-  jev: true   # JEV judge pass per run — costs LLM tokens; set false to save
 allow_missing_corpus_sources: true
 experiment_timeout_seconds: 7200
 
@@ -48,38 +48,59 @@ statistical_settings:
 output_dir: "agent_eval/campaigns/campaign_006"
 multi_turn: "all"
 
-# Post-run ablation contrasts — experiment names are grid-generated:
-# exp_<idx>_agents_<a>_inference_mode_<m>_reflect_rounds_<r>_multi_turn_True
-# planner = exp_1..4 (template r0/r1, llm r0/r1), planner_memory = exp_5..8
+# Post-run ablation contrasts — experiment names are grid-generated in
+# parameter_grid key order (agents, reflect_rounds, distill_spec):
+#   exp_1 planner        r0 distill=True     exp_5 planner_memory r0 distill=True
+#   exp_2 planner        r0 distill=False    exp_6 planner_memory r0 distill=False
+#   exp_3 planner        r1 distill=True     exp_7 planner_memory r1 distill=True
+#   exp_4 planner        r1 distill=False    exp_8 planner_memory r1 distill=False
+# If grid keys/values change, these names MUST be updated to match.
 ablation:
   contrasts:
-    # reflect effect, planner, template inference
-    - name: reflect_effect_planner_template
-      a: [planner, exp_1_agents_planner_inference_mode_template_reflect_rounds_0_multi_turn_True]
-      b: [planner, exp_2_agents_planner_inference_mode_template_reflect_rounds_1_multi_turn_True]
-    # reflect effect, planner, llm inference
-    - name: reflect_effect_planner_llm
-      a: [planner, exp_3_agents_planner_inference_mode_llm_reflect_rounds_0_multi_turn_True]
-      b: [planner, exp_4_agents_planner_inference_mode_llm_reflect_rounds_1_multi_turn_True]
-    # reflect effect, planner_memory, template
-    - name: reflect_effect_planner_memory_template
-      a: [planner_memory, exp_5_agents_planner_memory_inference_mode_template_reflect_rounds_0_multi_turn_True]
-      b: [planner_memory, exp_6_agents_planner_memory_inference_mode_template_reflect_rounds_1_multi_turn_True]
-    # reflect effect, planner_memory, llm
-    - name: reflect_effect_planner_memory_llm
-      a: [planner_memory, exp_7_agents_planner_memory_inference_mode_llm_reflect_rounds_0_multi_turn_True]
-      b: [planner_memory, exp_8_agents_planner_memory_inference_mode_llm_reflect_rounds_1_multi_turn_True]
-    # memory effect at reflect=1 (template) — personalized excluded: planner w/o memory returns task_success=None there
-    - name: memory_effect_reflect1_template
-      a: [planner, exp_2_agents_planner_inference_mode_template_reflect_rounds_1_multi_turn_True]
-      b: [planner_memory, exp_6_agents_planner_memory_inference_mode_template_reflect_rounds_1_multi_turn_True]
+    # ---- distill_spec effect (the new ablation) ----
+    - name: distill_effect_planner_r0
+      a: [planner, exp_1_agents_planner_reflect_rounds_0_distill_spec_True]
+      b: [planner, exp_2_agents_planner_reflect_rounds_0_distill_spec_False]
+    - name: distill_effect_planner_r1
+      a: [planner, exp_3_agents_planner_reflect_rounds_1_distill_spec_True]
+      b: [planner, exp_4_agents_planner_reflect_rounds_1_distill_spec_False]
+    - name: distill_effect_memory_r0
+      a: [planner_memory, exp_5_agents_planner_memory_reflect_rounds_0_distill_spec_True]
+      b: [planner_memory, exp_6_agents_planner_memory_reflect_rounds_0_distill_spec_False]
       kinds: [similar, exclusion, unanswerable, ambiguous, cold_text, descriptive]
-    # memory effect at reflect=1 (llm)
-    - name: memory_effect_reflect1_llm
-      a: [planner, exp_4_agents_planner_inference_mode_llm_reflect_rounds_1_multi_turn_True]
-      b: [planner_memory, exp_8_agents_planner_memory_inference_mode_llm_reflect_rounds_1_multi_turn_True]
+    - name: distill_effect_memory_r1
+      a: [planner_memory, exp_7_agents_planner_memory_reflect_rounds_1_distill_spec_True]
+      b: [planner_memory, exp_8_agents_planner_memory_reflect_rounds_1_distill_spec_False]
       kinds: [similar, exclusion, unanswerable, ambiguous, cold_text, descriptive]
-    # inference composer effect at reflect=1 (planner, template vs llm)
-    - name: inference_effect_planner_reflect1
-      a: [planner, exp_2_agents_planner_inference_mode_template_reflect_rounds_1_multi_turn_True]
-      b: [planner, exp_4_agents_planner_inference_mode_llm_reflect_rounds_1_multi_turn_True]
+    # ---- reflect effect, per distill state ----
+    - name: reflect_effect_planner_distill_on
+      a: [planner, exp_1_agents_planner_reflect_rounds_0_distill_spec_True]
+      b: [planner, exp_3_agents_planner_reflect_rounds_1_distill_spec_True]
+    - name: reflect_effect_planner_distill_off
+      a: [planner, exp_2_agents_planner_reflect_rounds_0_distill_spec_False]
+      b: [planner, exp_4_agents_planner_reflect_rounds_1_distill_spec_False]
+    - name: reflect_effect_memory_distill_on
+      a: [planner_memory, exp_5_agents_planner_memory_reflect_rounds_0_distill_spec_True]
+      b: [planner_memory, exp_7_agents_planner_memory_reflect_rounds_1_distill_spec_True]
+      kinds: [similar, exclusion, unanswerable, ambiguous, cold_text, descriptive]
+    - name: reflect_effect_memory_distill_off
+      a: [planner_memory, exp_6_agents_planner_memory_reflect_rounds_0_distill_spec_False]
+      b: [planner_memory, exp_8_agents_planner_memory_reflect_rounds_1_distill_spec_False]
+      kinds: [similar, exclusion, unanswerable, ambiguous, cold_text, descriptive]
+    # ---- memory effect, per reflect x distill ----
+    - name: memory_effect_r0_distill_on
+      a: [planner, exp_1_agents_planner_reflect_rounds_0_distill_spec_True]
+      b: [planner_memory, exp_5_agents_planner_memory_reflect_rounds_0_distill_spec_True]
+      kinds: [similar, exclusion, unanswerable, ambiguous, cold_text, descriptive]
+    - name: memory_effect_r0_distill_off
+      a: [planner, exp_2_agents_planner_reflect_rounds_0_distill_spec_False]
+      b: [planner_memory, exp_6_agents_planner_memory_reflect_rounds_0_distill_spec_False]
+      kinds: [similar, exclusion, unanswerable, ambiguous, cold_text, descriptive]
+    - name: memory_effect_r1_distill_on
+      a: [planner, exp_3_agents_planner_reflect_rounds_1_distill_spec_True]
+      b: [planner_memory, exp_7_agents_planner_memory_reflect_rounds_1_distill_spec_True]
+      kinds: [similar, exclusion, unanswerable, ambiguous, cold_text, descriptive]
+    - name: memory_effect_r1_distill_off
+      a: [planner, exp_4_agents_planner_reflect_rounds_1_distill_spec_False]
+      b: [planner_memory, exp_8_agents_planner_memory_reflect_rounds_1_distill_spec_False]
+      kinds: [similar, exclusion, unanswerable, ambiguous, cold_text, descriptive]
