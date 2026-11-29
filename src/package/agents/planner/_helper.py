@@ -197,6 +197,12 @@ def _unknown_args(tool: Any, args: Any) -> str | None:
     return f"unknown arg(s) {unknown} for {tool.name}; allowed: {sorted(schema)}" + (f" ({'; '.join(hints)})" if hints else "")
 
 
+# Placeholder user_ids the planner writes for cold/no-history requests. They are
+# not fabricated catalog references — RankTool maps unknown users to cold_start —
+# so they must not count as invented ids (item id args stay strict).
+_USER_ID_SENTINELS = {"unknown", "anonymous", "anon", "none", "null", "guest", "cold", "n/a", "na"}
+
+
 def _invented_ids(args: Any, request: str, session_valid_ids: set[str] | None = None) -> list[str]:
     """Literal ids in `args` that do not appear in the request text or session (the prompt forbids inventing ids)."""
     if not isinstance(args, dict):
@@ -208,8 +214,11 @@ def _invented_ids(args: Any, request: str, session_valid_ids: set[str] | None = 
         value = args.get(key)
         literals = [value] if isinstance(value, str) else value if isinstance(value, list) else []
         for v in literals:
-            if isinstance(v, str) and not _REF.match(v) and v not in request and v not in session_valid_ids:
-                invented.append(v)
+            if not isinstance(v, str) or _REF.match(v) or v in request or v in session_valid_ids:
+                continue
+            if key == "user_id" and v.strip().lower() in _USER_ID_SENTINELS:
+                continue
+            invented.append(v)
     return invented
 
 
