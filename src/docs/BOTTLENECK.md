@@ -507,7 +507,7 @@ evidence per item in §3 ledger and §6.
 | item | state |
 |---|---|
 | `agent.rerank_stage` | OFF — negative on both evals (§6.4); dense-history slice halves the deficit but CF improves equally (`rerank_diagnose_dense`); code retained for reproducibility |
-| `agent.soft_filter` + `relax_on_empty` | OFF — bundled with rerank arm, never A/B'd in isolation; only remaining cheap arm if wanted |
+| `agent.soft_filter` + `relax_on_empty` | **A/B'd 2026-02 — POSITIVE but kept OFF pending replication** (`soft_filter/exp_1` vs `spec_repair/exp_2`, same stack + repair ON): descriptive task_success 0.648 vs 0.587 (+6.1pp, n=196 — above ~5pp noise floor, single run); costs: invented_ids 1.0%→4.6%, n_steps 1.63→2.70, llm_latency +~1s/req. No kind regression (exclusion/unanswerable 1.00). Borderline — one more arm or accept as-is |
 | `agent_eval.user_history_context` | OFF — negative (§6.2) |
 | `agent_eval.spec_category_repair` | **ON (default flipped)** — A/B on corrected descriptive queries (n=196 descriptive, 348 reqs/arm): task_success 0.480→0.587 (+10.7pp), spec `category_unverified` 107→2, ask_user 9.7%→3.1%, FilterTool category-not-found ~40→14, SQL timeouts 19→2; no kind regression (exclusion 1.00, similar 0.85, unanswerable 1.00 both arms). Residual descriptive failures now dominated by FilterTool timeouts + LookupTool bad_reference cascades, not spec layer. Runs: `spec_repair/exp_{1,2}` |
 | `multi_turn` eval | disabled in all arms |
@@ -536,9 +536,16 @@ evidence per item in §3 ledger and §6.
 - **Commit/PR scope (Q21/Q22)** — WIP commits now landed through
   `261e6ab`; `stash@{0}` untouched per constraint; final PR/merge is a
   user decision (branches are never pushed/merged by agents).
-- **reflect_rounds>0** — every arm ran reflect_rounds=0; self-correction
-  loop never A/B'd (arm prep in
-  `experiments/agent_eval/reflect_rounds_exp_1_overlay.yaml`).
+- **reflect_rounds>0** — RESOLVED 2026-02, biggest single win of the
+  investigation: `reflect_rounds/exp_1` (reflect=1, repair ON, same 348-req
+  suite) vs `spec_repair/exp_2` (reflect=0): **descriptive task_success
+  0.837 vs 0.587 (+25pp)**, answer_status_ok 0.867 vs 0.643; reflection
+  triggered on 64/196 descriptive + 6/40 similar requests; discordant
+  analysis shows error-cascade→empty-rec cases converting to clean
+  successes. No kind regression (exclusion/unanswerable 1.00, similar
+  0.875 vs 0.850). NOTE: `agent.yaml` default was already
+  `reflect_rounds: 1` — every prior eval arm had explicitly disabled it;
+  current default stack = repair ON + reflect ON ≈ 0.837 descriptive.
 - **planner_memory / MemoryTool, LLM answer composer
   (inference.mode=llm), model/temperature sensitivity** — harness paths
   exist, never evaluated as arms.

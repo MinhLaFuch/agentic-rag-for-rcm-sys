@@ -161,6 +161,25 @@ Two secondary findings:
   FilterTool's SQL path is the only working retrieval channel.
 - **RankTool failed all 5 calls** on argument errors (`user_id=''/'unknown'`).
 
+### 2.1 Resolution — spec repair + reflection (2026-02)
+
+Two measured fixes attack exactly the stages above:
+
+1. **`spec_category_repair`** (§4 addendum): kills the SPEC-layer
+   hallucinated categories — `category_unverified` 107→2, descriptive
+   task_success 0.480→0.587.
+2. **`reflect_rounds=1`** (`reflect_rounds/exp_1`, never before A/B'd):
+   the planner re-plans after failed steps using the error report —
+   descriptive task_success **0.837** vs 0.587 (+25pp), triggered on
+   64/196 descriptive requests; discordant analysis shows error-cascade→
+   empty-rec cases converting to clean successes. Notably `agent.yaml`
+   already defaulted `reflect_rounds: 1` — every prior eval arm had
+   explicitly disabled it, so historical numbers understated the shipped
+   config. Current default stack ≈ repair ON + reflect ON.
+
+Residual descriptive failures after both fixes are no longer spec-layer —
+they are FilterTool SQL timeouts and remaining retrieve-stage misses.
+
 ---
 
 ## 3. Benchmark population mismatch — why memory methods can't transfer
