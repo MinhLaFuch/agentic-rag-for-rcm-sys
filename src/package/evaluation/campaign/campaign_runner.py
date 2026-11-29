@@ -462,7 +462,8 @@ class CampaignRunner:
 
     # agent_config keys the overlay builder knows how to map; anything else is a config error
     _AGENT_CONFIG_KEYS = {"agents", "inference_mode", "reflect_rounds", "multi_turn", "exclude_tools", "jev"}
-    _EVALUATION_CONFIG_KEYS = {"per_segment", "request_scope"}
+    _EVALUATION_CONFIG_KEYS = {"per_segment", "request_scope", "descriptive_queries_path",
+                               "spec_category_repair", "metadata_policy"}
 
     # agent_config.multi_turn accepts bool or a dict; these keys map onto
     # agent_eval.multi_turn. output_dir is NOT accepted — the campaign owns
@@ -618,6 +619,12 @@ class CampaignRunner:
         request_scope = experiment.evaluation_config.get("request_scope")
         if request_scope is not None:
             agent_eval["request_scope"] = request_scope
+
+        # Eval-protocol keys pass straight through to the agent_eval fragment
+        # (descriptive query set, spec repair flag, metadata policy).
+        for key in ("descriptive_queries_path", "spec_category_repair", "metadata_policy"):
+            if key in experiment.evaluation_config:
+                agent_eval[key] = experiment.evaluation_config[key]
 
         # Multi-turn fragment resolved by _multi_turn_plans; every other run
         # gets enabled=false explicitly so a base-yaml enabled=true cannot
