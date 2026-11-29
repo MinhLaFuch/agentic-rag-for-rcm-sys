@@ -21,6 +21,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+_EMPTY_IDX = np.array([], dtype=np.int64)
+
 DEFAULT_KS = (1, 3, 5, 10, 20)
 DEFAULT_SEEDS = tuple(range(5))
 DEFAULT_MIN_POOL_SIZE = 100
@@ -294,6 +296,11 @@ class ProtocolContext:
 
     def domain_of_idx(self, item_idx: int) -> str | None:
         return self._domain_map.get(self.id2name.get(int(item_idx), ""))
+
+    def domain_members(self, domain: str) -> np.ndarray:
+        """Visible-universe item_idx members of ``domain`` (empty if unknown)."""
+        self._load_corpus()
+        return self._domain_members.get(domain, _EMPTY_IDX)
 
     def _majority_attr(self, rows_: list[tuple[int, int]], attr_fn) -> object:
         cnt: Counter = Counter()
