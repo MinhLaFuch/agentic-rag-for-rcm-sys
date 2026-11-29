@@ -464,7 +464,7 @@ class CampaignRunner:
     _AGENT_CONFIG_KEYS = {"agents", "inference_mode", "reflect_rounds", "multi_turn", "exclude_tools", "jev",
                           "distill_spec"}
     _EVALUATION_CONFIG_KEYS = {"per_segment", "request_scope", "descriptive_queries_path",
-                               "spec_category_repair", "metadata_policy"}
+                               "spec_category_repair", "metadata_policy", "pool_eval"}
 
     # agent_config.multi_turn accepts bool or a dict; these keys map onto
     # agent_eval.multi_turn. output_dir is NOT accepted — the campaign owns
@@ -622,10 +622,16 @@ class CampaignRunner:
             agent_eval["request_scope"] = request_scope
 
         # Eval-protocol keys pass straight through to the agent_eval fragment
-        # (descriptive query set, spec repair flag, metadata policy).
-        for key in ("descriptive_queries_path", "spec_category_repair", "metadata_policy"):
+        # (descriptive query set, spec repair flag, metadata policy, pool_eval).
+        for key in ("descriptive_queries_path", "spec_category_repair", "metadata_policy", "pool_eval"):
             if key in experiment.evaluation_config:
                 agent_eval[key] = experiment.evaluation_config[key]
+
+        # Same leak guard as multi_turn/jev: every run gets an explicit
+        # pool_eval fragment so a base-yaml enabled=true cannot leak into
+        # cells that did not opt in (pool metrics are agent-invariant —
+        # running them per-cell would just duplicate cost).
+        agent_eval["pool_eval"] = experiment.evaluation_config.get("pool_eval") or {"enabled": False}
 
         # Multi-turn fragment resolved by _multi_turn_plans; every other run
         # gets enabled=false explicitly so a base-yaml enabled=true cannot

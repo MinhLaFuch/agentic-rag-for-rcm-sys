@@ -1,21 +1,61 @@
 campaign_id: "campaign_006"
-description: "Final campaign on current stack (v3 corpus, corrected descriptive queries): planner/planner_memory x reflect 0/1 x distill_spec on/off — 8 cells, template inference only (llm composer measured ~equal at +token cost in campaign_001; dropped). multi_turn eval on every run. Full-factorial ablation: distill x4, reflect x4, memory x4 contrasts. spec_category_repair pinned ON (requires distill_spec; guarded OFF automatically on distill-off cells)."
+description: "Final campaign on current stack (v3 corpus, corrected descriptive queries): planner/planner_memory x reflect 0/1 x distill_spec on/off — 8 cells, template inference only (llm composer measured ~equal at +token cost in campaign_001; dropped). multi_turn + jev on every run. Full-factorial ablation: distill x4, reflect x4, memory x4 contrasts. spec_category_repair pinned ON (auto-guarded OFF on distill-off cells). pool_eval (literature-style pool protocol) enabled on exp_1 ONLY — agent-invariant, one cell covers all pool metrics."
 
 dataset:
   split: "validation"
   filters:
     domains: ["Video_Games", "Toys_and_Games", "Electronics"]  # -> multi_domain bundle; order MUST match configs/path/domains.yaml
 
-parameter_grid:
-  agents:
-    - ["planner"]
-    - ["planner_memory"]
-  reflect_rounds:
-    - 0
-    - 1
-  distill_spec:
-    - true
-    - false
+# Explicit experiments (not parameter_grid) so exp_1 can carry the
+# agent-invariant pool_eval pass without duplicating it across all 8 cells.
+# Names are fixed — ablation.contrasts reference them verbatim.
+experiments:
+  # ---- exp_1: planner, reflect OFF, distill ON + POOL_EVAL ----
+  - name: exp_1_agents_planner_reflect_rounds_0_distill_spec_True
+    agent_config:
+      agents: ["planner"]
+      reflect_rounds: 0
+      distill_spec: true
+    evaluation_config:
+      per_segment: 20
+      request_scope: "all"  # realistic + oracle kinds -> 348 requests (incl. descriptive)
+      descriptive_queries_path: "investigations/retrieval_benchmark/descriptive_queries.jsonl"  # CORRECTED item_idx space — never null here
+      spec_category_repair: true   # shipped default ON; auto-guarded when distill_spec=false
+      metadata_policy: "historical_static_catalog"  # causal policy
+      pool_eval:
+        enabled: true
+        pool_sizes: [10, 20, 50]
+        negative_policies: ["domain_matched", "global_random"]
+        rankers: ["scorer", "agent"]   # agent ranker ~2k LLM calls on this cell only
+        max_requests: null
+
+  # ---- remaining 7 cells: identical eval protocol, pool_eval off ----
+  - name: exp_2_agents_planner_reflect_rounds_0_distill_spec_False
+    agent_config: {agents: ["planner"], reflect_rounds: 0, distill_spec: false}
+    evaluation_config: &eval_pins
+      per_segment: 20
+      request_scope: "all"
+      descriptive_queries_path: "investigations/retrieval_benchmark/descriptive_queries.jsonl"
+      spec_category_repair: true
+      metadata_policy: "historical_static_catalog"
+  - name: exp_3_agents_planner_reflect_rounds_1_distill_spec_True
+    agent_config: {agents: ["planner"], reflect_rounds: 1, distill_spec: true}
+    evaluation_config: *eval_pins
+  - name: exp_4_agents_planner_reflect_rounds_1_distill_spec_False
+    agent_config: {agents: ["planner"], reflect_rounds: 1, distill_spec: false}
+    evaluation_config: *eval_pins
+  - name: exp_5_agents_planner_memory_reflect_rounds_0_distill_spec_True
+    agent_config: {agents: ["planner_memory"], reflect_rounds: 0, distill_spec: true}
+    evaluation_config: *eval_pins
+  - name: exp_6_agents_planner_memory_reflect_rounds_0_distill_spec_False
+    agent_config: {agents: ["planner_memory"], reflect_rounds: 0, distill_spec: false}
+    evaluation_config: *eval_pins
+  - name: exp_7_agents_planner_memory_reflect_rounds_1_distill_spec_True
+    agent_config: {agents: ["planner_memory"], reflect_rounds: 1, distill_spec: true}
+    evaluation_config: *eval_pins
+  - name: exp_8_agents_planner_memory_reflect_rounds_1_distill_spec_False
+    agent_config: {agents: ["planner_memory"], reflect_rounds: 1, distill_spec: false}
+    evaluation_config: *eval_pins
 
 # Campaign-wide agent_config defaults — merged under every experiment's own
 # agent_config (experiment keys win). inference_mode pinned template: base
@@ -25,14 +65,6 @@ agent_config_defaults:
   inference_mode: "template"
   multi_turn: true
   jev: true   # JEV judge pass per run — costs LLM tokens; set false to save
-
-# SHARED PROTOCOL PINS — identical for all 8 cells, NOT ablation dimensions.
-evaluation_config:
-  per_segment: 20
-  request_scope: "all"  # realistic + oracle kinds -> 348 requests (incl. descriptive)
-  descriptive_queries_path: "investigations/retrieval_benchmark/descriptive_queries.jsonl"  # CORRECTED item_idx space — never null here
-  spec_category_repair: true   # shipped default ON; auto-guarded when distill_spec=false
-  metadata_policy: "historical_static_catalog"  # causal policy
 
 default_agents: [planner, planner_memory]
 allow_missing_corpus_sources: true
@@ -48,13 +80,12 @@ statistical_settings:
 output_dir: "agent_eval/campaigns/campaign_006"
 multi_turn: "all"
 
-# Post-run ablation contrasts — experiment names are grid-generated in
-# parameter_grid key order (agents, reflect_rounds, distill_spec):
+# Post-run ablation contrasts — experiment names are the explicit `name`
+# fields above (kept identical to the old grid-generated names):
 #   exp_1 planner        r0 distill=True     exp_5 planner_memory r0 distill=True
 #   exp_2 planner        r0 distill=False    exp_6 planner_memory r0 distill=False
 #   exp_3 planner        r1 distill=True     exp_7 planner_memory r1 distill=True
 #   exp_4 planner        r1 distill=False    exp_8 planner_memory r1 distill=False
-# If grid keys/values change, these names MUST be updated to match.
 ablation:
   contrasts:
     # ---- distill_spec effect (the new ablation) ----
