@@ -70,10 +70,10 @@ agent_eval:
   # Jev LLM-as-judge post-hoc pass — runs once per run_agent_eval invocation,
   # after trajectory scoring. Judges every trajectory with answer_status="ok"
   # (claim-level faithfulness + communication vs the recommended items'
-  # metadata). Disabled by default; requires JEV_API_KEY (hoặc
+  # metadata). Enabled by default; requires JEV_API_KEY (hoặc
   # TYPESAFE_API_KEY / OPENROUTER_API_KEY) — thiếu credential -> status
   # "skipped_no_credentials", không crash. Mỗi answer tốn vài judge calls —
   # dùng max_requests để giới hạn chi phí. Artifact: <exp_dir>/jev_eval.jsonl.
   jev:
-    enabled: false
+    enabled: true
     max_requests: null   # cap số answer được judge mỗi run; null = tất cả eligible
