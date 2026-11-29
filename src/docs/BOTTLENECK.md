@@ -546,9 +546,14 @@ evidence per item in §3 ledger and §6.
   0.875 vs 0.850). NOTE: `agent.yaml` default was already
   `reflect_rounds: 1` — every prior eval arm had explicitly disabled it;
   current default stack = repair ON + reflect ON ≈ 0.837 descriptive.
-- **planner_memory / MemoryTool, LLM answer composer
-  (inference.mode=llm), model/temperature sensitivity** — harness paths
-  exist, never evaluated as arms.
+- **planner_memory / LLM composer / multi_turn** — CORRECTION 2026-02:
+  these WERE evaluated in `campaigns/campaign_001` (2026-11-10, git
+  880bf5c5 — pre-v3 corpus, pre-distill_spec, pre-corrected queries,
+  small kind set). Verdicts there: planner_memory ≈ planner (no gain);
+  inference.mode=llm ≈ template (unanswerable fixed by reflect, exclusion
+  slightly worse); multi_turn mechanics work (turn_success ~1.0). Old
+  stack differs enough that directional re-validation on the current
+  stack is optional, not required.
 - **descriptive_queries index-space bug** — FIXED 2026-02: stale pre-v3
   `item_idx` silently corrupted all descriptive targets; rebuilt via
   `investigations/retrieval_benchmark/rebuild_descriptive_queries.py`
