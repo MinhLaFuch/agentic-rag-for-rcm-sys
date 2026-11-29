@@ -329,6 +329,11 @@ protocol at all (static snapshot, SQL over unmasked price/`visited_num`),
 which is why constraint handling was measurable for them and dead code
 for us until `price_visible` (§5 row 21).
 
+**Full domain-selection rationale + per-paper domain matrix:** see
+`docs/investigations/DOMAIN_SELECTION.md` (thesis appendix) — why the
+merge mimics real e-commerce, the 20.25% cross-domain user overlap that
+justifies these 3 domains, and the complete literature domain table.
+
 **Conclusion:** on the shared pooled protocol our LLM component behaves
 like every published LLM agent — below the CF floor. No paper reports
 full-catalog next-item on a 2.6M catalog; our full-catalog numbers are
