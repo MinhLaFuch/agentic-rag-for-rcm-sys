@@ -507,7 +507,7 @@ evidence per item in §3 ledger and §6.
 | item | state |
 |---|---|
 | `agent.rerank_stage` | OFF — negative on both evals (§6.4); dense-history slice halves the deficit but CF improves equally (`rerank_diagnose_dense`); code retained for reproducibility |
-| `agent.soft_filter` + `relax_on_empty` | **A/B'd 2026-02 — POSITIVE but kept OFF pending replication** (`soft_filter/exp_1` vs `spec_repair/exp_2`, same stack + repair ON): descriptive task_success 0.648 vs 0.587 (+6.1pp, n=196 — above ~5pp noise floor, single run); costs: invented_ids 1.0%→4.6%, n_steps 1.63→2.70, llm_latency +~1s/req. No kind regression (exclusion/unanswerable 1.00). Borderline — one more arm or accept as-is |
+| `agent.soft_filter` + `relax_on_empty` | **A/B'd + replicated 2026-02 — NEGATIVE, stays OFF** (`soft_filter/exp_{1,2}` identical config, repair ON, reflect OFF): descriptive task_success 0.648 / **0.551** vs `spec_repair/exp_2` baseline 0.587 — replication fell *below* baseline; invented_ids 4.6%/9.7% (later traced to `user_id:"unknown"` sentinels — metric false-positive, fixed in `dc83de0`), n_steps +~1. exp_1's +6.1pp was noise. No kind regression either arm |
 | `agent_eval.user_history_context` | OFF — negative (§6.2) |
 | `agent_eval.spec_category_repair` | **ON (default flipped)** — A/B on corrected descriptive queries (n=196 descriptive, 348 reqs/arm): task_success 0.480→0.587 (+10.7pp), spec `category_unverified` 107→2, ask_user 9.7%→3.1%, FilterTool category-not-found ~40→14, SQL timeouts 19→2; no kind regression (exclusion 1.00, similar 0.85, unanswerable 1.00 both arms). Residual descriptive failures now dominated by FilterTool timeouts + LookupTool bad_reference cascades, not spec layer. Runs: `spec_repair/exp_{1,2}` |
 | `multi_turn` eval | disabled in all arms |
@@ -546,6 +546,13 @@ evidence per item in §3 ledger and §6.
   0.875 vs 0.850). NOTE: `agent.yaml` default was already
   `reflect_rounds: 1` — every prior eval arm had explicitly disabled it;
   current default stack = repair ON + reflect ON ≈ 0.837 descriptive.
+- **planner temperature sensitivity** — RESOLVED 2026-02:
+  `temp_sweep/exp_1` (planner temp 0.7, otherwise identical to
+  reflect_rounds/exp_1 stack) vs reflect_rounds/exp_1 (temp 0):
+  descriptive task_success **0.806 vs 0.837** (−3.1pp, within ~5pp noise
+  on n=196); similar improved 0.85→0.95, invented_ids 2.0%,
+  reflections 32.7% of descriptive. Determinism at temp 0 is NOT
+  load-bearing for the reflect/repair wins — sampling noise costs ~3pp.
 - **planner_memory / LLM composer / multi_turn** — CORRECTION 2026-02:
   these WERE evaluated in `campaigns/campaign_001` (2026-11-10, git
   880bf5c5 — pre-v3 corpus, pre-distill_spec, pre-corrected queries,

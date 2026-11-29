@@ -130,8 +130,10 @@ descriptive 0.279.
 | spec_repair/exp_1 (repair OFF, reflect OFF) | 0.480 | first target-aware baseline |
 | spec_repair/exp_2 (repair ON, reflect OFF) | 0.587 | +10.7pp from category repair |
 | **reflect_rounds/exp_1 (repair ON, reflect ON)** | **0.837** | +25pp — current default stack |
-| soft_filter/exp_1 (repair ON, reflect OFF, soft_filter ON) | 0.648 | replication pending (exp_2) |
+| soft_filter/exp_1 (repair ON, reflect OFF, soft_filter ON) | 0.648 | replication below baseline — noise |
+| soft_filter/exp_2 (identical replication) | 0.551 | confirms OFF |
 | price_visible/exp_1 (repair OFF snapshot, reflect OFF) | 0.423 | non-causal policy arm; constrained kind added |
+| temp_sweep/exp_1 (temp 0.7, repair ON, reflect ON) | 0.806 | vs 0.837 @ temp 0 — within noise |
 
 **Interpretation:** the agent *behaves* correctly almost everywhere
 (task_success ≥0.85 on 5/7 kinds). Exact-target hits remain rare —
@@ -197,8 +199,9 @@ baseline unless noted):
 | 19 | **spec_category_repair** (2nd-pass LLM category repair) | **POSITIVE — SHIPPED ON** — descriptive 0.480→0.587, unverified 107→2, clarify 9.7%→3.1% (`spec_repair/exp_{1,2}`) |
 | 20 | **reflect_rounds=1** (planner self-correction) | **POSITIVE — DEFAULT ON** — descriptive 0.587→0.837 (+25pp); was default in agent.yaml but disabled by every eval overlay — historical numbers understated shipped config (`reflect_rounds/exp_1`) |
 | 21 | **price_visible metadata policy** | **POSITIVE — coverage fix** — unblocks `constrained` kind (was dead code: price NULL-masked); n=40 task_success/constraint_satisfaction **0.925**; labeled non-causal (`price_visible/exp_1`) |
-| 22 | **soft_filter + relax_on_empty** (isolated) | **borderline positive, kept OFF** — descriptive 0.648 vs 0.587 (+6.1pp) but invented_ids 1%→4.6%, n_steps +1.0; replication arm in flight (`soft_filter/exp_{1,2}`) |
+| 22 | **soft_filter + relax_on_empty** (isolated, ×2 runs) | **NEGATIVE — stays OFF** — descriptive 0.648 / 0.551 vs 0.587 baseline; replication below baseline, invented_ids inflated by `user_id` sentinel false-positives (fixed `dc83de0`), n_steps +~1 (`soft_filter/exp_{1,2}`) |
 | 23 | **listwise_itemmem rerank** (candidate-side itemknn text) | **mechanism understood, stays OFF** — wins dense personalized 76.6% vs ~61% (first LLM>CF result) but loses sparse 26.9% vs ~33%; rerank adds value only where user context exists |
+| 24 | **planner temperature 0.7** (vs 0.0, same stack) | **neutral** — descriptive 0.806 vs 0.837 (−3.1pp, within noise); determinism not load-bearing for reflect/repair wins (`temp_sweep/exp_1`) |
 
 Shipped configuration = rows 11–14 + 19 + 20 ON (reflect_rounds was
 already the agent.yaml default); row 21 is an eval-policy variant, not a
