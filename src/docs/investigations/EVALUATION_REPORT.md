@@ -6,9 +6,9 @@
 > `docs/REPO_GUIDE.md` (system map),
 > `docs/investigations/EVALUATION_DEEP_DIVES.md` (mechanism-level findings:
 > rerank failure modes, descriptive autopsy, history-density comparison,
-> data-quality incident),
+> data-quality incident, spec-repair + reflection resolution),
 > `cloned_repos/investigations/framework_review/REPORT.md` (paper survey).
-> Generated 2026-11-28, corpus v3, branch `tools-building`.
+> Generated 2026-11-28, updated 2026-11-29, corpus v3, branch `tools-building`.
 
 ---
 
@@ -112,14 +112,26 @@ Pool-metric coverage (`targets_in_pool`): cold_text 0.75,
 exclusion 0.467, personalized 0.525, similar 0.425–0.45,
 descriptive 0.279.
 
-> **⚠ Data-quality correction (post-hoc):** all descriptive-kind
+> **⚠ Data-quality correction (post-hoc, RESOLVED):** all descriptive-kind
 > *target-based* numbers in this report — `hit@10`, `targets_in_pool`,
 > oracle retrieval rates, and the hit-rate columns in §6.1 — were measured
 > against a **stale item_idx space** (pre-v3 `item2id`); the held-out
 > "targets" pointed at unrelated items. Process-level `task_success`
-> (0.407) remains valid; target-based descriptive metrics are void.
-> Fixed via `investigations/retrieval_benchmark/rebuild_descriptive_queries.py`
-> — see `EVALUATION_DEEP_DIVES.md` §4. A clean descriptive re-run is pending.
+> (0.407) remains valid. Fixed via
+> `investigations/retrieval_benchmark/rebuild_descriptive_queries.py`
+> (stable `Domain::ASIN` keying) — clean re-run COMPLETE, see §5 rows
+> 19–21 and `EVALUATION_DEEP_DIVES.md` §4.
+
+**Clean descriptive progression (corrected queries, n=196 descriptive,
+348 requests/arm, repair/reflect per row):**
+
+| arm | descriptive task_success | notes |
+|---|---:|---|
+| spec_repair/exp_1 (repair OFF, reflect OFF) | 0.480 | first target-aware baseline |
+| spec_repair/exp_2 (repair ON, reflect OFF) | 0.587 | +10.7pp from category repair |
+| **reflect_rounds/exp_1 (repair ON, reflect ON)** | **0.837** | +25pp — current default stack |
+| soft_filter/exp_1 (repair ON, reflect OFF, soft_filter ON) | 0.648 | replication pending (exp_2) |
+| price_visible/exp_1 (repair OFF snapshot, reflect OFF) | 0.423 | non-causal policy arm; constrained kind added |
 
 **Interpretation:** the agent *behaves* correctly almost everywhere
 (task_success ≥0.85 on 5/7 kinds). Exact-target hits remain rare —
@@ -182,8 +194,15 @@ baseline unless noted):
 | 16 | Title ad-stuffing cleaning | **skipped** — promo tokens 0.03% of titles, high collateral risk |
 | 17 | **LLM rerank stage** (gpt-5.5 over real candidates) | **NEGATIVE ×2** — see §6 |
 | 18 | **user_history_context** (fit-split titles → planner prompt) | **NEGATIVE** — see §6 |
+| 19 | **spec_category_repair** (2nd-pass LLM category repair) | **POSITIVE — SHIPPED ON** — descriptive 0.480→0.587, unverified 107→2, clarify 9.7%→3.1% (`spec_repair/exp_{1,2}`) |
+| 20 | **reflect_rounds=1** (planner self-correction) | **POSITIVE — DEFAULT ON** — descriptive 0.587→0.837 (+25pp); was default in agent.yaml but disabled by every eval overlay — historical numbers understated shipped config (`reflect_rounds/exp_1`) |
+| 21 | **price_visible metadata policy** | **POSITIVE — coverage fix** — unblocks `constrained` kind (was dead code: price NULL-masked); n=40 task_success/constraint_satisfaction **0.925**; labeled non-causal (`price_visible/exp_1`) |
+| 22 | **soft_filter + relax_on_empty** (isolated) | **borderline positive, kept OFF** — descriptive 0.648 vs 0.587 (+6.1pp) but invented_ids 1%→4.6%, n_steps +1.0; replication arm in flight (`soft_filter/exp_{1,2}`) |
+| 23 | **listwise_itemmem rerank** (candidate-side itemknn text) | **mechanism understood, stays OFF** — wins dense personalized 76.6% vs ~61% (first LLM>CF result) but loses sparse 26.9% vs ~33%; rerank adds value only where user context exists |
 
-Shipped configuration = rows 11–14 ON; everything else OFF/default.
+Shipped configuration = rows 11–14 + 19 + 20 ON (reflect_rounds was
+already the agent.yaml default); row 21 is an eval-policy variant, not a
+runtime flag; everything else OFF/default.
 
 ---
 
@@ -236,6 +255,32 @@ otherwise; 190/226 users received history injection):
 
 `agent_eval.user_history_context` stays **OFF**.
 
+### 6.3 Rerank mechanism autopsy (2026-02, closes the chapter)
+
+Four interface variants on identical pools + a dense-history control +
+candidate-side item memory — full detail in `EVALUATION_DEEP_DIVES.md` §1:
+
+| variant | sparse top10 | dense top10 | note |
+|---|---:|---:|---|
+| pointwise (production) | 29.2% | — | spearman(llm,prior) = −0.45 |
+| listwise | 24.7% | 51.3% | forced ranking, seed→title, prior reframed |
+| listwise+profile | — | 44.8% | memrec-style stats — hurts (vacuous on sparse: 4/48 cases ≥5 hist) |
+| **listwise_itemmem** | 26.9% | **64.5%** | `also_bought=` itemknn neighbor titles — **beats CF on dense personalized (76.6% vs ~61%)**, loses elsewhere |
+
+Baselines on the same pools: itemknn 60.5%/32.6%, popularity 62.5%/34.8%
+(dense/sparse). Verdict: LLM rerank is a **signal-availability** problem,
+not a ranking-quality problem — it wins exactly where user-side text
+context exists. `rerank_stage` stays OFF.
+
+### 6.4 History-density vs published benchmarks
+
+`investigations/user_history_density/`: our median causal history = **1**
+(mean 2.5, p99=18; 3.4% ≥10) vs InstructRec-Books avg **28.2** (users
+filtered ≥5 actions). Even under the same filter our dense tail (mean
+9.5) is ~3× thinner. Memory/profile methods are structurally starved in
+occasional-purchase catalogs — explains every user-side negative (§6.1–6.2,
+listwise_profile) before the experiments ran.
+
 ---
 
 ## 7. Literature-comparable pooled evaluation
@@ -257,13 +302,32 @@ read as full-catalog claims.
 
 ### vs published agents (framework_review survey)
 
-| system | dataset/catalog | protocol | headline | vs trained baseline |
-|---|---|---|---|---|
-| RecMind | Beauty ~22k | pool 100 | HR@10 0.156, NDCG@10 0.106 | **loses** to P5 0.216 |
-| ItemRAG/MemRec/AgentCF++ | Amazon small | pool 10 | HR/NDCG@k mid-range | mixed vs SASRec etc. |
-| InteRecAgent | Beauty | retrieval R@5 **full catalog** + pool-20 rank | — | beats MF baselines on retrieval task |
-| **ours — llm_rerank** | 2.64M multi-domain, VI, temporal | pool 10–100 | HR@10 0.306 (pool100) | **loses** to itemknn/popularity |
-| **ours — agent (task_success)** | same | full catalog | 0.85–1.00 on 5/7 kinds | n/a — behavioral metric |
+| system | dataset/domain | catalog | user-history density | protocol | headline | vs trained baseline |
+|---|---|---|---|---|---|---|
+| RecMind | Amazon **Beauty** | ~22k | dense (filtered ≥5) | pool 100 | HR@10 0.156, NDCG@10 0.106 | **loses** to P5 0.216 |
+| ItemRAG/MemRec/AgentCF++ | Amazon Books/Games/Movies/Yelp | small slices | **avg ~28 hist items** | pool 10 | HR/NDCG@k mid-range | mixed vs SASRec etc. |
+| InteRecAgent | Amazon Beauty/Games, Steam, Reddit | small | n/a (session-based) | retrieval R@5 **full catalog** + pool-20 rank | — | beats MF baselines on retrieval task |
+| **ours — llm_rerank** | Amazon **multi-domain** (Video_Games, Toys_and_Games, Electronics) | **2.64M** | **median 1 hist item** | pool 10–100 | HR@10 0.306 (pool100) | **loses** to itemknn/popularity |
+| **ours — agent (task_success)** | same | same | same | full catalog | 0.85–1.00 on 5/7 kinds (0.837 descriptive on current stack) | n/a — behavioral metric |
+
+**Domain-mismatch caveat (thesis-critical):** every published agent
+number above comes from **review-heavy single-domain catalogs**
+(Beauty/Books/Games/MovieTV/Yelp) where users accumulate dozens of
+interactions — the precondition memory/profile methods need. Our corpus
+is an **occasional-purchase multi-domain catalog** (TVs, consoles,
+toys) where median history = 1 by domain nature (§6.4). Two consequences:
+
+1. Their positive memory results are **not reproducible here by
+   construction** — not a method failure, an absent precondition.
+2. Conversely our full-catalog, temporal-split, verified-purchase-only,
+   cold-start-inclusive protocol is *stricter* than anything published —
+   comparability runs both directions and we say so explicitly rather
+   than cherry-picking the flattering axis.
+
+InteRecAgent additionally illustrates the other extreme: no temporal
+protocol at all (static snapshot, SQL over unmasked price/`visited_num`),
+which is why constraint handling was measurable for them and dead code
+for us until `price_visible` (§5 row 21).
 
 **Conclusion:** on the shared pooled protocol our LLM component behaves
 like every published LLM agent — below the CF floor. No paper reports
@@ -292,7 +356,23 @@ not comparable by construction, which is why we report *both* protocols.
    only.
 7. **exp_4 crash** — user_history first attempt died ~95%; the v3 re-run
    supersedes it (crash itself unexplained — silent process death,
-   empty stderr; noted as engineering caveat, not a result).
+   empty stderr; noted as engineering caveat, not a result). Related
+   infra fragility observed 2026-02: end-of-run `MemoryError` in
+   `mapping_hash(user2id)` (17.76M-user sort) when ≥2 eval processes hold
+   corpora concurrently — trajectories + summaries survive; and hard
+   0xC0000005 crashes under triple concurrent corpus loads.
+8. **price_visible is labeled non-causal** — snapshot price drift over the
+   val+test window is the accepted approximation; `rating_number`/
+   `average_rating` remain masked behind causal fit-split proxies. The
+   `constrained` kind exists only under this policy — causal arms cannot
+   generate it by design.
+9. **campaign_001 cells are old-stack** — planner_memory / LLM composer /
+   multi_turn were evaluated 2026-11-10 pre-v3/pre-distill_spec; verdicts
+   recorded in BOTTLENECK §7.3 as directional, not headline.
+10. **reflect_rounds discovery** — `agent.yaml` defaulted it ON while
+    every eval overlay disabled it; all pre-2026-02 numbers measured a
+    degraded config. Current-stack descriptive = 0.837, not the 0.48–0.59
+    earlier rows suggest.
 
 ---
 
@@ -307,7 +387,9 @@ not comparable by construction, which is why we report *both* protocols.
 - Pipeline rebuild: `python scripts/data_pipeline/run_pipeline.py --stages all --force`
 - Key commits: `f41a6de` (FTS/embedding v3), `a695964` (rerank+soft
   filter), `36e84fd`+`51a786f` (manifest snapshots), `3285d3d`
-  (protocol metrics), `4ed91e0` (rerank negative), `ea259aa` (v3 A/B).
+  (protocol metrics), `4ed91e0` (rerank negative), `ea259aa` (v3 A/B),
+  `7f8f8e3`/`f63d208`/`1d6c749` (price_visible policy),
+  `82c7442` (spec_repair + reflect_rounds results).
 - Every run dir contains `config.yaml` + `metrics.json` + `report.md`;
   manifests chain-verify before each eval.
 
@@ -318,11 +400,16 @@ not comparable by construction, which is why we report *both* protocols.
 > The bottleneck in agentic recommendation on a real-scale catalog is
 > **request specification**, not retrieval or ranking: 72.5% of targets
 > never become candidates because category-level requests cannot identify
-> item-level targets. We shipped the fixes that *do* work (spec
+> item-level targets. We shipped the fixes that *do* work — spec
 > distillation, availability-aware eligibility, exclusion filters,
-> prompt precedence) — task_success 0.85–1.00 on 5/7 kinds — and
-> measured-and-closed every alternative (enrichment, learned rankers,
-> CF substitution, LLM reranking, history injection) with two
-> literature-comparable protocols. The remaining gap is intrinsic
-> next-item entropy, which we quantify honestly rather than hide behind
-> pooled metrics.
+> prompt precedence, **spec-category repair** (hallucinated catalog
+> labels → verified mappings, +10.7pp descriptive) and **planner
+> reflection** (self-correction on failed plans, +25pp descriptive,
+> task_success 0.837 on the hardest kind) — and measured-and-closed every
+> alternative (enrichment, learned rankers, CF substitution, LLM
+> reranking under four interface variants, history injection, user-memory
+> profiles) with two literature-comparable protocols. The remaining gap
+> is intrinsic next-item entropy plus catalog-visibility ceilings, which
+> we quantify honestly — and the domain itself (occasional-purchase,
+> median history = 1) explains *why* memory-based methods cannot transfer
+> from the review-heavy benchmarks they were built for.
