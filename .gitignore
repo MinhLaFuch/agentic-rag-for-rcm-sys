@@ -138,3 +138,8 @@ desktop.ini
 *.swo
 *~
 /powershell.cmd
+
+# Local ItemRAG API cache, per-request predictions, and transfer archives.
+/itemrag-results.tar.gz
+/itemrag-results.tar.gz.sha256
+/src/experiments/paper_baselines/itemrag_llm_pilot/
