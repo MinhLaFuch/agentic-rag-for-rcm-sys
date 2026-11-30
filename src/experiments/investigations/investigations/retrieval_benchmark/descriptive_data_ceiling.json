@@ -1,0 +1,4761 @@
+{
+ "method": "EN-translated query tokens vs indexed fields (title+main_category+categories) vs dropped raw fields (features/description/details/brand). naive token match + deplural.",
+ "n": 196,
+ "mean_visible_coverage": 0.787,
+ "mean_dropped_only_coverage": 0.088,
+ "mean_nowhere_coverage": 0.125,
+ "pct_visible_ge_50": 92.9,
+ "pct_dropped_only_ge_30": 9.7,
+ "pct_nowhere_ge_30": 14.3,
+ "by_outcome": {
+  "task_success": {
+   "n": 79,
+   "mean_visible": 0.772,
+   "mean_dropped_only": 0.093,
+   "mean_nowhere": 0.135
+  },
+  "task_fail": {
+   "n": 117,
+   "mean_visible": 0.798,
+   "mean_dropped_only": 0.085,
+   "mean_nowhere": 0.117
+  }
+ },
+ "worst_visible": [
+  {
+   "item_idx": 53612,
+   "item_id": "Video_Games::B0941XMYPV",
+   "en_query": "PS4 arcade scrolling airplane shooter",
+   "vi_query": "Tôi muốn chơi game bắn máy bay cuộn cảnh kiểu arcade trên PS4.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.0,
+   "dropped_only_coverage": 0.2,
+   "nowhere_coverage": 0.8,
+   "visible_tokens": [],
+   "dropped_only_tokens": [
+    "arcade"
+   ],
+   "nowhere_tokens": [
+    "airplane",
+    "ps4",
+    "scrolling",
+    "shooter"
+   ],
+   "task_success": true,
+   "title": "Dariusburst: Another Chronicle Ex+ - PlayStation 4"
+  },
+  {
+   "item_idx": 8442,
+   "item_id": "Video_Games::B07T85XHX6",
+   "en_query": "Switch magical fairy tale adventure RPG",
+   "vi_query": "Cho tôi tìm game nhập vai phiêu lưu có phép thuật và câu chuyện cổ tích để chơi trên Nintendo Switch.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.167,
+   "dropped_only_coverage": 0.5,
+   "nowhere_coverage": 0.333,
+   "visible_tokens": [
+    "switch"
+   ],
+   "dropped_only_tokens": [
+    "adventure",
+    "rpg",
+    "tale"
+   ],
+   "nowhere_tokens": [
+    "fairy",
+    "magical"
+   ],
+   "task_success": true,
+   "title": "Ni no Kuni: Wrath of the White Witch - Nintendo Switch"
+  },
+  {
+   "item_idx": 152428,
+   "item_id": "Toys_and_Games::B07171L4FT",
+   "en_query": "white snowy owl plush glasses",
+   "vi_query": "Tôi muốn tìm thú bông hình cú tuyết trắng đeo kính tròn để làm quà cho người mê truyện phép thuật.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.167,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.833,
+   "visible_tokens": [
+    "plush"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "glasse",
+    "glasses",
+    "owl",
+    "snowy",
+    "white"
+   ],
+   "task_success": false,
+   "title": "Harry Potter Hedwig Collector Plush"
+  },
+  {
+   "item_idx": 250376,
+   "item_id": "Toys_and_Games::B0013N2182",
+   "en_query": "large realistic shorthaired terrier plush",
+   "vi_query": "Cần mua thú nhồi bông hình chó sục lông ngắn, kích thước lớn và trông giống chó thật cho bé.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.2,
+   "dropped_only_coverage": 0.2,
+   "nowhere_coverage": 0.6,
+   "visible_tokens": [
+    "terrier"
+   ],
+   "dropped_only_tokens": [
+    "realistic"
+   ],
+   "nowhere_tokens": [
+    "large",
+    "plush",
+    "shorthaired"
+   ],
+   "task_success": false,
+   "title": "Melissa & Doug Giant Jack Russell Terrier - Lifelike Stuffed Animal Dog (over 12 inches tall)"
+  },
+  {
+   "item_idx": 195112,
+   "item_id": "Toys_and_Games::B00JVF64WS",
+   "en_query": "clear 3D bear puzzle",
+   "vi_query": "Tôi đang tìm bộ xếp hình 3D trong suốt tạo thành chú gấu dễ thương để giải trí.",
+   "n_qtoks": 4,
+   "visible_coverage": 0.25,
+   "dropped_only_coverage": 0.25,
+   "nowhere_coverage": 0.5,
+   "visible_tokens": [
+    "puzzle"
+   ],
+   "dropped_only_tokens": [
+    "3d"
+   ],
+   "nowhere_tokens": [
+    "bear",
+    "clear"
+   ],
+   "task_success": false,
+   "title": "Crystal Puzzle Rilakkuma 50175 by Puzzles"
+  },
+  {
+   "item_idx": 1188233,
+   "item_id": "Electronics::B0989VJ8KY",
+   "en_query": "PCIe 4.0 vertical GPU mount",
+   "vi_query": "Tôi đang tìm giá đỡ card đồ họa lắp dọc trong thùng máy, hỗ trợ khe PCIe 4.0.",
+   "n_qtoks": 4,
+   "visible_coverage": 0.25,
+   "dropped_only_coverage": 0.25,
+   "nowhere_coverage": 0.5,
+   "visible_tokens": [
+    "vertical"
+   ],
+   "dropped_only_tokens": [
+    "gpu"
+   ],
+   "nowhere_tokens": [
+    "mount",
+    "pcie"
+   ],
+   "task_success": true,
+   "title": "Lian Li O11D-1X-4 PCI-E 4.0 Vertical Graphics Card Holder for O11Dynamic (NOT Compatible with O11 Ev"
+  },
+  {
+   "item_idx": 1231047,
+   "item_id": "Electronics::B08F9LN79L",
+   "en_query": "large e-ink tablet with frontlight",
+   "vi_query": "Cần một máy tính bảng màn hình mực điện tử cỡ lớn để đọc tài liệu, ghi chú và làm việc, có đèn nền.",
+   "n_qtoks": 4,
+   "visible_coverage": 0.25,
+   "dropped_only_coverage": 0.5,
+   "nowhere_coverage": 0.25,
+   "visible_tokens": [
+    "tablet"
+   ],
+   "dropped_only_tokens": [
+    "ink",
+    "large"
+   ],
+   "nowhere_tokens": [
+    "frontlight"
+   ],
+   "task_success": false,
+   "title": "BOOX Max Lumi 13.3 ePaper, Front Light, Android 10, Fingerprint Recognition, 207dpi, BT 5.0 Digital "
+  },
+  {
+   "item_idx": 18941,
+   "item_id": "Video_Games::B09FBW2988",
+   "en_query": "PS4 post-apocalyptic open-world adventure game",
+   "vi_query": "Mình muốn mua game phiêu lưu thế giới mở hậu tận thế cho PS4, có thể chơi trên PS5 nữa.",
+   "n_qtoks": 7,
+   "visible_coverage": 0.286,
+   "dropped_only_coverage": 0.571,
+   "nowhere_coverage": 0.143,
+   "visible_tokens": [
+    "game",
+    "ps4"
+   ],
+   "dropped_only_tokens": [
+    "apocalyptic",
+    "open",
+    "post",
+    "world"
+   ],
+   "nowhere_tokens": [
+    "adventure"
+   ],
+   "task_success": false,
+   "title": "Horizon Forbidden West Collector's Edition - PS4 and PS5 Entitlements"
+  },
+  {
+   "item_idx": 244,
+   "item_id": "Video_Games::B08JP2FT27",
+   "en_query": "Switch horror puzzle adventure download code",
+   "vi_query": "Tôi muốn mua game phiêu lưu kinh dị giải đố để chơi trên máy Switch, dạng mã tải về.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.333,
+   "dropped_only_coverage": 0.333,
+   "nowhere_coverage": 0.333,
+   "visible_tokens": [
+    "code",
+    "switch"
+   ],
+   "dropped_only_tokens": [
+    "adventure",
+    "download"
+   ],
+   "nowhere_tokens": [
+    "horror",
+    "puzzle"
+   ],
+   "task_success": false,
+   "title": "Little Nightmares II Standard - Nintendo Switch [Digital Code]"
+  },
+  {
+   "item_idx": 200541,
+   "item_id": "Toys_and_Games::B0BBQ4SHC1",
+   "en_query": "beginner mech combat strategy game",
+   "vi_query": "Tìm bộ trò chơi nhập vai chiến thuật về các cỗ máy chiến đấu, phù hợp cho người mới chơi.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.4,
+   "dropped_only_coverage": 0.2,
+   "nowhere_coverage": 0.4,
+   "visible_tokens": [
+    "beginner",
+    "game"
+   ],
+   "dropped_only_tokens": [
+    "combat"
+   ],
+   "nowhere_tokens": [
+    "mech",
+    "strategy"
+   ],
+   "task_success": false,
+   "title": "Catalyst Game Labs BattleTech Beginner Box"
+  },
+  {
+   "item_idx": 586797,
+   "item_id": "Toys_and_Games::B08JYG9TTW",
+   "en_query": "robot battle tabletop strategy game set",
+   "vi_query": "Tôi muốn tìm bộ mô hình robot chiến đấu để chơi game chiến thuật trên bàn.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.4,
+   "dropped_only_coverage": 0.2,
+   "nowhere_coverage": 0.4,
+   "visible_tokens": [
+    "battle",
+    "game"
+   ],
+   "dropped_only_tokens": [
+    "tabletop"
+   ],
+   "nowhere_tokens": [
+    "robot",
+    "strategy"
+   ],
+   "task_success": true,
+   "title": "BattleTech Inner Sphere Battle Lance"
+  },
+  {
+   "item_idx": 1028509,
+   "item_id": "Electronics::B08F1P3BCC",
+   "en_query": "compact smart speaker voice assistant",
+   "vi_query": "Cần một chiếc loa thông minh nhỏ gọn có trợ lý giọng nói để nghe nhạc và điều khiển thiết bị trong nhà.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.4,
+   "dropped_only_coverage": 0.4,
+   "nowhere_coverage": 0.2,
+   "visible_tokens": [
+    "smart",
+    "speaker"
+   ],
+   "dropped_only_tokens": [
+    "compact",
+    "voice"
+   ],
+   "nowhere_tokens": [
+    "assistant"
+   ],
+   "task_success": true,
+   "title": "Echo Dot (4th Gen) | Smart speaker with Alexa | Twilight Blue"
+  },
+  {
+   "item_idx": 1297054,
+   "item_id": "Electronics::B08FD52RR6",
+   "en_query": "large LED product photography lightbox kit",
+   "vi_query": "Cần bộ hộp chụp ảnh sản phẩm cỡ lớn có đèn LED điều chỉnh sáng tối, đổi màu ánh sáng và nhiều phông nền.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.4,
+   "dropped_only_coverage": 0.2,
+   "nowhere_coverage": 0.4,
+   "visible_tokens": [
+    "led",
+    "photography"
+   ],
+   "dropped_only_tokens": [
+    "product"
+   ],
+   "nowhere_tokens": [
+    "large",
+    "lightbox"
+   ],
+   "task_success": false,
+   "title": "FOSITAN Bi-Color Dimmable Photo Light Box Kit, 32x32 inch/80x80 cm Photo Studio Photography Photo Bo"
+  },
+  {
+   "item_idx": 137599,
+   "item_id": "Toys_and_Games::B0BG56H1NZ",
+   "en_query": "fast 4WD RC truck two batteries",
+   "vi_query": "Tìm xe địa hình điều khiển từ xa chạy nhanh, dẫn động bốn bánh và có hai pin để chơi lâu hơn.",
+   "n_qtoks": 7,
+   "visible_coverage": 0.429,
+   "dropped_only_coverage": 0.286,
+   "nowhere_coverage": 0.286,
+   "visible_tokens": [
+    "4wd",
+    "rc",
+    "truck"
+   ],
+   "dropped_only_tokens": [
+    "batterie",
+    "batteries"
+   ],
+   "nowhere_tokens": [
+    "fast",
+    "two"
+   ],
+   "task_success": true,
+   "title": "DEERC 9500E 1:16 Scale High Speed RC Car, RC Monster Truck,Racing Hobby Car for Adults, 40+kmh, 4WD "
+  },
+  {
+   "item_idx": 172363,
+   "item_id": "Toys_and_Games::B01BFK66P6",
+   "en_query": "yellow electric mouse collectible cards",
+   "vi_query": "Tôi đang tìm vài lá bài sưu tầm có hình nhân vật chuột điện màu vàng.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.5,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.5,
+   "visible_tokens": [
+    "card",
+    "cards",
+    "collectible"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "electric",
+    "mouse",
+    "yellow"
+   ],
+   "task_success": true,
+   "title": "3. 5 Assorted Pikachu Pokemon Cards"
+  }
+ ],
+ "rows": [
+  {
+   "item_idx": 244,
+   "item_id": "Video_Games::B08JP2FT27",
+   "en_query": "Switch horror puzzle adventure download code",
+   "vi_query": "Tôi muốn mua game phiêu lưu kinh dị giải đố để chơi trên máy Switch, dạng mã tải về.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.333,
+   "dropped_only_coverage": 0.333,
+   "nowhere_coverage": 0.333,
+   "visible_tokens": [
+    "code",
+    "switch"
+   ],
+   "dropped_only_tokens": [
+    "adventure",
+    "download"
+   ],
+   "nowhere_tokens": [
+    "horror",
+    "puzzle"
+   ],
+   "task_success": false,
+   "title": "Little Nightmares II Standard - Nintendo Switch [Digital Code]"
+  },
+  {
+   "item_idx": 855,
+   "item_id": "Video_Games::B08N7PX4WX",
+   "en_query": "ergonomic Switch Joy-Con grip",
+   "vi_query": "Tôi muốn mua tay cầm bọc Joy-Con giúp cầm máy Switch thoải mái hơn khi chơi lâu.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.8,
+   "dropped_only_coverage": 0.2,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "con",
+    "grip",
+    "joy",
+    "switch"
+   ],
+   "dropped_only_tokens": [
+    "ergonomic"
+   ],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "PowerA Joy Con Comfort Grips for Nintendo Switch - Black"
+  },
+  {
+   "item_idx": 898,
+   "item_id": "Video_Games::B00NETKFJU",
+   "en_query": "Skylanders Trap Team mini figure two-pack",
+   "vi_query": "Tôi muốn tìm bộ hai nhân vật đồ chơi Skylanders cỡ nhỏ để dùng trong trò chơi Trap Team.",
+   "n_qtoks": 7,
+   "visible_coverage": 0.857,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.143,
+   "visible_tokens": [
+    "figure",
+    "mini",
+    "skylander",
+    "skylanders",
+    "team",
+    "trap"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "two"
+   ],
+   "task_success": false,
+   "title": "Skylanders Trap Team: Hijinx & Eye Small - Mini Character 2 Pack"
+  },
+  {
+   "item_idx": 1132,
+   "item_id": "Video_Games::B08LT6PT1X",
+   "en_query": "premium wireless customizable Xbox controller",
+   "vi_query": "Tôi muốn tìm tay cầm chơi game không dây cao cấp, có nút tùy chỉnh để chơi trên Xbox.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.667,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.333,
+   "visible_tokens": [
+    "controller",
+    "wireles",
+    "wireless",
+    "xbox"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "customizable",
+    "premium"
+   ],
+   "task_success": true,
+   "title": "Xbox Elite Wireless Controller Series 2 – Black"
+  },
+  {
+   "item_idx": 1261,
+   "item_id": "Video_Games::B08Q42V4TY",
+   "en_query": "100-240V retro handheld replacement charger",
+   "vi_query": "Cần tìm bộ sạc thay thế cho máy chơi game cầm tay đời cũ, dùng được với nguồn điện 100–240V.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.667,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.333,
+   "visible_tokens": [
+    "100",
+    "240v",
+    "charger",
+    "replacement"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "handheld",
+    "retro"
+   ],
+   "task_success": true,
+   "title": "DS Lite Charger, VOYEE DS Lite Charger Replacement for DS Lite, AC Adapter Compatible with DS Charge"
+  },
+  {
+   "item_idx": 1925,
+   "item_id": "Video_Games::B076GYVWRY",
+   "en_query": "compact hard Switch travel case",
+   "vi_query": "Cần túi cứng gọn để đựng máy Switch, tay cầm và nhiều băng game khi đi du lịch.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.8,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.2,
+   "visible_tokens": [
+    "case",
+    "hard",
+    "switch",
+    "travel"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "compact"
+   ],
+   "task_success": false,
+   "title": "ivoler Carrying Storage Case for Nintendo Switch/For Switch OLED Model (2021),Portable Travel All Pr"
+  },
+  {
+   "item_idx": 4348,
+   "item_id": "Video_Games::B09XV4PSK8",
+   "en_query": "rechargeable backlit wireless gaming keyboard mouse",
+   "vi_query": "Tôi đang tìm bộ bàn phím và chuột chơi game không dây, có đèn nền, sạc lại được và kèm chỗ kê tay.",
+   "n_qtoks": 7,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "backlit",
+    "gaming",
+    "keyboard",
+    "mouse",
+    "rechargeable",
+    "wireles",
+    "wireless"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Wireless Gaming Keyboard and Mouse,Rainbow Backlit Rechargeable Keyboard Mouse with 3800mAh Battery "
+  },
+  {
+   "item_idx": 8442,
+   "item_id": "Video_Games::B07T85XHX6",
+   "en_query": "Switch magical fairy tale adventure RPG",
+   "vi_query": "Cho tôi tìm game nhập vai phiêu lưu có phép thuật và câu chuyện cổ tích để chơi trên Nintendo Switch.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.167,
+   "dropped_only_coverage": 0.5,
+   "nowhere_coverage": 0.333,
+   "visible_tokens": [
+    "switch"
+   ],
+   "dropped_only_tokens": [
+    "adventure",
+    "rpg",
+    "tale"
+   ],
+   "nowhere_tokens": [
+    "fairy",
+    "magical"
+   ],
+   "task_success": true,
+   "title": "Ni no Kuni: Wrath of the White Witch - Nintendo Switch"
+  },
+  {
+   "item_idx": 14031,
+   "item_id": "Video_Games::B09QRWMVD7",
+   "en_query": "104-key wired blue backlit clicky keyboard",
+   "vi_query": "Cần tìm bàn phím cơ có dây 104 phím, đèn nền xanh và công tắc gõ rõ tiếng để chơi game trên máy tính.",
+   "n_qtoks": 7,
+   "visible_coverage": 0.857,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.143,
+   "visible_tokens": [
+    "104",
+    "backlit",
+    "blue",
+    "key",
+    "keyboard",
+    "wired"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "clicky"
+   ],
+   "task_success": false,
+   "title": "MageGee Mechanical Gaming Keyboard, New Upgraded 104 Keys Blue Backlit Keyboard with Blue Switches, "
+  },
+  {
+   "item_idx": 18941,
+   "item_id": "Video_Games::B09FBW2988",
+   "en_query": "PS4 post-apocalyptic open-world adventure game",
+   "vi_query": "Mình muốn mua game phiêu lưu thế giới mở hậu tận thế cho PS4, có thể chơi trên PS5 nữa.",
+   "n_qtoks": 7,
+   "visible_coverage": 0.286,
+   "dropped_only_coverage": 0.571,
+   "nowhere_coverage": 0.143,
+   "visible_tokens": [
+    "game",
+    "ps4"
+   ],
+   "dropped_only_tokens": [
+    "apocalyptic",
+    "open",
+    "post",
+    "world"
+   ],
+   "nowhere_tokens": [
+    "adventure"
+   ],
+   "task_success": false,
+   "title": "Horizon Forbidden West Collector's Edition - PS4 and PS5 Entitlements"
+  },
+  {
+   "item_idx": 27816,
+   "item_id": "Video_Games::B09CW63H33",
+   "en_query": "high capacity Xbox controller battery charger",
+   "vi_query": "Tôi muốn tìm bộ pin sạc dung lượng cao kèm đế sạc cho tay cầm máy chơi game Xbox.",
+   "n_qtoks": 6,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "battery",
+    "capacity",
+    "charger",
+    "controller",
+    "high",
+    "xbox"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "Fosmon Ultra High Capacity 2.4V 2200 mAh Rechargeable Battery (2 Pack) Compatible with Xbox Series X"
+  },
+  {
+   "item_idx": 33620,
+   "item_id": "Video_Games::B015NKL2YO",
+   "en_query": "Xbox 360 Skylanders SuperChargers portal",
+   "vi_query": "Cần cổng cảm ứng nhân vật tương thích với máy Xbox 360 để chơi game Skylanders SuperChargers.",
+   "n_qtoks": 7,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "360",
+    "portal",
+    "skylander",
+    "skylanders",
+    "supercharger",
+    "superchargers",
+    "xbox"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Skylanders Superchargers Portal of Power for Xbox 360 - New In Bulk Packaging"
+  },
+  {
+   "item_idx": 53612,
+   "item_id": "Video_Games::B0941XMYPV",
+   "en_query": "PS4 arcade scrolling airplane shooter",
+   "vi_query": "Tôi muốn chơi game bắn máy bay cuộn cảnh kiểu arcade trên PS4.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.0,
+   "dropped_only_coverage": 0.2,
+   "nowhere_coverage": 0.8,
+   "visible_tokens": [],
+   "dropped_only_tokens": [
+    "arcade"
+   ],
+   "nowhere_tokens": [
+    "airplane",
+    "ps4",
+    "scrolling",
+    "shooter"
+   ],
+   "task_success": true,
+   "title": "Dariusburst: Another Chronicle Ex+ - PlayStation 4"
+  },
+  {
+   "item_idx": 137599,
+   "item_id": "Toys_and_Games::B0BG56H1NZ",
+   "en_query": "fast 4WD RC truck two batteries",
+   "vi_query": "Tìm xe địa hình điều khiển từ xa chạy nhanh, dẫn động bốn bánh và có hai pin để chơi lâu hơn.",
+   "n_qtoks": 7,
+   "visible_coverage": 0.429,
+   "dropped_only_coverage": 0.286,
+   "nowhere_coverage": 0.286,
+   "visible_tokens": [
+    "4wd",
+    "rc",
+    "truck"
+   ],
+   "dropped_only_tokens": [
+    "batterie",
+    "batteries"
+   ],
+   "nowhere_tokens": [
+    "fast",
+    "two"
+   ],
+   "task_success": true,
+   "title": "DEERC 9500E 1:16 Scale High Speed RC Car, RC Monster Truck,Racing Hobby Car for Adults, 40+kmh, 4WD "
+  },
+  {
+   "item_idx": 141971,
+   "item_id": "Toys_and_Games::B0BM64W6NY",
+   "en_query": "kids pretend cooking playset food",
+   "vi_query": "Tìm bộ đồ chơi nấu ăn có nồi chảo, dụng cụ và thực phẩm giả để bé chơi nhập vai.",
+   "n_qtoks": 6,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "cooking",
+    "food",
+    "kid",
+    "kids",
+    "playset",
+    "pretend"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Cute Stone Kids Kitchen Pretend Play Toys,Play Cooking Set, Cookware Pots and Pans Playset, Peeling "
+  },
+  {
+   "item_idx": 143559,
+   "item_id": "Toys_and_Games::B0912WH4VL",
+   "en_query": "anti-flip baby float with canopy",
+   "vi_query": "Tôi cần phao bơi cho bé từ vài tháng đến 3 tuổi, có mái che chống nắng và thiết kế vững để hạn chế lật.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.8,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.2,
+   "visible_tokens": [
+    "baby",
+    "canopy",
+    "flip",
+    "float"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "anti"
+   ],
+   "task_success": true,
+   "title": "LAYCOL Baby Pool Float with UPF50+ Sun Protection Canopy,Add Tail Never Flip Over Inflatable Baby Fl"
+  },
+  {
+   "item_idx": 145289,
+   "item_id": "Toys_and_Games::B0BWGV4DCS",
+   "en_query": "kids beach toy set mesh bag",
+   "vi_query": "Tìm bộ đồ chơi đi biển cho trẻ em gồm xô, xẻng, khuôn tạo hình và túi lưới đựng đồ.",
+   "n_qtoks": 6,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "bag",
+    "beach",
+    "kid",
+    "kids",
+    "mesh",
+    "toy"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "PREXTEX 19-Piece Kids Beach Toys | Age 3-10, Toddler, Baby, Older Kids | Beach Sand Toys | Play Toy "
+  },
+  {
+   "item_idx": 145857,
+   "item_id": "Toys_and_Games::B08CM3B4WC",
+   "en_query": "kids gemstone mineral fossil collection",
+   "vi_query": "Cần bộ sưu tập đá quý, khoáng vật và hóa thạch cho bé từ 6 tuổi khám phá địa chất.",
+   "n_qtoks": 6,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "collection",
+    "fossil",
+    "gemstone",
+    "kid",
+    "kids",
+    "mineral"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Rock Collection for Kids. Includes 250+ Bulk Rocks, Gemstones & Crystals + Genuine Fossils and Miner"
+  },
+  {
+   "item_idx": 149219,
+   "item_id": "Toys_and_Games::B0BMH2BCFZ",
+   "en_query": "interactive plush puppy sounds and movement",
+   "vi_query": "Bé nhà tôi thích chó bông tương tác, có thể phát ra nhiều âm thanh và cử động như thú cưng.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.833,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.167,
+   "visible_tokens": [
+    "interactive",
+    "plush",
+    "puppy",
+    "sound",
+    "sounds"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "movement"
+   ],
+   "task_success": false,
+   "title": "Present Pets, Princess Puppy Interactive Surprise Plush Toy Pet with Over 100 Sounds & Actions (Styl"
+  },
+  {
+   "item_idx": 150578,
+   "item_id": "Toys_and_Games::B0007ZCIUI",
+   "en_query": "kids pedal excavator front loader backhoe",
+   "vi_query": "Tôi muốn tìm xe máy xúc đạp chân cho trẻ từ 3 tuổi, có gầu xúc phía trước và cần đào phía sau.",
+   "n_qtoks": 7,
+   "visible_coverage": 0.714,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.286,
+   "visible_tokens": [
+    "backhoe",
+    "excavator",
+    "front",
+    "loader",
+    "pedal"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "kid",
+    "kids"
+   ],
+   "task_success": false,
+   "title": "rolly toys CAT Construction Pedal Tractor: Backhoe Loader (Front Loader and Excavator/Digger), Youth"
+  },
+  {
+   "item_idx": 152428,
+   "item_id": "Toys_and_Games::B07171L4FT",
+   "en_query": "white snowy owl plush glasses",
+   "vi_query": "Tôi muốn tìm thú bông hình cú tuyết trắng đeo kính tròn để làm quà cho người mê truyện phép thuật.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.167,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.833,
+   "visible_tokens": [
+    "plush"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "glasse",
+    "glasses",
+    "owl",
+    "snowy",
+    "white"
+   ],
+   "task_success": false,
+   "title": "Harry Potter Hedwig Collector Plush"
+  },
+  {
+   "item_idx": 155966,
+   "item_id": "Toys_and_Games::B07C9W8DJK",
+   "en_query": "mini travel playing cards",
+   "vi_query": "Cần một bộ bài tây cỡ nhỏ gọn hơn loại thông thường để mang theo khi đi du lịch.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.8,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.2,
+   "visible_tokens": [
+    "card",
+    "cards",
+    "mini",
+    "playing"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "travel"
+   ],
+   "task_success": true,
+   "title": "Bicycle Mini Decks Playing Cards - Single Deck - (Color May Vary) - Smaller Than Traditional Deck"
+  },
+  {
+   "item_idx": 172363,
+   "item_id": "Toys_and_Games::B01BFK66P6",
+   "en_query": "yellow electric mouse collectible cards",
+   "vi_query": "Tôi đang tìm vài lá bài sưu tầm có hình nhân vật chuột điện màu vàng.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.5,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.5,
+   "visible_tokens": [
+    "card",
+    "cards",
+    "collectible"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "electric",
+    "mouse",
+    "yellow"
+   ],
+   "task_success": true,
+   "title": "3. 5 Assorted Pikachu Pokemon Cards"
+  },
+  {
+   "item_idx": 178501,
+   "item_id": "Toys_and_Games::B07MBFG9W2",
+   "en_query": "kids egg decorating spinner kit",
+   "vi_query": "Tìm bộ trang trí trứng sáng tạo cho trẻ, có dụng cụ xoay trứng và bút màu nhanh khô.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.6,
+   "dropped_only_coverage": 0.4,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "decorating",
+    "egg",
+    "spinner"
+   ],
+   "dropped_only_tokens": [
+    "kid",
+    "kids"
+   ],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "The Eggmazing Egg Decorator Kit - Includes Bunny Egg Decorating Spinner Arts and Crafts Set with 8 C"
+  },
+  {
+   "item_idx": 195112,
+   "item_id": "Toys_and_Games::B00JVF64WS",
+   "en_query": "clear 3D bear puzzle",
+   "vi_query": "Tôi đang tìm bộ xếp hình 3D trong suốt tạo thành chú gấu dễ thương để giải trí.",
+   "n_qtoks": 4,
+   "visible_coverage": 0.25,
+   "dropped_only_coverage": 0.25,
+   "nowhere_coverage": 0.5,
+   "visible_tokens": [
+    "puzzle"
+   ],
+   "dropped_only_tokens": [
+    "3d"
+   ],
+   "nowhere_tokens": [
+    "bear",
+    "clear"
+   ],
+   "task_success": false,
+   "title": "Crystal Puzzle Rilakkuma 50175 by Puzzles"
+  },
+  {
+   "item_idx": 196580,
+   "item_id": "Toys_and_Games::B08F56X6QN",
+   "en_query": "soft cute cat plush pillow",
+   "vi_query": "Tìm giúp tôi một chiếc gối thú bông hình mèo mềm mại, dễ thương để làm quà cho bé.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.8,
+   "dropped_only_coverage": 0.2,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "cat",
+    "pillow",
+    "plush",
+    "soft"
+   ],
+   "dropped_only_tokens": [
+    "cute"
+   ],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Jensquaify Cat Stuffed Animals, Soft Cat Plush Pillow Kawaii Kitten Stuffed Animal Toy Gifts for Kid"
+  },
+  {
+   "item_idx": 200541,
+   "item_id": "Toys_and_Games::B0BBQ4SHC1",
+   "en_query": "beginner mech combat strategy game",
+   "vi_query": "Tìm bộ trò chơi nhập vai chiến thuật về các cỗ máy chiến đấu, phù hợp cho người mới chơi.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.4,
+   "dropped_only_coverage": 0.2,
+   "nowhere_coverage": 0.4,
+   "visible_tokens": [
+    "beginner",
+    "game"
+   ],
+   "dropped_only_tokens": [
+    "combat"
+   ],
+   "nowhere_tokens": [
+    "mech",
+    "strategy"
+   ],
+   "task_success": false,
+   "title": "Catalyst Game Labs BattleTech Beginner Box"
+  },
+  {
+   "item_idx": 200880,
+   "item_id": "Toys_and_Games::B005OC00XG",
+   "en_query": "musical Christmas toy train toddler",
+   "vi_query": "Tôi muốn tìm tàu hỏa đồ chơi có nhạc chủ đề Giáng sinh cho bé nhỏ.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.833,
+   "dropped_only_coverage": 0.167,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "christma",
+    "christmas",
+    "musical",
+    "toy",
+    "train"
+   ],
+   "dropped_only_tokens": [
+    "toddler"
+   ],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "Fisher-Price Little People Musical Christmas Train"
+  },
+  {
+   "item_idx": 205914,
+   "item_id": "Toys_and_Games::B084P3SM82",
+   "en_query": "preschool people animal figures set",
+   "vi_query": "Cần bộ nhiều nhân vật người và thú nhỏ để bé chơi nhập vai, phù hợp trẻ mầm non.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.8,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.2,
+   "visible_tokens": [
+    "figure",
+    "figures",
+    "people",
+    "preschool"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "animal"
+   ],
+   "task_success": false,
+   "title": "Fisher-Price Little People Friends & Pets Figure Pack, Set of 7 Character Figures for Toddlers and P"
+  },
+  {
+   "item_idx": 216588,
+   "item_id": "Toys_and_Games::B0BTR6295J",
+   "en_query": "colored dot dominoes set case",
+   "vi_query": "Tôi muốn mua bộ cờ domino chấm màu có hộp đựng, chơi cùng gia đình khoảng 2–4 người.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.8,
+   "dropped_only_coverage": 0.2,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "colored",
+    "dominoe",
+    "dominoes",
+    "dot"
+   ],
+   "dropped_only_tokens": [
+    "case"
+   ],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "Regal Games - Double 6 Dominoes - Colored Dots Set - Fun Family-Friendly Dominoes Game - Includes 28"
+  },
+  {
+   "item_idx": 218151,
+   "item_id": "Toys_and_Games::B0BW3DF1XN",
+   "en_query": "wooden preschool puzzles multi-theme",
+   "vi_query": "Cần tìm bộ xếp hình bằng gỗ nhiều chủ đề, phù hợp cho bé mẫu giáo từ 3 đến 5 tuổi.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.667,
+   "dropped_only_coverage": 0.167,
+   "nowhere_coverage": 0.167,
+   "visible_tokens": [
+    "preschool",
+    "puzzle",
+    "puzzles",
+    "wooden"
+   ],
+   "dropped_only_tokens": [
+    "theme"
+   ],
+   "nowhere_tokens": [
+    "multi"
+   ],
+   "task_success": false,
+   "title": "HUADADA 24 Piece Puzzles for Kids Ages 3-5, 6 Pack Colorful Wooden Toddler Puzzles Preschool Educati"
+  },
+  {
+   "item_idx": 230976,
+   "item_id": "Toys_and_Games::B07WRDBG88",
+   "en_query": "bulk party favors classroom prizes",
+   "vi_query": "Tôi muốn mua một bộ nhiều món đồ chơi nhỏ làm quà trò chơi cho tiệc sinh nhật hoặc phần thưởng trong lớp học.",
+   "n_qtoks": 7,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "bulk",
+    "classroom",
+    "favor",
+    "favors",
+    "party",
+    "prize",
+    "prizes"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Hhobby Stars 210 PCS Party Favors Toy Assortment for Kids, Carnival Prizes and School Classroom Rewa"
+  },
+  {
+   "item_idx": 237716,
+   "item_id": "Toys_and_Games::B09DGTKLVF",
+   "en_query": "Pokémon card collection display box pin",
+   "vi_query": "Tôi muốn tìm bộ sưu tập thẻ bài Pokémon có hộp trưng bày, ghim cài và các gói thẻ để mở.",
+   "n_qtoks": 7,
+   "visible_coverage": 0.857,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.143,
+   "visible_tokens": [
+    "box",
+    "card",
+    "collection",
+    "mon",
+    "pin",
+    "pok"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "display"
+   ],
+   "task_success": false,
+   "title": "Pokémon TCG: Celebrations Deluxe Pin Zacian LV.X Booster Collection Box"
+  },
+  {
+   "item_idx": 249200,
+   "item_id": "Toys_and_Games::B015329HQC",
+   "en_query": "cute beaver stuffed animal",
+   "vi_query": "Tôi muốn tìm thú nhồi bông hình hải ly dễ thương cho bé chơi và ôm ngủ.",
+   "n_qtoks": 4,
+   "visible_coverage": 0.75,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.25,
+   "visible_tokens": [
+    "animal",
+    "beaver",
+    "stuffed"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "cute"
+   ],
+   "task_success": false,
+   "title": "Gund Busy Beavers: Betty Beaver Stuffed Animal Plush"
+  },
+  {
+   "item_idx": 250376,
+   "item_id": "Toys_and_Games::B0013N2182",
+   "en_query": "large realistic shorthaired terrier plush",
+   "vi_query": "Cần mua thú nhồi bông hình chó sục lông ngắn, kích thước lớn và trông giống chó thật cho bé.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.2,
+   "dropped_only_coverage": 0.2,
+   "nowhere_coverage": 0.6,
+   "visible_tokens": [
+    "terrier"
+   ],
+   "dropped_only_tokens": [
+    "realistic"
+   ],
+   "nowhere_tokens": [
+    "large",
+    "plush",
+    "shorthaired"
+   ],
+   "task_success": false,
+   "title": "Melissa & Doug Giant Jack Russell Terrier - Lifelike Stuffed Animal Dog (over 12 inches tall)"
+  },
+  {
+   "item_idx": 258760,
+   "item_id": "Toys_and_Games::B08BG6CVQD",
+   "en_query": "smooth 3x3 speed cube",
+   "vi_query": "Tôi muốn mua khối rubik 3x3 xoay trơn để tập giải tốc độ.",
+   "n_qtoks": 4,
+   "visible_coverage": 0.75,
+   "dropped_only_coverage": 0.25,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "3x3",
+    "cube",
+    "speed"
+   ],
+   "dropped_only_tokens": [
+    "smooth"
+   ],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "CuberSpeed MFJS Moyu RS3 M 2020 Flagship 3x3 Speed Cube stickerless Moyu RS3M 2020 Flagship Mofang J"
+  },
+  {
+   "item_idx": 281056,
+   "item_id": "Toys_and_Games::B08HCTHLHL",
+   "en_query": "unicorn rainbow felt craft kit",
+   "vi_query": "Tìm bộ thủ công cho bé từ 3 tuổi làm kỳ lân và cầu vồng bằng nỉ, phù hợp hoạt động sáng tạo tại nhà.",
+   "n_qtoks": 4,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "craft",
+    "felt",
+    "rainbow",
+    "unicorn"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Craft Kit for Kids - DIY Felt Unicorn Rainbow Toys for Girls Educational Gifts Felt Arts & Crafts an"
+  },
+  {
+   "item_idx": 292079,
+   "item_id": "Toys_and_Games::B09B1YCT71",
+   "en_query": "automatic outdoor bubble machine",
+   "vi_query": "Bé nhà tôi thích chơi ngoài trời, cần máy thổi bong bóng tự động để vui chơi cùng bạn.",
+   "n_qtoks": 4,
+   "visible_coverage": 0.75,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.25,
+   "visible_tokens": [
+    "bubble",
+    "machine",
+    "outdoor"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "automatic"
+   ],
+   "task_success": false,
+   "title": "HAJACK Bubble Machine"
+  },
+  {
+   "item_idx": 293949,
+   "item_id": "Toys_and_Games::B0791X617D",
+   "en_query": "large bottle bubble solution",
+   "vi_query": "Cho bé chơi thổi bong bóng ngoài trời, mình muốn mua chai dung dịch tạo bong bóng loại lớn.",
+   "n_qtoks": 4,
+   "visible_coverage": 0.75,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.25,
+   "visible_tokens": [
+    "bottle",
+    "bubble",
+    "solution"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "large"
+   ],
+   "task_success": true,
+   "title": "Maxx Bubbles 32 oz Bubble Solution – Easy Grip Bottle for Kids | Refill Toy Bubble Machines | Outdoo"
+  },
+  {
+   "item_idx": 325412,
+   "item_id": "Toys_and_Games::B08M9N1QY4",
+   "en_query": "STEM ice cream truck building kit",
+   "vi_query": "Tìm bộ xếp hình STEM nhiều chi tiết để bé 6–12 tuổi lắp xe bán kem và sáng tạo thêm các mô hình khác.",
+   "n_qtoks": 5,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "building",
+    "cream",
+    "ice",
+    "stem",
+    "truck"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "STEM Building Blocks Set 553 PCS Ice Cream Truck Toys for Girls, 25 Models Pink Construction Learnin"
+  },
+  {
+   "item_idx": 346649,
+   "item_id": "Toys_and_Games::B07H4Q33H3",
+   "en_query": "high speed self-righting RC boat",
+   "vi_query": "Tìm thuyền điều khiển từ xa chạy tốc độ cao, có thể tự lật lại nếu bị úp trên mặt nước.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.5,
+   "dropped_only_coverage": 0.333,
+   "nowhere_coverage": 0.167,
+   "visible_tokens": [
+    "boat",
+    "righting",
+    "self"
+   ],
+   "dropped_only_tokens": [
+    "high",
+    "speed"
+   ],
+   "nowhere_tokens": [
+    "rc"
+   ],
+   "task_success": false,
+   "title": "Pro Boat Sonicwake 36\" Self-Righting Brushless Deep-V RTR, Black, PRB08032T2"
+  },
+  {
+   "item_idx": 353355,
+   "item_id": "Toys_and_Games::B08C9K34RZ",
+   "en_query": "waterproof high speed RC truck spare battery",
+   "vi_query": "Tìm xe địa hình điều khiển từ xa chạy nhanh, chống nước, có pin dự phòng cho bé và người lớn chơi.",
+   "n_qtoks": 7,
+   "visible_coverage": 0.714,
+   "dropped_only_coverage": 0.143,
+   "nowhere_coverage": 0.143,
+   "visible_tokens": [
+    "high",
+    "rc",
+    "speed",
+    "truck",
+    "waterproof"
+   ],
+   "dropped_only_tokens": [
+    "battery"
+   ],
+   "nowhere_tokens": [
+    "spare"
+   ],
+   "task_success": true,
+   "title": "HAIBOXING RC Cars 16889, 1:16 Remote Control Car for Adults, High-Speed 36km/h RC Trucks RTR RC Craw"
+  },
+  {
+   "item_idx": 378395,
+   "item_id": "Toys_and_Games::B08LQ8MM7X",
+   "en_query": "kids indoor outdoor climbing rope ladder",
+   "vi_query": "Tôi đang tìm thang dây leo trèo cho trẻ, có thể treo ngoài sân hoặc trong nhà.",
+   "n_qtoks": 7,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "climbing",
+    "indoor",
+    "kid",
+    "kids",
+    "ladder",
+    "outdoor",
+    "rope"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Climbing Rope Ladder for Kids with Ground Anchoring, 6.7FT Rope Ladder for Treehouse, Polyester Ninj"
+  },
+  {
+   "item_idx": 385404,
+   "item_id": "Toys_and_Games::B08J4L7FHY",
+   "en_query": "collectible action figure storytelling toy",
+   "vi_query": "Tôi muốn tìm mô hình nhân vật hành động để trẻ chơi kể chuyện hoặc người lớn sưu tầm.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.8,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.2,
+   "visible_tokens": [
+    "action",
+    "figure",
+    "storytelling",
+    "toy"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "collectible"
+   ],
+   "task_success": true,
+   "title": "Masters of the Universe Origins Deluxe Clamp Champ Action Figure, 5.5-in Battle Character for Storyt"
+  },
+  {
+   "item_idx": 418622,
+   "item_id": "Toys_and_Games::B073M8QT1S",
+   "en_query": "waterproof high torque metal gear RC servo",
+   "vi_query": "Tôi cần servo mô-men xoắn lớn, bánh răng kim loại và chống nước cho xe điều khiển từ xa.",
+   "n_qtoks": 7,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "gear",
+    "high",
+    "metal",
+    "rc",
+    "servo",
+    "torque",
+    "waterproof"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "WEISE DS3218 Control Angle 270 High Torque Update Servo 20KG Full Metal Gear Digital Servo Baja Serv"
+  },
+  {
+   "item_idx": 419641,
+   "item_id": "Toys_and_Games::B08GWG9D4Z",
+   "en_query": "large black graduation party balloons",
+   "vi_query": "Cần bóng bay màu đen cỡ lớn để trang trí tiệc tốt nghiệp.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.833,
+   "dropped_only_coverage": 0.167,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "balloon",
+    "balloons",
+    "black",
+    "graduation",
+    "party"
+   ],
+   "dropped_only_tokens": [
+    "large"
+   ],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "2023 Black Balloons, 40 Inch Graduation Party Decorations 2023, Class of 2023 Balloons, 2023 Balloon"
+  },
+  {
+   "item_idx": 446410,
+   "item_id": "Toys_and_Games::B08CBGJ8P7",
+   "en_query": "large inflatable family backyard pool",
+   "vi_query": "Cần hồ bơi phao gia đình cỡ lớn để trẻ em và người lớn cùng vui chơi ở sân nhà mùa hè.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.8,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.2,
+   "visible_tokens": [
+    "backyard",
+    "family",
+    "inflatable",
+    "pool"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "large"
+   ],
+   "task_success": false,
+   "title": "Avenli Family Inflatable Swimming Pool, Swim Center for Kids Adult, Toddlers, Thick Paddling Pool 15"
+  },
+  {
+   "item_idx": 476848,
+   "item_id": "Toys_and_Games::B08XW49GYK",
+   "en_query": "kids ladybug backpack water gun",
+   "vi_query": "Tìm súng phun nước đeo ba lô hình bọ rùa cho trẻ chơi ngoài trời vào mùa hè.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.833,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.167,
+   "visible_tokens": [
+    "backpack",
+    "gun",
+    "kid",
+    "kids",
+    "water"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "ladybug"
+   ],
+   "task_success": true,
+   "title": "Backpack Water Gun for Kids Water Blaster Water Shooter with Tank Lady Bug Toys for Kids- Summer Out"
+  },
+  {
+   "item_idx": 571256,
+   "item_id": "Toys_and_Games::B08FW9Q2GG",
+   "en_query": "small bobblehead hound dog ornament",
+   "vi_query": "Tôi muốn tìm tượng chó săn lắc đầu nhỏ để trang trí taplo ô tô hoặc bàn làm việc.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.6,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.4,
+   "visible_tokens": [
+    "bobblehead",
+    "dog",
+    "hound"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "ornament",
+    "small"
+   ],
+   "task_success": false,
+   "title": "Animal Den Basset Hound Dog Bobblehead Figure for Car Dash Desk Fun Accessory"
+  },
+  {
+   "item_idx": 586797,
+   "item_id": "Toys_and_Games::B08JYG9TTW",
+   "en_query": "robot battle tabletop strategy game set",
+   "vi_query": "Tôi muốn tìm bộ mô hình robot chiến đấu để chơi game chiến thuật trên bàn.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.4,
+   "dropped_only_coverage": 0.2,
+   "nowhere_coverage": 0.4,
+   "visible_tokens": [
+    "battle",
+    "game"
+   ],
+   "dropped_only_tokens": [
+    "tabletop"
+   ],
+   "nowhere_tokens": [
+    "robot",
+    "strategy"
+   ],
+   "task_success": true,
+   "title": "BattleTech Inner Sphere Battle Lance"
+  },
+  {
+   "item_idx": 683188,
+   "item_id": "Toys_and_Games::B07DM9SLC2",
+   "en_query": "premium miniature wargaming replacement bases",
+   "vi_query": "Cần mua đế thay thế cao cấp cho các mô hình quân lính trong trò chơi chiến thuật.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.667,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.333,
+   "visible_tokens": [
+    "base",
+    "bases",
+    "miniature",
+    "premium"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "replacement",
+    "wargaming"
+   ],
+   "task_success": false,
+   "title": "Star Wars Legion Premium Trooper Bases Expansion | Two Player Battle Game | Miniatures Game | Strate"
+  },
+  {
+   "item_idx": 756590,
+   "item_id": "Toys_and_Games::B079X4C3FN",
+   "en_query": "game character sticker sheets party favors",
+   "vi_query": "Cần mua một bộ nhiều tờ hình dán nhân vật trò chơi để làm quà nhỏ cho các bé trong tiệc sinh nhật.",
+   "n_qtoks": 8,
+   "visible_coverage": 0.875,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.125,
+   "visible_tokens": [
+    "favor",
+    "favors",
+    "game",
+    "party",
+    "sheet",
+    "sheets",
+    "sticker"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "character"
+   ],
+   "task_success": true,
+   "title": "Skylanders Stickers Party Favors Pack - 16 Sheets of Skylanders Stickers"
+  },
+  {
+   "item_idx": 759812,
+   "item_id": "Toys_and_Games::B00VS1MGB6",
+   "en_query": "self-inflating foil birthday balloons",
+   "vi_query": "Cần mua bộ bóng bay giấy bạc tự phồng để tạo bất ngờ trong tiệc sinh nhật.",
+   "n_qtoks": 6,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "balloon",
+    "balloons",
+    "birthday",
+    "foil",
+    "inflating",
+    "self"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Happy Birthday! Wack-a-pack Balloon Surprise! 2 Pack of 4 Self-inflating Foil Balloons- Various Desi"
+  },
+  {
+   "item_idx": 917517,
+   "item_id": "Toys_and_Games::B00E72RMEE",
+   "en_query": "racing car themed playing cards",
+   "vi_query": "Cho tôi xin bộ bài tây có hình xe đua và chủ đề giải đua xe tốc độ.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.667,
+   "dropped_only_coverage": 0.167,
+   "nowhere_coverage": 0.167,
+   "visible_tokens": [
+    "car",
+    "card",
+    "cards",
+    "playing"
+   ],
+   "dropped_only_tokens": [
+    "racing"
+   ],
+   "nowhere_tokens": [
+    "themed"
+   ],
+   "task_success": false,
+   "title": "NASCAR Tony Stewart/Bass Pro Shop Car Deck Playing Cards"
+  },
+  {
+   "item_idx": 992021,
+   "item_id": "Toys_and_Games::B09198674S",
+   "en_query": "blue hedgehog birthday candy bags",
+   "vi_query": "Tôi cần túi đựng kẹo làm quà cho tiệc sinh nhật trẻ em, họa tiết nhân vật nhím xanh.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.667,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.333,
+   "visible_tokens": [
+    "bag",
+    "bags",
+    "birthday",
+    "candy"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "blue",
+    "hedgehog"
+   ],
+   "task_success": false,
+   "title": "12 PCS Candy Party Favor Bags for Sonic Party Supplies for Kids Birthday Parties Supplies"
+  },
+  {
+   "item_idx": 1027971,
+   "item_id": "Electronics::B07S8PVSDS",
+   "en_query": "indoor pet WiFi camera two-way audio",
+   "vi_query": "Cần camera wifi trong nhà có hình ảnh rõ, nhìn ban đêm và đàm thoại hai chiều để trông thú cưng.",
+   "n_qtoks": 7,
+   "visible_coverage": 0.857,
+   "dropped_only_coverage": 0.143,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "audio",
+    "camera",
+    "indoor",
+    "pet",
+    "way",
+    "wifi"
+   ],
+   "dropped_only_tokens": [
+    "two"
+   ],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "wansview Wireless Security Camera, IP Camera 2K, WiFi Home Indoor Camera for Baby/Pet/Nanny, 2 Way A"
+  },
+  {
+   "item_idx": 1028170,
+   "item_id": "Electronics::B09QJDR8YS",
+   "en_query": "5TB portable external Xbox game drive",
+   "vi_query": "Tôi muốn tìm ổ cứng ngoài di động dung lượng 5TB để lưu game và dùng với máy Xbox.",
+   "n_qtoks": 6,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "5tb",
+    "drive",
+    "external",
+    "game",
+    "portable",
+    "xbox"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "WD_BLACK 5TB P10 Game Drive for Xbox - Portable External Hard Drive HDD with 1-Month Xbox Game Pass "
+  },
+  {
+   "item_idx": 1028292,
+   "item_id": "Electronics::B092W3K376",
+   "en_query": "walnut TV stand with storage",
+   "vi_query": "Tôi đang tìm kệ tivi màu gỗ óc chó, có nhiều ngăn để đồ và vừa với tivi cỡ lớn.",
+   "n_qtoks": 4,
+   "visible_coverage": 0.75,
+   "dropped_only_coverage": 0.25,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "stand",
+    "tv",
+    "walnut"
+   ],
+   "dropped_only_tokens": [
+    "storage"
+   ],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Walker Edison Wren Classic 4 Cubby TV Stand for TVs up to 65 Inches, 58 Inch, Dark Walnut"
+  },
+  {
+   "item_idx": 1028356,
+   "item_id": "Electronics::B07GZFM1ZM",
+   "en_query": "4K Dolby Vision voice streaming device",
+   "vi_query": "Cần thiết bị phát trực tuyến 4K cho tivi, có điều khiển giọng nói và hỗ trợ Dolby Vision.",
+   "n_qtoks": 6,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "4k",
+    "device",
+    "dolby",
+    "streaming",
+    "vision",
+    "voice"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Fire TV Stick 4K streaming device with Alexa Voice Remote (includes TV controls) | Dolby Vision"
+  },
+  {
+   "item_idx": 1028373,
+   "item_id": "Electronics::B08WJSHSLC",
+   "en_query": "TV streaming device with voice remote",
+   "vi_query": "Tôi cần thiết bị phát nội dung trực tuyến lên TV, có điều khiển giọng nói và nút chỉnh TV.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.8,
+   "dropped_only_coverage": 0.2,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "device",
+    "remote",
+    "tv",
+    "voice"
+   ],
+   "dropped_only_tokens": [
+    "streaming"
+   ],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "Fire TV Stick (3rd Gen) with Alexa Voice Remote (includes TV controls) + Star Wars The Mandalorian r"
+  },
+  {
+   "item_idx": 1028501,
+   "item_id": "Electronics::B09G3MBH6V",
+   "en_query": "wide coverage WiFi router LAN ports",
+   "vi_query": "Nhà mình cần bộ phát Wi-Fi phủ sóng rộng, kết nối ổn định cho nhiều thiết bị và có cổng mạng LAN.",
+   "n_qtoks": 7,
+   "visible_coverage": 0.571,
+   "dropped_only_coverage": 0.143,
+   "nowhere_coverage": 0.286,
+   "visible_tokens": [
+    "coverage",
+    "port",
+    "ports",
+    "router"
+   ],
+   "dropped_only_tokens": [
+    "wifi"
+   ],
+   "nowhere_tokens": [
+    "lan",
+    "wide"
+   ],
+   "task_success": true,
+   "title": "NETGEAR Nighthawk Smart Wi-Fi Router, R6700 - AC1750 Wireless Speed Up to 1750 Mbps | Up to 1500 Sq "
+  },
+  {
+   "item_idx": 1028509,
+   "item_id": "Electronics::B08F1P3BCC",
+   "en_query": "compact smart speaker voice assistant",
+   "vi_query": "Cần một chiếc loa thông minh nhỏ gọn có trợ lý giọng nói để nghe nhạc và điều khiển thiết bị trong nhà.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.4,
+   "dropped_only_coverage": 0.4,
+   "nowhere_coverage": 0.2,
+   "visible_tokens": [
+    "smart",
+    "speaker"
+   ],
+   "dropped_only_tokens": [
+    "compact",
+    "voice"
+   ],
+   "nowhere_tokens": [
+    "assistant"
+   ],
+   "task_success": true,
+   "title": "Echo Dot (4th Gen) | Smart speaker with Alexa | Twilight Blue"
+  },
+  {
+   "item_idx": 1028533,
+   "item_id": "Electronics::B0B9GFKYSZ",
+   "en_query": "two tier monitor stand organizer",
+   "vi_query": "Tôi cần kệ nâng màn hình hai tầng có ngăn sắp xếp đồ, chỗ để điện thoại và khe quản lý dây cáp.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.8,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.2,
+   "visible_tokens": [
+    "monitor",
+    "organizer",
+    "stand",
+    "tier"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "two"
+   ],
+   "task_success": false,
+   "title": "Monitor Stand Riser, 2 Tiers Wood Monitor Riser Stand with Storage Organizer, Desktop Ergonomic Moni"
+  },
+  {
+   "item_idx": 1028735,
+   "item_id": "Electronics::B00NVKHLP8",
+   "en_query": "adhesive charging cable clips",
+   "vi_query": "Cần kẹp dán để giữ dây sạc gọn gàng trên bàn làm việc và đầu giường.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.8,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.2,
+   "visible_tokens": [
+    "adhesive",
+    "cable",
+    "clip",
+    "clips"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "charging"
+   ],
+   "task_success": false,
+   "title": "Cable Clips Management - Nightstand Accessories - Cord Organizer - Desk Cable Management - Wire Hold"
+  },
+  {
+   "item_idx": 1028762,
+   "item_id": "Electronics::B08KY684PB",
+   "en_query": "Bluetooth AUX car receiver hands-free",
+   "vi_query": "Cho tôi xin bộ thu bluetooth cắm cổng AUX trên ô tô, có thể nghe nhạc và đàm thoại rảnh tay.",
+   "n_qtoks": 7,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "aux",
+    "bluetooth",
+    "car",
+    "free",
+    "hand",
+    "hands",
+    "receiver"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "COMSOON Bluetooth 5.0 Receiver for Car, Noise Cancelling Bluetooth AUX Adapter, Bluetooth Music Rece"
+  },
+  {
+   "item_idx": 1028911,
+   "item_id": "Electronics::B0784XD4XP",
+   "en_query": "MacBook Pro 13 clear case keyboard cover",
+   "vi_query": "Cần mua ốp cứng trong suốt kèm miếng phủ bàn phím cho laptop MacBook Pro 13 inch.",
+   "n_qtoks": 7,
+   "visible_coverage": 0.857,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.143,
+   "visible_tokens": [
+    "13",
+    "case",
+    "cover",
+    "keyboard",
+    "macbook",
+    "pro"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "clear"
+   ],
+   "task_success": true,
+   "title": "ProCase MacBook Pro 13 Case 2019 2018 2017 2016 Release A2159 A1989 A1706 A1708, Hard Case Shell Cov"
+  },
+  {
+   "item_idx": 1029211,
+   "item_id": "Electronics::B0BLZZRZ2H",
+   "en_query": "Toshiba Insignia Fire TV replacement remote",
+   "vi_query": "Cho tôi tìm điều khiển thay thế cho TV Toshiba hoặc Insignia chạy Fire TV, không cần tìm kiếm bằng giọng nói.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.833,
+   "dropped_only_coverage": 0.167,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "fire",
+    "insignia",
+    "remote",
+    "toshiba",
+    "tv"
+   ],
+   "dropped_only_tokens": [
+    "replacement"
+   ],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Primote Remote [w/Glow Blue Cover] for Toshiba and Insignia Fire/Smart TV Edition (No Voice Search) "
+  },
+  {
+   "item_idx": 1029361,
+   "item_id": "Electronics::B09V1FT19S",
+   "en_query": "256GB high speed 4K microSD card",
+   "vi_query": "Cần thẻ nhớ microSD dung lượng 256GB, tốc độ cao để lưu video 4K và dùng với thiết bị di động.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.5,
+   "dropped_only_coverage": 0.5,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "256gb",
+    "4k",
+    "card"
+   ],
+   "dropped_only_tokens": [
+    "high",
+    "microsd",
+    "speed"
+   ],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "SanDisk 256GB Extreme microSDXC UHS-I Memory Card with Adapter - Up to 160MB/s, C10, U3, V30, 4K, A2"
+  },
+  {
+   "item_idx": 1029469,
+   "item_id": "Electronics::B08GHHBPFB",
+   "en_query": "open-ear bone conduction running headphones",
+   "vi_query": "Cho tôi xin gợi ý tai nghe Bluetooth truyền âm qua xương, thiết kế mở để vẫn nghe được âm thanh xung quanh khi chạy bộ.",
+   "n_qtoks": 7,
+   "visible_coverage": 0.857,
+   "dropped_only_coverage": 0.143,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "bone",
+    "conduction",
+    "ear",
+    "headphone",
+    "headphones",
+    "open"
+   ],
+   "dropped_only_tokens": [
+    "running"
+   ],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Aftershokz OpenMove Wireless Bone Conduction Open-Ear Bluetooth Headphones Includes Pack"
+  },
+  {
+   "item_idx": 1029550,
+   "item_id": "Electronics::B0BWVDRR6L",
+   "en_query": "1TB portable USB external hard drive",
+   "vi_query": "Tôi đang tìm ổ cứng ngoài di động dung lượng 1TB, kết nối USB để sao lưu ảnh và tài liệu.",
+   "n_qtoks": 6,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "1tb",
+    "drive",
+    "external",
+    "hard",
+    "portable",
+    "usb"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Toshiba Canvio Basics 1TB Portable External Hard Drive USB 3.0, Black - HDTB510XK3AA"
+  },
+  {
+   "item_idx": 1029640,
+   "item_id": "Electronics::B09B36FJVT",
+   "en_query": "4K streaming device wireless controller bundle",
+   "vi_query": "Cho tôi bộ chơi game trên tivi gồm thiết bị phát trực tuyến 4K và tay cầm không dây.",
+   "n_qtoks": 7,
+   "visible_coverage": 0.571,
+   "dropped_only_coverage": 0.143,
+   "nowhere_coverage": 0.286,
+   "visible_tokens": [
+    "4k",
+    "bundle",
+    "controller",
+    "device"
+   ],
+   "dropped_only_tokens": [
+    "streaming"
+   ],
+   "nowhere_tokens": [
+    "wireles",
+    "wireless"
+   ],
+   "task_success": false,
+   "title": "Fire TV Gaming Bundle with Fire TV Stick 4K Max and Luna Controller"
+  },
+  {
+   "item_idx": 1029663,
+   "item_id": "Electronics::B08YFJYD5Z",
+   "en_query": "10-inch Full HD 32GB tablet",
+   "vi_query": "Tôi muốn mua máy tính bảng màn hình khoảng 10 inch, độ phân giải Full HD, bộ nhớ 32 GB để xem phim và đọc sách.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.8,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.2,
+   "visible_tokens": [
+    "10",
+    "full",
+    "hd",
+    "tablet"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "32gb"
+   ],
+   "task_success": false,
+   "title": "All-new Fire HD 10 tablet, 10.1\", 1080p Full HD, 32 GB, latest model (2021 release), Black, without "
+  },
+  {
+   "item_idx": 1030130,
+   "item_id": "Electronics::B08ZKL77Q5",
+   "en_query": "compact universal battery tester",
+   "vi_query": "Có thiết bị nhỏ gọn nào kiểm tra được pin AA, AAA, pin cúc áo và các loại pin phổ biến khác không?",
+   "n_qtoks": 4,
+   "visible_coverage": 0.75,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.25,
+   "visible_tokens": [
+    "battery",
+    "tester",
+    "universal"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "compact"
+   ],
+   "task_success": true,
+   "title": "CGGO 168MAX Battery Tester,Suitable for AA AAA C D 9V 1.5V Button Cell Batteries，Portable Universal "
+  },
+  {
+   "item_idx": 1030576,
+   "item_id": "Electronics::B002DPUUL4",
+   "en_query": "compact comfortable wireless mouse",
+   "vi_query": "Tôi đang tìm chuột không dây nhỏ gọn, cầm thoải mái để dùng với laptop hoặc máy tính bàn.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.8,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.2,
+   "visible_tokens": [
+    "comfortable",
+    "mouse",
+    "wireles",
+    "wireless"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "compact"
+   ],
+   "task_success": true,
+   "title": "Microsoft Wireless Mobile Mouse 4000 - Graphite. Comfortable Ergonomic design, Wireless, USB 2.0 wit"
+  },
+  {
+   "item_idx": 1030630,
+   "item_id": "Electronics::B0C3HNDTW1",
+   "en_query": "iPad 10.2 tempered glass protector",
+   "vi_query": "Cần miếng dán kính cường lực bảo vệ màn hình cho iPad 10,2 inch đời 2019 đến 2021.",
+   "n_qtoks": 6,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "10",
+    "glas",
+    "glass",
+    "ipad",
+    "protector",
+    "tempered"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "JETech Screen Protector for iPad (10.2-Inch, 2021/2020/2019 Model, 9/8/7 Generation), Tempered Glass"
+  },
+  {
+   "item_idx": 1031734,
+   "item_id": "Electronics::B00W95RR32",
+   "en_query": "24-inch Full HD computer monitor",
+   "vi_query": "Cho tôi xin gợi ý màn hình máy tính 24 inch độ phân giải Full HD.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.6,
+   "dropped_only_coverage": 0.4,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "24",
+    "computer",
+    "monitor"
+   ],
+   "dropped_only_tokens": [
+    "full",
+    "hd"
+   ],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "LG 24M47VQ 24-Inch FHD 1080p LED-lit Monitor, Black"
+  },
+  {
+   "item_idx": 1031863,
+   "item_id": "Electronics::B09LQ6T5WP",
+   "en_query": "reusable assorted hook-and-loop cable ties",
+   "vi_query": "Cần mua dây buộc cáp dán gai tái sử dụng nhiều cỡ để sắp xếp dây điện ở nhà và văn phòng.",
+   "n_qtoks": 7,
+   "visible_coverage": 0.857,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.143,
+   "visible_tokens": [
+    "cable",
+    "hook",
+    "loop",
+    "reusable",
+    "tie",
+    "ties"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "assorted"
+   ],
+   "task_success": false,
+   "title": "Reusable Cable Ties -100 PCS Multi-Purpose Hook&Loop Cord Organizer Wire Ties Management,Adjustable "
+  },
+  {
+   "item_idx": 1032214,
+   "item_id": "Electronics::B07JL18G1D",
+   "en_query": "USB cooling pad for 15-17 inch laptop",
+   "vi_query": "Cần đế tản nhiệt có quạt cho laptop 15 đến 17 inch, gọn nhẹ và dùng nguồn USB.",
+   "n_qtoks": 6,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "15",
+    "17",
+    "cooling",
+    "laptop",
+    "pad",
+    "usb"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Havit HV-F2056 15.6-17 Inch Laptop Cooler Cooling Pad - Slim Portable USB Powered (3 Fans) (Blue)"
+  },
+  {
+   "item_idx": 1032355,
+   "item_id": "Electronics::B0BDF4DVXC",
+   "en_query": "USB-C to 3.5mm headphone adapter",
+   "vi_query": "Tôi cần đầu chuyển USB-C sang jack 3,5 mm để cắm tai nghe có dây vào điện thoại.",
+   "n_qtoks": 4,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "5mm",
+    "adapter",
+    "headphone",
+    "usb"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "USB Type C to 3.5mm Female Headphone Jack Adapter, JSAUX USB C to Aux Audio Dongle Cable Cord Compat"
+  },
+  {
+   "item_idx": 1032591,
+   "item_id": "Electronics::B082M94GY9",
+   "en_query": "compact rechargeable silent wireless mouse",
+   "vi_query": "Cần chuột máy tính không dây, sạc lại được, bấm êm và nhỏ gọn để mang đi làm.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.833,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.167,
+   "visible_tokens": [
+    "mouse",
+    "rechargeable",
+    "silent",
+    "wireles",
+    "wireless"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "compact"
+   ],
+   "task_success": true,
+   "title": "Uiosmuph LED Wireless Mouse, G12 Slim Rechargeable Wireless Silent Mouse, 2.4G Portable USB Optical "
+  },
+  {
+   "item_idx": 1032865,
+   "item_id": "Electronics::B07RJZPTLX",
+   "en_query": "7-inch e-reader with page buttons",
+   "vi_query": "Tôi đang tìm máy đọc sách màn hình lớn khoảng 7 inch, có nút bấm chuyển trang và hỗ trợ đọc sách điện tử.",
+   "n_qtoks": 4,
+   "visible_coverage": 0.75,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.25,
+   "visible_tokens": [
+    "button",
+    "buttons",
+    "page"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "reader"
+   ],
+   "task_success": true,
+   "title": "Kindle Oasis – With 7” display and page turn buttons- Ad-Supported + 3 Months Free Kindle Unlimited "
+  },
+  {
+   "item_idx": 1033172,
+   "item_id": "Electronics::B0C8HDXFXN",
+   "en_query": "USB-C hub HDMI Ethernet wireless charging",
+   "vi_query": "Cần một bộ chuyển đổi USB-C nhiều cổng có HDMI, mạng dây, đầu đọc thẻ và sạc không dây cho laptop.",
+   "n_qtoks": 7,
+   "visible_coverage": 0.857,
+   "dropped_only_coverage": 0.143,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "ethernet",
+    "hdmi",
+    "hub",
+    "usb",
+    "wireles",
+    "wireless"
+   ],
+   "dropped_only_tokens": [
+    "charging"
+   ],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "USB C Hub, 15-in-1 USB C Adapter to HDMI, VGA, Wireless Charger, Gigabit Ethernet, 3 USB 3.0, SD/TF "
+  },
+  {
+   "item_idx": 1033434,
+   "item_id": "Electronics::B073SF1VCH",
+   "en_query": "red portable AM/FM radio",
+   "vi_query": "Tôi muốn mua radio AM/FM di động màu đỏ để nghe tin tức và chương trình phát thanh.",
+   "n_qtoks": 5,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "am",
+    "fm",
+    "portable",
+    "radio",
+    "red"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "Jensen SB2000RB Portable AM/FM Radio in Red"
+  },
+  {
+   "item_idx": 1033805,
+   "item_id": "Electronics::B086JXJ1LF",
+   "en_query": "compact USB computer soundbar with bass",
+   "vi_query": "Tôi cần loa thanh USB nhỏ gọn cho máy tính bàn hoặc laptop, âm thanh nổi và bass nghe rõ.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.667,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.333,
+   "visible_tokens": [
+    "bas",
+    "bass",
+    "computer",
+    "usb"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "compact",
+    "soundbar"
+   ],
+   "task_success": true,
+   "title": "[Upgraded] USB Computer /Laptop Speaker with Stereo Sound & Enhanced Bass, Portable Mini Sound Bar f"
+  },
+  {
+   "item_idx": 1034380,
+   "item_id": "Electronics::B09DFL95SV",
+   "en_query": "15-inch smart display with remote",
+   "vi_query": "Cho tôi xin gợi ý màn hình thông minh 15 inch có trợ lý giọng nói, xem được truyền hình trực tuyến và có điều khiển.",
+   "n_qtoks": 4,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "15",
+    "display",
+    "remote",
+    "smart"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "Echo Show 15 | Full HD 15.6\" smart display with Alexa and Fire TV built in | Remote included"
+  },
+  {
+   "item_idx": 1034522,
+   "item_id": "Electronics::B0BRTXHKYZ",
+   "en_query": "comfortable USB headset noise-canceling mic",
+   "vi_query": "Tôi cần tai nghe USB có mic lọc tiếng ồn, đeo thoải mái để họp và gọi điện trên máy tính.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.5,
+   "dropped_only_coverage": 0.167,
+   "nowhere_coverage": 0.333,
+   "visible_tokens": [
+    "headset",
+    "noise",
+    "usb"
+   ],
+   "dropped_only_tokens": [
+    "mic"
+   ],
+   "nowhere_tokens": [
+    "canceling",
+    "comfortable"
+   ],
+   "task_success": false,
+   "title": "Arama USB Headset with Microphone Noise-Cancelling, Comfort Fit Computer Headset with Microphone for"
+  },
+  {
+   "item_idx": 1035023,
+   "item_id": "Electronics::B00IM3P8GS",
+   "en_query": "AA AAA charger with rechargeable batteries",
+   "vi_query": "Tôi cần bộ sạc pin AA, AAA dùng lại được, có kèm vài viên pin và tự ngắt để tránh sạc quá mức.",
+   "n_qtoks": 6,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "aa",
+    "aaa",
+    "batterie",
+    "batteries",
+    "charger",
+    "rechargeable"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Energizer Rechargeable AA and AAA Battery Charger (Recharge Pro) with 4 AA NiMH Rechargeable Batteri"
+  },
+  {
+   "item_idx": 1035726,
+   "item_id": "Electronics::B09PZW8R7L",
+   "en_query": "portable cassette recorder AM/FM radio",
+   "vi_query": "Tôi muốn mua máy nghe băng cassette nhỏ gọn có radio AM/FM, loa tích hợp và chức năng ghi âm.",
+   "n_qtoks": 6,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "am",
+    "cassette",
+    "fm",
+    "portable",
+    "radio",
+    "recorder"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "SEMIER Portable Cassette Player Recorder AM FM Radio Stereo -Compact Personal Walkman Cassette Tape "
+  },
+  {
+   "item_idx": 1036296,
+   "item_id": "Electronics::B085G96HZ2",
+   "en_query": "wireless key and wallet finder",
+   "vi_query": "Cần bộ tìm chìa khóa và ví không dây, bấm điều khiển để thiết bị phát tiếng kêu khi thất lạc.",
+   "n_qtoks": 5,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "finder",
+    "key",
+    "wallet",
+    "wireles",
+    "wireless"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Key Finders,ldcx 85dB Remote Finder Wireless Item Rf Locator Make Noise,1 Rf Transmitter 4 Receivers"
+  },
+  {
+   "item_idx": 1037018,
+   "item_id": "Electronics::B0C49KQRX4",
+   "en_query": "waterproof anti-theft 15.6-inch laptop backpack",
+   "vi_query": "Tôi đang tìm ba lô chống thấm nhẹ có khóa an toàn và cổng sạc USB, vừa laptop 15,6 inch.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.833,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.167,
+   "visible_tokens": [
+    "15",
+    "anti",
+    "backpack",
+    "laptop",
+    "theft"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "waterproof"
+   ],
+   "task_success": false,
+   "title": "Tzowla Travel Laptop Backpack Water Resistant Anti-Theft Bag with USB Charging Port and Lock 15.6 In"
+  },
+  {
+   "item_idx": 1037647,
+   "item_id": "Electronics::B0BCXY36KF",
+   "en_query": "Bluetooth surround soundbar with center speaker",
+   "vi_query": "Cần loa thanh cho tivi có loa trung tâm tích hợp, âm thanh vòm và kết nối Bluetooth.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.8,
+   "dropped_only_coverage": 0.2,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "bluetooth",
+    "center",
+    "soundbar",
+    "speaker"
+   ],
+   "dropped_only_tokens": [
+    "surround"
+   ],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "SAMSUNG HW-S50A 3.0ch Soundbar w/Dolby Atmos, DTS Virtual:X, Built in Center Speaker, Adaptive Sound"
+  },
+  {
+   "item_idx": 1038228,
+   "item_id": "Electronics::B09B2CKQ7C",
+   "en_query": "screen cleaner kit with cloth",
+   "vi_query": "Tôi cần dung dịch vệ sinh màn hình máy tính, tivi và điện thoại kèm khăn lau.",
+   "n_qtoks": 3,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "cleaner",
+    "cloth",
+    "screen"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "Screen Cleaner Spray (16oz) - Large Screen Cleaner Bottle - TV Screen Cleaner, Computer Screen Clean"
+  },
+  {
+   "item_idx": 1038813,
+   "item_id": "Electronics::B08F1XLD1Z",
+   "en_query": "100 inch portable projector screen stand",
+   "vi_query": "Tôi muốn mua màn chiếu 100 inch có chân đứng, gấp gọn được để dùng trong nhà hoặc ngoài trời.",
+   "n_qtoks": 5,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "100",
+    "portable",
+    "projector",
+    "screen",
+    "stand"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "Projector Screen with Stand Foldable Portable Movie Screen 100 Inch（16：9）, HD 4K Double Sided Projec"
+  },
+  {
+   "item_idx": 1038923,
+   "item_id": "Electronics::B0748KYTZN",
+   "en_query": "amplified rotating outdoor antenna dual TV",
+   "vi_query": "Tôi đang tìm ăng-ten TV ngoài trời có khuếch đại tín hiệu, xoay điều khiển từ xa và dùng được cho hai TV.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.667,
+   "dropped_only_coverage": 0.167,
+   "nowhere_coverage": 0.167,
+   "visible_tokens": [
+    "amplified",
+    "antenna",
+    "outdoor",
+    "tv"
+   ],
+   "dropped_only_tokens": [
+    "dual"
+   ],
+   "nowhere_tokens": [
+    "rotating"
+   ],
+   "task_success": true,
+   "title": "PBD WA-2608 Digital Amplified Outdoor HD TV Antenna with Mounting Pole & 40 ft RG6 Coax Cable 150 Mi"
+  },
+  {
+   "item_idx": 1039365,
+   "item_id": "Electronics::B078G91T8X",
+   "en_query": "mini waterproof Bluetooth speaker",
+   "vi_query": "Tôi cần loa Bluetooth mini chống nước để mang đi tắm, đi biển hoặc cắm trại.",
+   "n_qtoks": 4,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "bluetooth",
+    "mini",
+    "speaker",
+    "waterproof"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "Kunodi Outdoor Waterproof Bluetooth Speaker, Wireless Portable Mini Shower Travel Speaker with Subwo"
+  },
+  {
+   "item_idx": 1039817,
+   "item_id": "Electronics::B0C5J8Q9LY",
+   "en_query": "compact travel electronics organizer bag",
+   "vi_query": "Tôi cần túi nhỏ gọn để sắp xếp dây sạc, thẻ nhớ và phụ kiện điện tử khi đi du lịch.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.833,
+   "dropped_only_coverage": 0.167,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "bag",
+    "electronic",
+    "electronics",
+    "organizer",
+    "travel"
+   ],
+   "dropped_only_tokens": [
+    "compact"
+   ],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "BAGSMART Electronics Organizer Travel Case, Small Travel Cord Organizer Bag for Travel Essentials, T"
+  },
+  {
+   "item_idx": 1040354,
+   "item_id": "Electronics::B095JX15XF",
+   "en_query": "silicone waterproof dustproof keyboard cover",
+   "vi_query": "Cho tôi tìm miếng phủ bàn phím bằng silicone để bảo vệ khỏi bụi và nước.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.6,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.4,
+   "visible_tokens": [
+    "cover",
+    "keyboard",
+    "silicone"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "dustproof",
+    "waterproof"
+   ],
+   "task_success": false,
+   "title": "Logitech Protective Covers for K120 Keyboard - Silicone"
+  },
+  {
+   "item_idx": 1042479,
+   "item_id": "Electronics::B0BFM2GP2B",
+   "en_query": "24 inch Full HD thin bezel monitor",
+   "vi_query": "Tôi muốn mua màn hình máy tính 24 inch Full HD, viền mỏng để làm việc và giải trí.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.667,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.333,
+   "visible_tokens": [
+    "full",
+    "hd",
+    "monitor",
+    "thin"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "24",
+    "bezel"
+   ],
+   "task_success": false,
+   "title": "Acer R241Y Bbix 23.8\" Full HD (1920 x 1080) IPS Monitor | AMD FreeSync Technology | Ultra-Thin | Edg"
+  },
+  {
+   "item_idx": 1042844,
+   "item_id": "Electronics::B095WQVC5M",
+   "en_query": "USB microphone for streaming and podcasting",
+   "vi_query": "Cần micro USB thu âm chất lượng tốt để livestream, làm podcast và gọi video trên máy tính.",
+   "n_qtoks": 4,
+   "visible_coverage": 0.75,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.25,
+   "visible_tokens": [
+    "microphone",
+    "streaming",
+    "usb"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "podcasting"
+   ],
+   "task_success": false,
+   "title": "ZINGYOU USB Microphone Computer Gaming Microphone Condenser Microphone 192kHz/24bit for Streaming Po"
+  },
+  {
+   "item_idx": 1044275,
+   "item_id": "Electronics::B07YFG742J",
+   "en_query": "12 inch drawing tablet with screen",
+   "vi_query": "Cần bảng vẽ điện tử có màn hình khoảng 12 inch, đi kèm bút để vẽ và chỉnh sửa hình ảnh.",
+   "n_qtoks": 4,
+   "visible_coverage": 0.75,
+   "dropped_only_coverage": 0.25,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "drawing",
+    "screen",
+    "tablet"
+   ],
+   "dropped_only_tokens": [
+    "12"
+   ],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "GAOMON PD1161 11.6 Inch Tilt Support Drawing Monitor,Pen Display,Graphic Drawing Tablet with Screen,"
+  },
+  {
+   "item_idx": 1044350,
+   "item_id": "Electronics::B0BKPX3YSH",
+   "en_query": "USB-C headphone adapter with fast charging",
+   "vi_query": "Tôi muốn tìm đầu chuyển USB-C ra tai nghe 3,5 mm, đồng thời vẫn sạc nhanh điện thoại được.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.8,
+   "dropped_only_coverage": 0.2,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "adapter",
+    "fast",
+    "headphone",
+    "usb"
+   ],
+   "dropped_only_tokens": [
+    "charging"
+   ],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "CableCreation USB C to 3.5mm Headphone and Charger Adapter, 2 in 1 Type-C to Hi-Res 3.5mm Audio with"
+  },
+  {
+   "item_idx": 1044387,
+   "item_id": "Electronics::B09632TN9J",
+   "en_query": "breathable elastic Fitbit Versa band",
+   "vi_query": "Cần mua dây đeo vải co giãn, thoáng khí thay cho đồng hồ thông minh Fitbit Versa.",
+   "n_qtoks": 5,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "band",
+    "breathable",
+    "elastic",
+    "fitbit",
+    "versa"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Witzon Elastic Bands Compatible with Fitbit Versa 2 / Versa/Versa Lite, Soft Loop Nylon Fabric Breat"
+  },
+  {
+   "item_idx": 1044487,
+   "item_id": "Electronics::B08K8W68BX",
+   "en_query": "wide view birding sports binoculars",
+   "vi_query": "Tôi muốn mua ống nhòm nhìn xa, trường nhìn rộng để ngắm chim và xem thể thao ngoài trời.",
+   "n_qtoks": 7,
+   "visible_coverage": 0.714,
+   "dropped_only_coverage": 0.143,
+   "nowhere_coverage": 0.143,
+   "visible_tokens": [
+    "binocular",
+    "binoculars",
+    "sport",
+    "sports",
+    "view"
+   ],
+   "dropped_only_tokens": [
+    "wide"
+   ],
+   "nowhere_tokens": [
+    "birding"
+   ],
+   "task_success": false,
+   "title": "10 x 50 Binoculars for Adults - Professional High Definition Large Field of View Binoculars for Bird"
+  },
+  {
+   "item_idx": 1045482,
+   "item_id": "Electronics::B08YR4HF3V",
+   "en_query": "vintage tablet stylus sleeve magnetic charging",
+   "vi_query": "Tôi cần bao đựng bút cảm ứng cho máy tính bảng, kiểu dáng cổ điển và vẫn sạc được khi gắn nam châm.",
+   "n_qtoks": 7,
+   "visible_coverage": 0.571,
+   "dropped_only_coverage": 0.286,
+   "nowhere_coverage": 0.143,
+   "visible_tokens": [
+    "charging",
+    "magnetic",
+    "sleeve",
+    "tablet"
+   ],
+   "dropped_only_tokens": [
+    "stylu",
+    "stylus"
+   ],
+   "nowhere_tokens": [
+    "vintage"
+   ],
+   "task_success": false,
+   "title": "elago Classic Pencil Case Compatible with Apple Pencil 2nd Generation Cover Sleeve, Classic Design, "
+  },
+  {
+   "item_idx": 1047159,
+   "item_id": "Electronics::B07BLNWZHS",
+   "en_query": "indoor VHF UHF digital TV antenna",
+   "vi_query": "Tôi muốn mua ăng-ten trong nhà cho tivi để bắt sóng truyền hình kỹ thuật số, hỗ trợ VHF và UHF.",
+   "n_qtoks": 6,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "antenna",
+    "digital",
+    "indoor",
+    "tv",
+    "uhf",
+    "vhf"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Philips Rabbit Ears Indoor TV Antenna, Dipoles and Circular Loop, Tabletop Antenna, Digital, Smart T"
+  },
+  {
+   "item_idx": 1047348,
+   "item_id": "Electronics::B09S1FPFVS",
+   "en_query": "slim Bluetooth wallet passport tracker",
+   "vi_query": "Tôi muốn tìm thiết bị định vị Bluetooth mỏng nhẹ để gắn vào ví, hộ chiếu hoặc đồ dùng cá nhân.",
+   "n_qtoks": 5,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "bluetooth",
+    "passport",
+    "slim",
+    "tracker",
+    "wallet"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Tile Slim (2020) 1-pack - Slim & Sleek Bluetooth Tracker, Item Locator and Finder for Wallets, Passp"
+  },
+  {
+   "item_idx": 1047468,
+   "item_id": "Electronics::B0B428Z89X",
+   "en_query": "large laptop backpack with USB charging",
+   "vi_query": "Cho tôi tìm ba lô đựng laptop cỡ lớn có cổng sạc USB, phù hợp đi học và đi làm.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.8,
+   "dropped_only_coverage": 0.2,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "backpack",
+    "charging",
+    "laptop",
+    "usb"
+   ],
+   "dropped_only_tokens": [
+    "large"
+   ],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "BRINCH Laptop Backpack 17.3 Inch Wide Open Computer Backpack Laptop Bag College Rucksack Water Resis"
+  },
+  {
+   "item_idx": 1047486,
+   "item_id": "Electronics::B08QCYNLPC",
+   "en_query": "wireless handheld digital microscope with LED",
+   "vi_query": "Tôi muốn tìm kính hiển vi kỹ thuật số cầm tay có đèn LED, kết nối không dây với điện thoại hoặc máy tính.",
+   "n_qtoks": 6,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "digital",
+    "handheld",
+    "led",
+    "microscope",
+    "wireles",
+    "wireless"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "STPCTOU Wireless Digital Microscope 50X-1000X 1080P Handheld Portable Mini WiFi USB Microscope Camer"
+  },
+  {
+   "item_idx": 1047900,
+   "item_id": "Electronics::B07V3JYVQH",
+   "en_query": "Lenovo 45W 65W round tip charger",
+   "vi_query": "Tôi cần bộ sạc laptop đầu tròn công suất 45W hoặc 65W tương thích với một số dòng Lenovo.",
+   "n_qtoks": 6,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "45w",
+    "65w",
+    "charger",
+    "lenovo",
+    "round",
+    "tip"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Charger for Lenovo Laptop Computer 65W 45W Round Tip Power Supply AC Adapter for Lenovo IdeaPad 330-"
+  },
+  {
+   "item_idx": 1048240,
+   "item_id": "Electronics::B0C9K1X2N3",
+   "en_query": "solar wireless driveway vehicle alarm",
+   "vi_query": "Cho tôi tìm thiết bị báo động phát hiện xe đi vào lối vào nhà, có bộ nhận tín hiệu dùng năng lượng mặt trời.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.5,
+   "dropped_only_coverage": 0.5,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "alarm",
+    "driveway",
+    "solar"
+   ],
+   "dropped_only_tokens": [
+    "vehicle",
+    "wireles",
+    "wireless"
+   ],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "eMACROS Supplemental 1/2 Mile Driveway Alarm Solar Receiver"
+  },
+  {
+   "item_idx": 1049420,
+   "item_id": "Electronics::B08PSQ2SS1",
+   "en_query": "USB to Gigabit Ethernet adapter",
+   "vi_query": "Tôi cần bộ chuyển đổi USB sang cổng mạng Ethernet gigabit cho máy tính không có cổng LAN.",
+   "n_qtoks": 4,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "adapter",
+    "ethernet",
+    "gigabit",
+    "usb"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "Rankie USB Network Adapter, USB 3.0 to RJ45 Gigabit Ethernet Internet Adapter (Black)"
+  },
+  {
+   "item_idx": 1049492,
+   "item_id": "Electronics::B085TDV9DW",
+   "en_query": "Full HD WiFi Bluetooth projector",
+   "vi_query": "Cần máy chiếu độ phân giải Full HD, có Wi-Fi và Bluetooth để xem phim trong nhà lẫn ngoài trời.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.6,
+   "dropped_only_coverage": 0.2,
+   "nowhere_coverage": 0.2,
+   "visible_tokens": [
+    "bluetooth",
+    "projector",
+    "wifi"
+   ],
+   "dropped_only_tokens": [
+    "hd"
+   ],
+   "nowhere_tokens": [
+    "full"
+   ],
+   "task_success": false,
+   "title": "5G WiFi Bluetooth Projector 4K with 450\"Display,2023 Upgraded 1000ANSI Native 1080P Projector,Movie "
+  },
+  {
+   "item_idx": 1049495,
+   "item_id": "Electronics::B09C2JCWT6",
+   "en_query": "Roku replacement remote with TV controls",
+   "vi_query": "Tôi cần điều khiển thay thế cho tivi hoặc đầu phát Roku, có nút chỉnh âm lượng và bật tắt tivi.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.833,
+   "dropped_only_coverage": 0.167,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "control",
+    "controls",
+    "remote",
+    "roku",
+    "tv"
+   ],
+   "dropped_only_tokens": [
+    "replacement"
+   ],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "[w/Cover] 1-clicktech Remote for Roku TVs and Roku Players Express Premiere Ultra [2-in-1 w/TV Power"
+  },
+  {
+   "item_idx": 1050607,
+   "item_id": "Electronics::B088BP48Z9",
+   "en_query": "Bluetooth amplifier board bass treble controls",
+   "vi_query": "Mình cần mạch ampli Bluetooth có chỉnh bass treble để lắp loa thụ động ở nhà.",
+   "n_qtoks": 8,
+   "visible_coverage": 0.875,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.125,
+   "visible_tokens": [
+    "amplifier",
+    "bas",
+    "bass",
+    "bluetooth",
+    "board",
+    "control",
+    "treble"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "controls"
+   ],
+   "task_success": true,
+   "title": "DAMGOO ZK-502T Bluetooth Amplifier Board with Treble and Bass Control, TPA3116D2 50W x 2, DC:9-24V, "
+  },
+  {
+   "item_idx": 1051623,
+   "item_id": "Electronics::B07K9DD2SZ",
+   "en_query": "locking swivel RV TV mount",
+   "vi_query": "Cần giá treo tivi chắc chắn, có khóa giữ an toàn và xoay được, phù hợp lắp trên xe cắm trại.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.6,
+   "dropped_only_coverage": 0.4,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "mount",
+    "rv",
+    "tv"
+   ],
+   "dropped_only_tokens": [
+    "locking",
+    "swivel"
+   ],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Mounting Dream Lockable RV TV Mount for Most 10-26 Inch Flat Screen, RV Mount TV Bracket for Camper "
+  },
+  {
+   "item_idx": 1051732,
+   "item_id": "Electronics::B0BDMZ1DJ8",
+   "en_query": "spatial audio sweatproof MagSafe earbuds",
+   "vi_query": "Tôi muốn mua tai nghe không dây nhỏ gọn có âm thanh không gian, chống mồ hôi và hộp sạc MagSafe.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.833,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.167,
+   "visible_tokens": [
+    "audio",
+    "earbud",
+    "earbuds",
+    "magsafe",
+    "spatial"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "sweatproof"
+   ],
+   "task_success": false,
+   "title": "Apple AirPods (3rd Generation) Wireless Earbuds with MagSafe Charging Case. Spatial Audio, Sweat and"
+  },
+  {
+   "item_idx": 1052459,
+   "item_id": "Electronics::B08QRYTPGH",
+   "en_query": "compact USB computer speakers volume control",
+   "vi_query": "Tôi cần loa vi tính nhỏ gọn kết nối USB, âm thanh rõ và có nút chỉnh âm lượng.",
+   "n_qtoks": 7,
+   "visible_coverage": 0.857,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.143,
+   "visible_tokens": [
+    "computer",
+    "control",
+    "speaker",
+    "speakers",
+    "usb",
+    "volume"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "compact"
+   ],
+   "task_success": true,
+   "title": "LIELONGREN [Newer] USB Computer Speakers for Desktop, Laptop Speaker, PC Speaker, Small Computer Sou"
+  },
+  {
+   "item_idx": 1054524,
+   "item_id": "Electronics::B088C3KRH3",
+   "en_query": "30ft shielded high-speed Ethernet cable",
+   "vi_query": "Cần dây mạng có chống nhiễu dài khoảng 9 mét, truyền dữ liệu tốc độ cao để nối máy tính với router.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.5,
+   "dropped_only_coverage": 0.333,
+   "nowhere_coverage": 0.167,
+   "visible_tokens": [
+    "cable",
+    "ethernet",
+    "shielded"
+   ],
+   "dropped_only_tokens": [
+    "high",
+    "speed"
+   ],
+   "nowhere_tokens": [
+    "30ft"
+   ],
+   "task_success": true,
+   "title": "Cable Matters 10Gbps Snagless Shielded Cat6A Ethernet Cable 30 ft (SSTP, SFTP Shielded Ethernet Cabl"
+  },
+  {
+   "item_idx": 1055064,
+   "item_id": "Electronics::B0C2TS4D2V",
+   "en_query": "750W high-efficiency semi-modular power supply",
+   "vi_query": "Cần bộ nguồn máy tính 750W chuẩn hiệu suất cao, thiết kế bán module.",
+   "n_qtoks": 7,
+   "visible_coverage": 0.714,
+   "dropped_only_coverage": 0.286,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "750w",
+    "modular",
+    "power",
+    "semi",
+    "supply"
+   ],
+   "dropped_only_tokens": [
+    "efficiency",
+    "high"
+   ],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "750W Power Supply 80+ Gold, Semi Modular PSU (ARESGAME AGS750)"
+  },
+  {
+   "item_idx": 1057188,
+   "item_id": "Electronics::B091Y3DNXS",
+   "en_query": "20ft 4K high refresh HDMI cable",
+   "vi_query": "Mình cần cáp HDMI dài hơn 6 mét, hỗ trợ chơi game 4K tần số quét cao và truyền âm thanh chất lượng tốt.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.5,
+   "dropped_only_coverage": 0.167,
+   "nowhere_coverage": 0.333,
+   "visible_tokens": [
+    "cable",
+    "hdmi",
+    "high"
+   ],
+   "dropped_only_tokens": [
+    "4k"
+   ],
+   "nowhere_tokens": [
+    "20ft",
+    "refresh"
+   ],
+   "task_success": true,
+   "title": "Zeskit Maya 2.1 HDMI Cable 20+ft 7m CL3 In Wall, 4K120 8K 48Gbps Gaming eARC Ethernet, Certified Ult"
+  },
+  {
+   "item_idx": 1058491,
+   "item_id": "Electronics::B07W75MYB2",
+   "en_query": "35L carry-on laptop travel backpack",
+   "vi_query": "Tôi muốn mua ba lô du lịch khoảng 35 lít, có ngăn laptop và đủ tiêu chuẩn mang lên máy bay.",
+   "n_qtoks": 5,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "35l",
+    "backpack",
+    "carry",
+    "laptop",
+    "travel"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "35L Travel Backpack,Flight Approved Carry On Backpack for International Travel Bag, Water Resistant "
+  },
+  {
+   "item_idx": 1065469,
+   "item_id": "Electronics::B08932J7NC",
+   "en_query": "compact Bluetooth DAC headphone amplifier",
+   "vi_query": "Tôi muốn mua bộ nhận Bluetooth kiêm DAC và ampli tai nghe nhỏ gọn, cho âm thanh chất lượng cao khi nghe nhạc.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.6,
+   "dropped_only_coverage": 0.2,
+   "nowhere_coverage": 0.2,
+   "visible_tokens": [
+    "amplifier",
+    "dac",
+    "headphone"
+   ],
+   "dropped_only_tokens": [
+    "bluetooth"
+   ],
+   "nowhere_tokens": [
+    "compact"
+   ],
+   "task_success": true,
+   "title": "FiiO BTR5-384K/32Bit Native DSD256 Hi-Res CSR8675 Bluetooth5.0 Receiver/USB DAC/DSD Headphone Amp wi"
+  },
+  {
+   "item_idx": 1066186,
+   "item_id": "Electronics::B07X9YQDFD",
+   "en_query": "foldable under-desk headphone hanger",
+   "vi_query": "Cần móc treo tai nghe kẹp dưới bàn, loại gấp gọn để tiết kiệm diện tích.",
+   "n_qtoks": 5,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "desk",
+    "foldable",
+    "hanger",
+    "headphone",
+    "under"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "APPHOME 2 Pack Foldable Headphone Stand, Under Desk Headset Hanger Hook Holder, Aluminum PC Gaming H"
+  },
+  {
+   "item_idx": 1066529,
+   "item_id": "Electronics::B00J2TGZTK",
+   "en_query": "12-pack speaker banana plugs",
+   "vi_query": "Tìm đầu cắm loa dạng chuối để đấu dây loa vào ampli gọn gàng, cần khoảng 12 chiếc.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.8,
+   "dropped_only_coverage": 0.2,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "12",
+    "banana",
+    "plug",
+    "plugs"
+   ],
+   "dropped_only_tokens": [
+    "speaker"
+   ],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "Sewell Direct SW-29751-6 Silverback Banana Plugs(6 pairs/12 pieces)"
+  },
+  {
+   "item_idx": 1068352,
+   "item_id": "Electronics::B0BDFX1HPD",
+   "en_query": "1m 3.5mm auxiliary audio cable",
+   "vi_query": "Cho tôi tìm dây âm thanh hai đầu 3,5 mm dài khoảng một mét để nối điện thoại với loa ô tô.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.6,
+   "dropped_only_coverage": 0.2,
+   "nowhere_coverage": 0.2,
+   "visible_tokens": [
+    "audio",
+    "auxiliary",
+    "cable"
+   ],
+   "dropped_only_tokens": [
+    "5mm"
+   ],
+   "nowhere_tokens": [
+    "1m"
+   ],
+   "task_success": true,
+   "title": "CableCreation Aux Cable(3Ft/0.9M), Audio Cable Male to Male, Auxiliary Cable for Headphones, Phones,"
+  },
+  {
+   "item_idx": 1068538,
+   "item_id": "Electronics::B088CW81Y6",
+   "en_query": "foldable laptop bed stand cooling fan",
+   "vi_query": "Tôi đang tìm giá đỡ laptop gấp gọn, có quạt tản nhiệt và bàn di chuột, dùng được trên giường.",
+   "n_qtoks": 6,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "bed",
+    "cooling",
+    "fan",
+    "foldable",
+    "laptop",
+    "stand"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "HUANUO Adjustable Laptop Stand for 15.6” Laptops, Foldable Laptop Stand for Bed with 2 CPU Cooling F"
+  },
+  {
+   "item_idx": 1070686,
+   "item_id": "Electronics::B089K11VG4",
+   "en_query": "red black sleeved ATX cable extensions",
+   "vi_query": "Tôi đang tìm bộ dây nối dài nguồn máy tính chuẩn ATX có bọc lưới màu đỏ đen để lắp ráp PC.",
+   "n_qtoks": 7,
+   "visible_coverage": 0.857,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.143,
+   "visible_tokens": [
+    "atx",
+    "black",
+    "cable",
+    "extension",
+    "red",
+    "sleeved"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "extensions"
+   ],
+   "task_success": true,
+   "title": "Cooler Master Sleeved Extension Cable Kit - Universal ATX Power Supply Extension Cables with Colored"
+  },
+  {
+   "item_idx": 1071894,
+   "item_id": "Electronics::B08BC188VJ",
+   "en_query": "10.4-inch tablet case with pen holder",
+   "vi_query": "Cần bao da mỏng cho máy tính bảng 10,4 inch, có chỗ cất bút cảm ứng và dựng máy để xem phim.",
+   "n_qtoks": 5,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "10",
+    "case",
+    "holder",
+    "pen",
+    "tablet"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Fintie Slim Case for Samsung Galaxy Tab S6 Lite 10.4 Inch 2022/2020 Model (SM-P610/P613/P615/P619) w"
+  },
+  {
+   "item_idx": 1072420,
+   "item_id": "Electronics::B0006BCCAE",
+   "en_query": "dual-tone home security alarm siren",
+   "vi_query": "Cho tôi tìm còi báo động hai âm sắc để lắp cho hệ thống an ninh trong nhà.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.667,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.333,
+   "visible_tokens": [
+    "home",
+    "security",
+    "siren",
+    "tone"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "alarm",
+    "dual"
+   ],
+   "task_success": false,
+   "title": "Honeywell WAVE-2 Two Tone Siren"
+  },
+  {
+   "item_idx": 1078572,
+   "item_id": "Electronics::B09FJV3GBC",
+   "en_query": "waterproof wireless running earbuds ear hooks",
+   "vi_query": "Đang tìm tai nghe không dây có móc ôm tai để chạy bộ, chống nước tốt và pin dùng lâu.",
+   "n_qtoks": 9,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "ear",
+    "earbud",
+    "earbuds",
+    "hook",
+    "hooks",
+    "running",
+    "waterproof",
+    "wireles",
+    "wireless"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "Hadisala Sports Wireless Earbuds, Bluetooth 5.1 Ear-Hooks Headphones with Mic Deep Bass, IPX7 Waterp"
+  },
+  {
+   "item_idx": 1080090,
+   "item_id": "Electronics::B08G3NV1VZ",
+   "en_query": "Toshiba Insignia Fire TV remote red case",
+   "vi_query": "Cần điều khiển từ xa kèm ốp màu đỏ cho TV Toshiba hoặc Insignia chạy Fire TV, không dùng tìm kiếm giọng nói.",
+   "n_qtoks": 7,
+   "visible_coverage": 0.857,
+   "dropped_only_coverage": 0.143,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "fire",
+    "insignia",
+    "red",
+    "remote",
+    "toshiba",
+    "tv"
+   ],
+   "dropped_only_tokens": [
+    "case"
+   ],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "[Bundle] Remote + Red Cover for Amazon/Insignia/Toshiba Fire/Smart TV Edition (No Voice Search) [NOT"
+  },
+  {
+   "item_idx": 1083648,
+   "item_id": "Electronics::B0BXLH8PGN",
+   "en_query": "Mini DisplayPort to HDMI adapter 2-pack",
+   "vi_query": "Tôi cần bộ chuyển từ Mini DisplayPort sang HDMI để kết nối laptop với màn hình hoặc TV, gói hai chiếc.",
+   "n_qtoks": 4,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "adapter",
+    "displayport",
+    "hdmi",
+    "mini"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "Mini DisplayPort to HDMI Adapter 2 Pack, Benfei Mini DP(Thunderbolt) to HDMI Converter Gold-Plated C"
+  },
+  {
+   "item_idx": 1085277,
+   "item_id": "Electronics::B08GKHQS92",
+   "en_query": "300ft outdoor direct burial Ethernet cable",
+   "vi_query": "Cần cuộn dây mạng ngoài trời dài khoảng 90 mét, chống nước và chống tia UV để đi dây chôn dưới đất.",
+   "n_qtoks": 6,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "300ft",
+    "burial",
+    "cable",
+    "direct",
+    "ethernet",
+    "outdoor"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Cat7 Ethernet Cable 300ft, BIFALE Cat7 Outdoor Cable Triple Shielding SSTP 10Gbps 600MHz Ethernet Pa"
+  },
+  {
+   "item_idx": 1085662,
+   "item_id": "Electronics::B0C5B6XN1C",
+   "en_query": "USB-C extension adapter data video charging",
+   "vi_query": "Tôi cần đầu nối nối dài USB-C loại nhỏ, hỗ trợ truyền dữ liệu nhanh, xuất hình ảnh và sạc công suất cao.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.667,
+   "dropped_only_coverage": 0.333,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "adapter",
+    "data",
+    "extension",
+    "usb"
+   ],
+   "dropped_only_tokens": [
+    "charging",
+    "video"
+   ],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "Cellularize USB C Extender Adapter (2 Pack) 40Gbps 240W Short Dock Extension Type-C 8K@60Hz PD Low P"
+  },
+  {
+   "item_idx": 1089343,
+   "item_id": "Electronics::B075R97C9K",
+   "en_query": "car amplifier copper wiring kit fuse",
+   "vi_query": "Cho tôi tìm bộ dây lắp ampli ô tô có cầu chì và dây đồng để kết nối âm thanh.",
+   "n_qtoks": 5,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "amplifier",
+    "car",
+    "copper",
+    "fuse",
+    "wiring"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Rockville RWK10 10 Gauge Amp Installation Kit ANL Fuse Holder 100% Copper RCA,black"
+  },
+  {
+   "item_idx": 1090310,
+   "item_id": "Electronics::B071R7HSH5",
+   "en_query": "2 meter 4K HDMI cable",
+   "vi_query": "Mình muốn mua dây HDMI dài khoảng 2 mét để nối tivi với máy chơi game, hỗ trợ hình ảnh 4K.",
+   "n_qtoks": 4,
+   "visible_coverage": 0.75,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.25,
+   "visible_tokens": [
+    "4k",
+    "cable",
+    "hdmi"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "meter"
+   ],
+   "task_success": true,
+   "title": "NetStrand HDMI 2.0 Cable - 6ft High-Speed Ethernet Cord with Gold-Plated Connectors for Full and Ult"
+  },
+  {
+   "item_idx": 1090321,
+   "item_id": "Electronics::B08JV6MDDN",
+   "en_query": "ventilated aluminum laptop stand",
+   "vi_query": "Tôi đang tìm kệ kê laptop bằng nhôm thoáng khí, giúp nâng màn hình lên khi làm việc tại bàn.",
+   "n_qtoks": 4,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "aluminum",
+    "laptop",
+    "stand",
+    "ventilated"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Soqool Laptop Stand for Desk, SOQOOL Computer Stand Riser for Desk,Ventilated Ergonomic Aluminum Not"
+  },
+  {
+   "item_idx": 1093452,
+   "item_id": "Electronics::B087QJKRY8",
+   "en_query": "10ft USB-C to DisplayPort 4K 60Hz cable",
+   "vi_query": "Tìm cáp USB-C sang DisplayPort dài khoảng 3 mét, xuất hình 4K 60Hz từ laptop lên màn hình.",
+   "n_qtoks": 6,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "10ft",
+    "4k",
+    "60hz",
+    "cable",
+    "displayport",
+    "usb"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Warrky USB C to DisplayPort Cable 10ft(4K@60Hz, 2K@165Hz, 2K@144Hz) [24K Gold-Plated, Slim Aluminum "
+  },
+  {
+   "item_idx": 1094146,
+   "item_id": "Electronics::B08FNT65ZN",
+   "en_query": "65-inch TV soundbar subwoofer bundle",
+   "vi_query": "Đang tìm tivi màn hình lớn 65 inch kèm loa thanh và loa siêu trầm để xem phim tại nhà.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.6,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.4,
+   "visible_tokens": [
+    "65",
+    "subwoofer",
+    "tv"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "bundle",
+    "soundbar"
+   ],
+   "task_success": true,
+   "title": "TCL 65\" TV & Alto 9+ w/ Subwoofer"
+  },
+  {
+   "item_idx": 1094954,
+   "item_id": "Electronics::B099LCK96Q",
+   "en_query": "under cabinet smart monitor mount",
+   "vi_query": "Cần giá treo màn hình thông minh dưới tủ bếp để tiết kiệm diện tích bàn.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.6,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.4,
+   "visible_tokens": [
+    "cabinet",
+    "mount",
+    "under"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "monitor",
+    "smart"
+   ],
+   "task_success": false,
+   "title": "Made for Amazon Under-Cabinet Mount, for Echo Show 15"
+  },
+  {
+   "item_idx": 1095614,
+   "item_id": "Electronics::B08PV2NRFT",
+   "en_query": "CD VCD DVD lens cleaner disc",
+   "vi_query": "Tôi cần bộ đĩa làm sạch mắt đọc cho đầu CD, VCD hoặc DVD.",
+   "n_qtoks": 7,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "cd",
+    "cleaner",
+    "disc",
+    "dvd",
+    "len",
+    "lens",
+    "vcd"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "Arsvita Laser Lens Cleaner Disc Cleaning Set for CD/VCD/DVD Player, Safe and Effective, ARCD-02"
+  },
+  {
+   "item_idx": 1100121,
+   "item_id": "Electronics::B01621M1S4",
+   "en_query": "400 Mbps compatible cable modem",
+   "vi_query": "Cần mua modem cáp mạng hỗ trợ gói internet tốc độ đến 400 Mbps, tương thích với các nhà cung cấp dịch vụ cáp.",
+   "n_qtoks": 6,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "400",
+    "cable",
+    "compatible",
+    "mbp",
+    "mbps",
+    "modem"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "NETGEAR Cable Modem CM600 - Compatible with Cable Providers Including Xfinity by Comcast, Spectrum, "
+  },
+  {
+   "item_idx": 1104618,
+   "item_id": "Electronics::B08LKNZTSP",
+   "en_query": "20mm leopard silicone watch band",
+   "vi_query": "Tôi cần dây đeo silicone mềm, chống nước, họa tiết da báo để thay cho đồng hồ thể thao có chốt rộng 20 mm.",
+   "n_qtoks": 5,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "20mm",
+    "band",
+    "leopard",
+    "silicone",
+    "watch"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Compatible with Garmin Vivoactive 3 Band,20mm Soft Waterproof Silicone Sport Watch Band Compatible w"
+  },
+  {
+   "item_idx": 1106055,
+   "item_id": "Electronics::B09WDCP5MC",
+   "en_query": "waterproof pan tilt security camera",
+   "vi_query": "Tôi muốn lắp camera an ninh ngoài trời chống nước, xoay được, có nhìn đêm và lưu video vào thẻ nhớ.",
+   "n_qtoks": 5,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "camera",
+    "pan",
+    "security",
+    "tilt",
+    "waterproof"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "wansview Security Camera Outdoor, 1080P Pan-Tilt 360° Surveillance Waterproof WiFi Camera, Night Vis"
+  },
+  {
+   "item_idx": 1108230,
+   "item_id": "Electronics::B084H2QBXB",
+   "en_query": "Roku Express Premiere replacement remote",
+   "vi_query": "Tôi muốn mua điều khiển thay thế cho đầu phát Roku Express hoặc Roku Premiere, không phải loại dành cho TV hay thiết bị ",
+   "n_qtoks": 6,
+   "visible_coverage": 0.833,
+   "dropped_only_coverage": 0.167,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "expres",
+    "express",
+    "premiere",
+    "remote",
+    "roku"
+   ],
+   "dropped_only_tokens": [
+    "replacement"
+   ],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Remote Compatible with Roku Express 3700 3900 3930, Roku Premiere 2500R 2700R 2450XB 4620XB 4210XB 3"
+  },
+  {
+   "item_idx": 1116425,
+   "item_id": "Electronics::B09M65RWQP",
+   "en_query": "battery security camera pan tilt mount",
+   "vi_query": "Tôi muốn tìm chân đế xoay và nghiêng cho camera an ninh dùng pin, có thể lắp trong nhà hoặc ngoài trời.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.833,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.167,
+   "visible_tokens": [
+    "battery",
+    "camera",
+    "mount",
+    "pan",
+    "tilt"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "security"
+   ],
+   "task_success": true,
+   "title": "Ring Indoor/Outdoor Pan-Tilt Mount for Stick Up Cam Battery, White (Indoor/Outdoor Power adapter inc"
+  },
+  {
+   "item_idx": 1116814,
+   "item_id": "Electronics::B0827SLLMB",
+   "en_query": "10.2 inch rotating Bluetooth keyboard case",
+   "vi_query": "Tôi đang tìm bao da bảo vệ máy tính bảng 10,2 inch có bàn phím Bluetooth tích hợp, xoay được nhiều góc.",
+   "n_qtoks": 5,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "10",
+    "bluetooth",
+    "case",
+    "keyboard",
+    "rotating"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Arteck iPad 9th Gen (10.2-inch, 2021) Keyboard Case, Ultra-Thin Bluetooth Keyboard with Folio Full P"
+  },
+  {
+   "item_idx": 1118356,
+   "item_id": "Electronics::B083TBWLPR",
+   "en_query": "compact USB desk fan",
+   "vi_query": "Tìm giúp tôi quạt để bàn dùng cổng USB, nhỏ gọn để đặt cạnh máy tính ở văn phòng.",
+   "n_qtoks": 4,
+   "visible_coverage": 0.75,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.25,
+   "visible_tokens": [
+    "desk",
+    "fan",
+    "usb"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "compact"
+   ],
+   "task_success": false,
+   "title": "312 Desk Fan (BU)"
+  },
+  {
+   "item_idx": 1123338,
+   "item_id": "Electronics::B08NSTS1TM",
+   "en_query": "portable Bluetooth speaker",
+   "vi_query": "Tìm giúp mình một chiếc loa Bluetooth di động để nghe nhạc khi đi chơi.",
+   "n_qtoks": 3,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "bluetooth",
+    "portable",
+    "speaker"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "Bluetooth Speaker BUGANI"
+  },
+  {
+   "item_idx": 1125816,
+   "item_id": "Electronics::B09C5TBQQ2",
+   "en_query": "11 inch tablet case pencil holder",
+   "vi_query": "Tìm ốp bảo vệ cho máy tính bảng 11 inch có chân đế nhiều góc, chỗ cắm bút và chức năng tự bật tắt màn hình.",
+   "n_qtoks": 5,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "11",
+    "case",
+    "holder",
+    "pencil",
+    "tablet"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "OCYCLONE iPad Pro 11 inch Case 4th/3rd/2nd/1st Gen 2022/2021/2020/2018, 6 Viewing Angles Magnetic St"
+  },
+  {
+   "item_idx": 1128271,
+   "item_id": "Electronics::B07RRN9GZY",
+   "en_query": "10ft optical audio cable",
+   "vi_query": "Tôi cần dây cáp âm thanh quang dài khoảng 3 mét để nối tivi với loa soundbar.",
+   "n_qtoks": 4,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "10ft",
+    "audio",
+    "cable",
+    "optical"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "JYFT Digital Optical Audio Toslink Cable, S/PDIF Port, 24K Gold Plated Connectors, for Home Theater,"
+  },
+  {
+   "item_idx": 1130034,
+   "item_id": "Electronics::B086W7PH7N",
+   "en_query": "Baby Yoda Echo Dot 3 stand",
+   "vi_query": "Cho tôi tìm chân đế trang trí hình nhân vật em bé ngoài hành tinh để đặt loa thông minh Echo Dot đời thứ ba.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.6,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.4,
+   "visible_tokens": [
+    "dot",
+    "echo",
+    "stand"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "baby",
+    "yoda"
+   ],
+   "task_success": false,
+   "title": "Made for Amazon, featuring The Mandalorian: The Child, Stand for Amazon Echo Dot (3rd Gen)"
+  },
+  {
+   "item_idx": 1131353,
+   "item_id": "Electronics::B00IO62DO8",
+   "en_query": "52mm UV lens filter",
+   "vi_query": "Cần kính lọc UV đường kính 52 mm để bảo vệ ống kính máy ảnh.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.6,
+   "dropped_only_coverage": 0.4,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "52mm",
+    "filter",
+    "uv"
+   ],
+   "dropped_only_tokens": [
+    "len",
+    "lens"
+   ],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "Hoya 52mm Alpha Multi-Coated UV Optical Glass Filter"
+  },
+  {
+   "item_idx": 1145977,
+   "item_id": "Electronics::B0C571K6X5",
+   "en_query": "4K HDMI switch multiple devices",
+   "vi_query": "Tôi cần bộ chuyển HDMI để đổi giữa nhiều thiết bị chơi game và đầu phát trên cùng một màn hình 4K.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.5,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.5,
+   "visible_tokens": [
+    "4k",
+    "hdmi",
+    "switch"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "device",
+    "devices",
+    "multiple"
+   ],
+   "task_success": false,
+   "title": "HDMI Switch, BENFEI 4K@60Hz HDMI Switcher 2 Input 1 Output, 1 Input 2 Output, Supports 4K 3D HD 1080"
+  },
+  {
+   "item_idx": 1150595,
+   "item_id": "Electronics::B01FFACQYW",
+   "en_query": "autofocus macro camera lens",
+   "vi_query": "Cần ống kính macro cho máy ảnh để chụp cận cảnh hoa lá và các vật nhỏ, có lấy nét tự động.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.667,
+   "dropped_only_coverage": 0.333,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "camera",
+    "len",
+    "lens",
+    "macro"
+   ],
+   "dropped_only_tokens": [
+    "autofocu",
+    "autofocus"
+   ],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Canon EF-M 28mm f/3.5 Macro is STM Lens, Black - 1362C005"
+  },
+  {
+   "item_idx": 1157866,
+   "item_id": "Electronics::B01KG57RIG",
+   "en_query": "wireless keyboard mouse padded wrist rest",
+   "vi_query": "Tôi muốn mua bộ bàn phím và chuột không dây, có chỗ tựa cổ tay êm để làm việc lâu.",
+   "n_qtoks": 7,
+   "visible_coverage": 0.714,
+   "dropped_only_coverage": 0.143,
+   "nowhere_coverage": 0.143,
+   "visible_tokens": [
+    "keyboard",
+    "mouse",
+    "rest",
+    "wireles",
+    "wireless"
+   ],
+   "dropped_only_tokens": [
+    "wrist"
+   ],
+   "nowhere_tokens": [
+    "padded"
+   ],
+   "task_success": true,
+   "title": "Logitech MK570 Wireless Wave Keyboard and Mouse Combo, Contoured Cushioned Palm Rest, Advanced Wirel"
+  },
+  {
+   "item_idx": 1158852,
+   "item_id": "Electronics::B08TGXFZJT",
+   "en_query": "long heavy duty outdoor cable ties",
+   "vi_query": "Cần dây rút nhựa loại dài và chịu lực tốt để bó gọn dây cáp ngoài trời.",
+   "n_qtoks": 7,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "cable",
+    "duty",
+    "heavy",
+    "long",
+    "outdoor",
+    "tie",
+    "ties"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "200lbs Long Zip Ties Heavy Duty Zip Tie 30 Inch Large Zipties Industrial Cable Ties Extra Big Black "
+  },
+  {
+   "item_idx": 1165270,
+   "item_id": "Electronics::B09ZD2G75S",
+   "en_query": "4-way coaxial cable splitter",
+   "vi_query": "Tôi cần bộ chia cáp đồng trục thành 4 ngõ để kết nối truyền hình và ăng-ten trong nhà.",
+   "n_qtoks": 4,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "cable",
+    "coaxial",
+    "splitter",
+    "way"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "GE 4-Way Coaxial Cable Splitter, 5-900 Mhz Range, RG59 RG6 Coax Compatible, Audio, Video, Works with"
+  },
+  {
+   "item_idx": 1172491,
+   "item_id": "Electronics::B07R4SPKVM",
+   "en_query": "4-bay home NAS server",
+   "vi_query": "Cần thiết bị lưu trữ mạng riêng có 4 khay ổ cứng để làm máy chủ lưu trữ và chia sẻ dữ liệu trong gia đình.",
+   "n_qtoks": 4,
+   "visible_coverage": 0.75,
+   "dropped_only_coverage": 0.25,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "bay",
+    "nas",
+    "server"
+   ],
+   "dropped_only_tokens": [
+    "home"
+   ],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "TERRAMASTER F4-210 4-Bay NAS 2GB RAM Quad Core Network Attached Storage Media Server Personal Privat"
+  },
+  {
+   "item_idx": 1178691,
+   "item_id": "Electronics::B0BYMMJBSC",
+   "en_query": "10mm slim M.2 NVMe heatsink",
+   "vi_query": "Cho tôi xin tản nhiệt mỏng cao khoảng 10 mm cho ổ cứng SSD M.2 NVMe.",
+   "n_qtoks": 4,
+   "visible_coverage": 0.75,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.25,
+   "visible_tokens": [
+    "10mm",
+    "heatsink",
+    "nvme"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "slim"
+   ],
+   "task_success": false,
+   "title": "Micro Connectors M.2 NVMe SSD 10mm Standard Height Heat Sink (NGFFM2-HS803-BK) Black"
+  },
+  {
+   "item_idx": 1181077,
+   "item_id": "Electronics::B07RLLP698",
+   "en_query": "pink true wireless earbuds",
+   "vi_query": "Cần tai nghe nhét tai không dây hoàn toàn, màu hồng để nghe nhạc hằng ngày.",
+   "n_qtoks": 6,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "earbud",
+    "earbuds",
+    "pink",
+    "true",
+    "wireles",
+    "wireless"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "JBL TUNE 120TWS - True Wireless in-Ear Headphone - Pink"
+  },
+  {
+   "item_idx": 1184932,
+   "item_id": "Electronics::B095WN7D2T",
+   "en_query": "10.2-inch kids tablet case with strap stand",
+   "vi_query": "Tôi cần ốp bảo vệ máy tính bảng 10,2 inch cho trẻ em, có quai xách, dây đeo vai và chân chống.",
+   "n_qtoks": 7,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "10",
+    "case",
+    "kid",
+    "kids",
+    "stand",
+    "strap",
+    "tablet"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "SUPLIK iPad 10.2 Case for Kids, iPad 9th/8th/7th Generation Case, iPad 10.2 2021/2020/2019 Protectiv"
+  },
+  {
+   "item_idx": 1185457,
+   "item_id": "Electronics::B00C6A1IB2",
+   "en_query": "Lightning to 30-pin audio adapter",
+   "vi_query": "Tôi muốn tìm đầu chuyển cổng Lightning sang cổng 30 chân để dùng phụ kiện âm thanh đời cũ.",
+   "n_qtoks": 5,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "30",
+    "adapter",
+    "audio",
+    "lightning",
+    "pin"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "Apple MD824ZM/A - Lightning to 30-pin Adapter (0.2 m)"
+  },
+  {
+   "item_idx": 1188233,
+   "item_id": "Electronics::B0989VJ8KY",
+   "en_query": "PCIe 4.0 vertical GPU mount",
+   "vi_query": "Tôi đang tìm giá đỡ card đồ họa lắp dọc trong thùng máy, hỗ trợ khe PCIe 4.0.",
+   "n_qtoks": 4,
+   "visible_coverage": 0.25,
+   "dropped_only_coverage": 0.25,
+   "nowhere_coverage": 0.5,
+   "visible_tokens": [
+    "vertical"
+   ],
+   "dropped_only_tokens": [
+    "gpu"
+   ],
+   "nowhere_tokens": [
+    "mount",
+    "pcie"
+   ],
+   "task_success": true,
+   "title": "Lian Li O11D-1X-4 PCI-E 4.0 Vertical Graphics Card Holder for O11Dynamic (NOT Compatible with O11 Ev"
+  },
+  {
+   "item_idx": 1190241,
+   "item_id": "Electronics::B07823T5BG",
+   "en_query": "3-foot Lightning male to female extension",
+   "vi_query": "Có loại dây nối dài cổng Lightning cho iPhone, đầu cái sang đầu đực, dài khoảng một mét không?",
+   "n_qtoks": 5,
+   "visible_coverage": 0.8,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.2,
+   "visible_tokens": [
+    "extension",
+    "female",
+    "lightning",
+    "male"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "foot"
+   ],
+   "task_success": true,
+   "title": "Lightning Extension Cable 3.3ft Female to Male 8 Pin iPhone 5/6/7/8 Plus Extender Cord"
+  },
+  {
+   "item_idx": 1191604,
+   "item_id": "Electronics::B07416LZDH",
+   "en_query": "8-inch shockproof tablet folio stand",
+   "vi_query": "Cho tôi xin bao da máy tính bảng 8 inch có chống va đập góc và gập làm chân đỡ nhiều góc.",
+   "n_qtoks": 4,
+   "visible_coverage": 0.5,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.5,
+   "visible_tokens": [
+    "stand",
+    "tablet"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "folio",
+    "shockproof"
+   ],
+   "task_success": false,
+   "title": "Fintie Case for Samsung Galaxy Tab E 8.0, [Corner Protection] Multi-Angle Viewing Stand Cover with P"
+  },
+  {
+   "item_idx": 1204520,
+   "item_id": "Electronics::B0BMQD4ZWR",
+   "en_query": "high-resolution DisplayPort gaming cable",
+   "vi_query": "Cho tôi tìm cáp DisplayPort hai đầu để nối máy tính với màn hình, hỗ trợ độ phân giải cao và chơi game mượt.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.8,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.2,
+   "visible_tokens": [
+    "cable",
+    "displayport",
+    "gaming",
+    "high"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "resolution"
+   ],
+   "task_success": true,
+   "title": "DisplayPort to DisplayPort Cable, Silkland DP 1.2 Cable 3.3ft/1M [4K@60Hz, 2K@165Hz], Braided Displa"
+  },
+  {
+   "item_idx": 1207974,
+   "item_id": "Electronics::B09QS7P4RQ",
+   "en_query": "GPS sports watch heart rate recovery tracking",
+   "vi_query": "Tôi đang tìm đồng hồ thể thao có GPS, đo nhịp tim, theo dõi giấc ngủ và quá trình hồi phục.",
+   "n_qtoks": 8,
+   "visible_coverage": 0.875,
+   "dropped_only_coverage": 0.125,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "gps",
+    "heart",
+    "recovery",
+    "sport",
+    "sports",
+    "tracking",
+    "watch"
+   ],
+   "dropped_only_tokens": [
+    "rate"
+   ],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Polar Vantage M2 - Advanced Multisport Smart Watch - Integrated GPS, Wrist-Based Heart Monitor Daily"
+  },
+  {
+   "item_idx": 1215967,
+   "item_id": "Electronics::B00354951S",
+   "en_query": "multi-size replacement earbud tips",
+   "vi_query": "Tôi muốn mua bộ nút tai mút thay thế nhiều cỡ cho tai nghe nhét tai, đeo êm và bám chắc.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.667,
+   "dropped_only_coverage": 0.167,
+   "nowhere_coverage": 0.167,
+   "visible_tokens": [
+    "earbud",
+    "replacement",
+    "tip",
+    "tips"
+   ],
+   "dropped_only_tokens": [
+    "size"
+   ],
+   "nowhere_tokens": [
+    "multi"
+   ],
+   "task_success": true,
+   "title": "Comply Foam 400 Series Replacement Ear Tips for Bose Quiet Comfort 20, Sennheiser IE 300, Campfire A"
+  },
+  {
+   "item_idx": 1216103,
+   "item_id": "Electronics::B07XZJ1V1P",
+   "en_query": "10x binoculars with lens cleaning kit",
+   "vi_query": "Tôi muốn mua ống nhòm phóng đại 10 lần để ngắm cảnh, kèm bộ vệ sinh ống kính.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.5,
+   "dropped_only_coverage": 0.333,
+   "nowhere_coverage": 0.167,
+   "visible_tokens": [
+    "binocular",
+    "binoculars",
+    "cleaning"
+   ],
+   "dropped_only_tokens": [
+    "len",
+    "lens"
+   ],
+   "nowhere_tokens": [
+    "10x"
+   ],
+   "task_success": true,
+   "title": "Nikon 10x42 ProStaff 3S Binoculars (Black) Lenspen Cleaning System"
+  },
+  {
+   "item_idx": 1230774,
+   "item_id": "Electronics::B0BH13KJ64",
+   "en_query": "64GB USB-C USB-A flash drive",
+   "vi_query": "Cho tôi xin USB dung lượng 64GB có cả đầu USB-C và USB-A để chép dữ liệu giữa điện thoại, máy tính bảng và laptop.",
+   "n_qtoks": 4,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "64gb",
+    "drive",
+    "flash",
+    "usb"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "SANKESU 64GB 2 Pack USB C Flash Drive 3.0 Thumb Drive, High Speed USB A and Type C Dual Storage Memo"
+  },
+  {
+   "item_idx": 1231047,
+   "item_id": "Electronics::B08F9LN79L",
+   "en_query": "large e-ink tablet with frontlight",
+   "vi_query": "Cần một máy tính bảng màn hình mực điện tử cỡ lớn để đọc tài liệu, ghi chú và làm việc, có đèn nền.",
+   "n_qtoks": 4,
+   "visible_coverage": 0.25,
+   "dropped_only_coverage": 0.5,
+   "nowhere_coverage": 0.25,
+   "visible_tokens": [
+    "tablet"
+   ],
+   "dropped_only_tokens": [
+    "ink",
+    "large"
+   ],
+   "nowhere_tokens": [
+    "frontlight"
+   ],
+   "task_success": false,
+   "title": "BOOX Max Lumi 13.3 ePaper, Front Light, Android 10, Fingerprint Recognition, 207dpi, BT 5.0 Digital "
+  },
+  {
+   "item_idx": 1239513,
+   "item_id": "Electronics::B08XLGVVVX",
+   "en_query": "touchscreen golf GPS watch with maps",
+   "vi_query": "Tìm đồng hồ GPS chơi golf có sẵn bản đồ sân và màn hình cảm ứng.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.5,
+   "dropped_only_coverage": 0.5,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "golf",
+    "gps",
+    "touchscreen"
+   ],
+   "dropped_only_tokens": [
+    "map",
+    "maps",
+    "watch"
+   ],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Garmin Approach S42, GPS Golf Smartwatch, Lightweight with 1.2\" Touchscreen, 42k+ Preloaded Courses,"
+  },
+  {
+   "item_idx": 1262508,
+   "item_id": "Electronics::B0861S37C3",
+   "en_query": "16GB wooden USB drive gift box",
+   "vi_query": "Cần một chiếc USB 16GB vỏ gỗ đẹp mắt, có hộp quà để tặng dịp sinh nhật hoặc đám cưới.",
+   "n_qtoks": 6,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "16gb",
+    "box",
+    "drive",
+    "gift",
+    "usb",
+    "wooden"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "LONMAX 16GB Wedding Birthday Walnut USB Flash Drive Gift Wooden USB 2.0 Thumb with Gift Box(16GB, HF"
+  },
+  {
+   "item_idx": 1270791,
+   "item_id": "Electronics::B0939MWKDK",
+   "en_query": "Bluetooth FM transmitter fast charger",
+   "vi_query": "Cần bộ chuyển Bluetooth cắm tẩu ô tô để phát nhạc qua radio, gọi rảnh tay và sạc điện thoại nhanh.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.8,
+   "dropped_only_coverage": 0.2,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "bluetooth",
+    "charger",
+    "fm",
+    "transmitter"
+   ],
+   "dropped_only_tokens": [
+    "fast"
+   ],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Bluetooth FM Transmitter for Car - Tensun Bluetooth Car Adapter PD20W+QC3.0 Cigarette Lighter Blueto"
+  },
+  {
+   "item_idx": 1282768,
+   "item_id": "Electronics::B07R32PZZ6",
+   "en_query": "silent wireless mouse adjustable DPI buttons",
+   "vi_query": "Tìm giúp chuột máy tính không dây yên tĩnh, có nhiều nút bấm và chỉnh được độ nhạy.",
+   "n_qtoks": 8,
+   "visible_coverage": 0.75,
+   "dropped_only_coverage": 0.125,
+   "nowhere_coverage": 0.125,
+   "visible_tokens": [
+    "adjustable",
+    "button",
+    "mouse",
+    "silent",
+    "wireles",
+    "wireless"
+   ],
+   "dropped_only_tokens": [
+    "dpi"
+   ],
+   "nowhere_tokens": [
+    "buttons"
+   ],
+   "task_success": false,
+   "title": "2.4 GHz Wireless Mouse, Six-Button Silent Wireless Computer Mice with 1200/1600/2400 Adjustable Port"
+  },
+  {
+   "item_idx": 1297054,
+   "item_id": "Electronics::B08FD52RR6",
+   "en_query": "large LED product photography lightbox kit",
+   "vi_query": "Cần bộ hộp chụp ảnh sản phẩm cỡ lớn có đèn LED điều chỉnh sáng tối, đổi màu ánh sáng và nhiều phông nền.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.4,
+   "dropped_only_coverage": 0.2,
+   "nowhere_coverage": 0.4,
+   "visible_tokens": [
+    "led",
+    "photography"
+   ],
+   "dropped_only_tokens": [
+    "product"
+   ],
+   "nowhere_tokens": [
+    "large",
+    "lightbox"
+   ],
+   "task_success": false,
+   "title": "FOSITAN Bi-Color Dimmable Photo Light Box Kit, 32x32 inch/80x80 cm Photo Studio Photography Photo Bo"
+  },
+  {
+   "item_idx": 1297165,
+   "item_id": "Electronics::B08CK31S42",
+   "en_query": "HD webcam for streaming video calls",
+   "vi_query": "Tôi muốn mua webcam độ phân giải cao để họp trực tuyến và livestream.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.667,
+   "dropped_only_coverage": 0.333,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "hd",
+    "streaming",
+    "video",
+    "webcam"
+   ],
+   "dropped_only_tokens": [
+    "call",
+    "calls"
+   ],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "Logitech BRIO Ultra HD Webcam for Video Conferencing, Recording, and Streaming - Black"
+  },
+  {
+   "item_idx": 1328891,
+   "item_id": "Electronics::B08SQBMV1H",
+   "en_query": "6V cordless phone power adapter",
+   "vi_query": "Tôi cần bộ đổi nguồn DC 6V có dây dài để sạc điện thoại bàn không dây tương thích.",
+   "n_qtoks": 6,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "6v",
+    "adapter",
+    "cordles",
+    "cordless",
+    "phone",
+    "power"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "DC 6V Power Adapter for AT&T Vtech S0051V0600040 S005IU0600060 S005IU0600040 U060040D S003GU0600010 "
+  },
+  {
+   "item_idx": 1343300,
+   "item_id": "Electronics::B01NAZ27PM",
+   "en_query": "hard over-ear headphone travel case",
+   "vi_query": "Tìm hộp cứng để bảo vệ tai nghe chụp tai khi mang đi, có ngăn cất dây gọn gàng.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.667,
+   "dropped_only_coverage": 0.333,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "case",
+    "hard",
+    "headphone",
+    "travel"
+   ],
+   "dropped_only_tokens": [
+    "ear",
+    "over"
+   ],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Geekria Shield Case Compatible with Sony MDR-V6, MDR-V600, MDR-V900HD, MDR-7506 Headphones, Replacem"
+  },
+  {
+   "item_idx": 1343301,
+   "item_id": "Electronics::B07TZGV19Z",
+   "en_query": "detachable wired noise isolating earbuds",
+   "vi_query": "Tôi muốn mua tai nghe nhét tai có dây, cách âm tốt, âm thanh chi tiết và dây có thể tháo rời.",
+   "n_qtoks": 6,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "detachable",
+    "earbud",
+    "earbuds",
+    "isolating",
+    "noise",
+    "wired"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "KZ-AS12 in-Ear Monitors, 12BA (6BA on Each Side) HiFi Stereo Noise Isolating IEM Earphones/Earbuds/H"
+  },
+  {
+   "item_idx": 1364818,
+   "item_id": "Electronics::B07QH53F42",
+   "en_query": "round head flash for Sony camera",
+   "vi_query": "Tôi cần đèn flash rời đầu tròn gắn trên máy ảnh Sony để chụp ảnh đẹp hơn.",
+   "n_qtoks": 5,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "camera",
+    "flash",
+    "head",
+    "round",
+    "sony"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Godox V1-S Round Head Camera Flash Speedlite Flash for Sony Camera"
+  },
+  {
+   "item_idx": 1414143,
+   "item_id": "Electronics::B09PDL84HF",
+   "en_query": "65W USB-C Lenovo ThinkPad charger",
+   "vi_query": "Tìm sạc USB-C công suất 65W dùng cho laptop Lenovo ThinkPad, có thể tương thích với nhiều dòng máy.",
+   "n_qtoks": 5,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "65w",
+    "charger",
+    "lenovo",
+    "thinkpad",
+    "usb"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "65W USB C Laptop Charger for Lenovo ThinkPad X280 X380 X390 L390 E480 E490 E580 E590 E495 R480 S1 20"
+  },
+  {
+   "item_idx": 1415310,
+   "item_id": "Electronics::B07R8GCP7D",
+   "en_query": "car Bluetooth receiver AUX USB",
+   "vi_query": "Cần bộ thu Bluetooth cho xe hơi có cổng AUX và USB để phát nhạc không dây từ điện thoại.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.8,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.2,
+   "visible_tokens": [
+    "aux",
+    "bluetooth",
+    "car",
+    "usb"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "receiver"
+   ],
+   "task_success": true,
+   "title": "Bluetooth Car Kit, 3 in 1 Car Audio Input Adapter with AUX USB Bluetooth for Honda Accord Civic CRV "
+  },
+  {
+   "item_idx": 1497671,
+   "item_id": "Electronics::B07TBBB9BQ",
+   "en_query": "1TB high-speed M.2 NVMe SSD",
+   "vi_query": "Tôi đang tìm ổ SSD M.2 NVMe gắn trong dung lượng 1TB, tốc độ cao để nâng cấp máy tính.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.8,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.2,
+   "visible_tokens": [
+    "1tb",
+    "nvme",
+    "speed",
+    "ssd"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "high"
+   ],
+   "task_success": false,
+   "title": "INLAND 1TB Performance Gen 4.0 NVMe 4 x4 SSD PCIe M.2 2280 Internal Solid State Drive, R/W Speed up "
+  },
+  {
+   "item_idx": 1565840,
+   "item_id": "Electronics::B08NT5JQPD",
+   "en_query": "Bluetooth headphone DAC amplifier",
+   "vi_query": "Tôi đang tìm ampli DAC cho tai nghe dùng được với điện thoại và máy tính, có kết nối Bluetooth cùng nhiều cổng âm thanh.",
+   "n_qtoks": 4,
+   "visible_coverage": 0.75,
+   "dropped_only_coverage": 0.25,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "amplifier",
+    "bluetooth",
+    "dac"
+   ],
+   "dropped_only_tokens": [
+    "headphone"
+   ],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "FiiO 【Upgraded】 Q5s Type-C (THX-AAA amp AM3D) Bluetooth 5.0 DSD | 768K/32Bit DAC Amplifier for Ｍobil"
+  },
+  {
+   "item_idx": 1617064,
+   "item_id": "Electronics::B01LAFEDEW",
+   "en_query": "portable handheld hexagonal flash softbox",
+   "vi_query": "Tôi cần tản sáng dạng hộp lục giác gọn nhẹ, có tay cầm để chụp chân dung hoặc sản phẩm bằng đèn flash.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.6,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.4,
+   "visible_tokens": [
+    "flash",
+    "hexagonal",
+    "softbox"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "handheld",
+    "portable"
+   ],
+   "task_success": false,
+   "title": "Neewer 24 inches/60 centimeters Professional Hexagonal Softbox Collapsible Diffuser with Handle Grip"
+  },
+  {
+   "item_idx": 1644818,
+   "item_id": "Electronics::B07VXGNHWY",
+   "en_query": "pocket FM radio AAA digital display",
+   "vi_query": "Cho tôi xin radio FM bỏ túi nhỏ gọn, có màn hình dò đài và dùng pin AAA để nghe khi đi bộ.",
+   "n_qtoks": 6,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "aaa",
+    "digital",
+    "display",
+    "fm",
+    "pocket",
+    "radio"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": true,
+   "title": "ZHIWHIS Mini Portable FM Radio, Stereo LCD Digital Display Tuning Pocket Walkmen Transistor Conferen"
+  },
+  {
+   "item_idx": 1650912,
+   "item_id": "Electronics::B092QF2K74",
+   "en_query": "foldable portable desktop phone stand",
+   "vi_query": "Tôi cần giá đỡ điện thoại để bàn gấp gọn, tiện mang theo khi đi du lịch.",
+   "n_qtoks": 5,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "desktop",
+    "foldable",
+    "phone",
+    "portable",
+    "stand"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "OQTIQ Desk Phone Stand - Portable Aluminum Desktop Universal Phone Stand for Fly, Gifts, Foldable Po"
+  },
+  {
+   "item_idx": 1668386,
+   "item_id": "Electronics::B08Q7RDZ27",
+   "en_query": "short male-to-male VGA cable",
+   "vi_query": "Tôi cần dây VGA hai đầu đực loại ngắn để kết nối máy tính với màn hình.",
+   "n_qtoks": 4,
+   "visible_coverage": 0.75,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.25,
+   "visible_tokens": [
+    "cable",
+    "male",
+    "vga"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "short"
+   ],
+   "task_success": true,
+   "title": "Sacaoch VGA to VGA Computer Monitor Cable Male to Male VGA Cable (1.5 Feet)"
+  },
+  {
+   "item_idx": 1684237,
+   "item_id": "Electronics::B09BN2VKJG",
+   "en_query": "multi-tip fast charging cable",
+   "vi_query": "Cho tôi xin cáp sạc đa năng nhiều đầu, dùng được với điện thoại và máy tính bảng, hỗ trợ sạc nhanh.",
+   "n_qtoks": 5,
+   "visible_coverage": 0.8,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.2,
+   "visible_tokens": [
+    "cable",
+    "charging",
+    "fast",
+    "multi"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "tip"
+   ],
+   "task_success": false,
+   "title": "YOUSAMS 100W USB C to Multi Charging Cable, 4FT 5 in 1 Braided PD & QC 6A Fast Charging Cord USB-A/C"
+  },
+  {
+   "item_idx": 1693947,
+   "item_id": "Electronics::B08CY958PD",
+   "en_query": "Onn Roku TV replacement remote",
+   "vi_query": "Tôi muốn tìm điều khiển thay thế cho TV Roku của Onn, có các nút truy cập nhanh ứng dụng xem phim.",
+   "n_qtoks": 5,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "onn",
+    "remote",
+    "replacement",
+    "roku",
+    "tv"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "Astar Replacement Remote Control for Onn 100007147 Roku TV Remote with Netflix Disney Plus Hulu Slin"
+  },
+  {
+   "item_idx": 1771069,
+   "item_id": "Electronics::B07D3ZFTMW",
+   "en_query": "5-pack 32GB microSD cards reader",
+   "vi_query": "Tôi đang tìm bộ năm thẻ nhớ microSD 32GB tốc độ cao, có kèm đầu đọc thẻ.",
+   "n_qtoks": 5,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "32gb",
+    "card",
+    "cards",
+    "microsd",
+    "reader"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "32GB SanDisk Extreme (Five Pack) 4K Micro Memory Card (SDSQXAF-032G-GN6MN) UHD Video Speed 30 UHS-1 "
+  },
+  {
+   "item_idx": 1987357,
+   "item_id": "Electronics::B081XSL347",
+   "en_query": "mirrorless camera dummy battery AC adapter",
+   "vi_query": "Tìm bộ cấp nguồn liên tục cho máy ảnh mirrorless, gồm pin giả và bộ đổi nguồn cắm điện.",
+   "n_qtoks": 7,
+   "visible_coverage": 0.714,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.286,
+   "visible_tokens": [
+    "ac",
+    "adapter",
+    "battery",
+    "camera",
+    "dummy"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "mirrorles",
+    "mirrorless"
+   ],
+   "task_success": true,
+   "title": "HY1C AC-PW20 AC Adapter NP-FW50 A6400 A6000 Dummy Battery Kit for Sony Alpha A5100 A6100 A6300 A6500"
+  },
+  {
+   "item_idx": 2052186,
+   "item_id": "Electronics::B09L423J1Q",
+   "en_query": "wireless office headset battery replacement kit",
+   "vi_query": "Cần bộ pin thay thế kèm dụng cụ sửa tai nghe không dây văn phòng bị chai pin, sạc yếu.",
+   "n_qtoks": 6,
+   "visible_coverage": 0.833,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.167,
+   "visible_tokens": [
+    "battery",
+    "headset",
+    "replacement",
+    "wireles",
+    "wireless"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [
+    "office"
+   ],
+   "task_success": true,
+   "title": "Replacement Spare Battery Kit + Tool for Jabra Pro 9400 9450 9560 9465 9470 Pro 94 Logitech BH970 Wi"
+  },
+  {
+   "item_idx": 2220193,
+   "item_id": "Electronics::B088BKY69Y",
+   "en_query": "12.9-inch tablet slim smart cover",
+   "vi_query": "Cần bao bảo vệ mỏng nhẹ cho máy tính bảng 12,9 inch, có nắp tự bật tắt màn hình và hỗ trợ sạc bút.",
+   "n_qtoks": 5,
+   "visible_coverage": 1.0,
+   "dropped_only_coverage": 0.0,
+   "nowhere_coverage": 0.0,
+   "visible_tokens": [
+    "12",
+    "cover",
+    "slim",
+    "smart",
+    "tablet"
+   ],
+   "dropped_only_tokens": [],
+   "nowhere_tokens": [],
+   "task_success": false,
+   "title": "TiMOVO Case Fit New iPad Pro 12.9 Inch 2020 (4th Generation), Smart Slim Lightweight Translucent Fro"
+  }
+ ]
+}

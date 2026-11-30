@@ -45,7 +45,7 @@ default_agents: [baseline, type1, planner, planner_memory]  # used when agent_co
 agent_config_defaults:
   jev: true
 allow_missing_corpus_sources: true   # campaign runs accept prebuilt corpus without raw meta files
-experiment_timeout_seconds: 7200     # per-run subprocess timeout; 7200 because llm planner runs need main eval remainder + multi_turn (<=1800s) + scoring/saving within one subprocess
+experiment_timeout_seconds: 21600    # per-run subprocess timeout; 21600 because pool_eval (~2k agent-ranker LLM calls) + llm planner runs need main eval remainder + multi_turn (<=1800s) + scoring/saving within one subprocess
 
 # Auto-generate comparison pairs: all vs first experiment (baseline)
 comparison_pairs: []
