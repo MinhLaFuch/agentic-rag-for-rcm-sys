@@ -1,136 +1,96 @@
-# Dự án Công nghệ Thông tin - Học kỳ 1 (2026 - 2027)
+# Agentic RAG for E-Commerce Recommendation
 
-# Nhóm
-mê ngủ nướng
+An LLM-agent-based recommendation system over a multi-domain Amazon Reviews 2023 corpus — combining collaborative filtering, dense/lexical retrieval, and a tool-using planner agent with spec distillation, reflection, and optional user-memory.
 
-# Danh sách thành viên
-Đặng Hồ Thiên Phúc - 52300145
-Trần Phạm Anh Quân - 52300150
+**Course project** — Information Technology, Semester 1 (2026–2027)
+**Topic**: Research and application of Agentic RAG models in a personalized shopping recommendation system for Vietnamese e-commerce.
 
-# Đề tài
-Nghiên cứu và Ứng dụng Mô hình Agentic RAG trong Hệ thống Cá nhân hóa mua sắm trên nền tảng Thương mại Điện tử Việt Nam.
+| | |
+|---|---|
+| Team | mê ngủ nướng |
+| Members | Đặng Hồ Thiên Phúc — 52300145 · Trần Phạm Anh Quân — 52300150 |
 
-Research-grade project: Traditional RecSys + Sequential Recommendation + Retrieval + LLM-powered Agentic Recommendation trên multi-domain Amazon Reviews 2023 (Video_Games, Toys_and_Games, Electronics).
+---
 
-# Tóm tắt trong folder `src`
+## Features
 
-Tài liệu trung tâm: **`src/docs/REPO_GUIDE.md`** — hướng dẫn kiến trúc, cách chạy, evaluation framework. Đọc kèm `src/docs/repo_reading.md`.
+- **Tool-using planner agent** — LLM plans retrieval/ranking tool calls (SQL filters, semantic search, ItemKNN, memory) instead of a fixed pipeline
+- **`distill_spec`** — natural-language request → structured item spec (categories, price, exclusions) before retrieval
+- **Reflect rounds** — optional self-correction when retrieval yields poor results
+- **`planner_memory`** — optional user-profile memory conditioning
+- **Hybrid retrieval** — SQLite FTS5/BM25 + dense embeddings + ItemKNN collaborative signal, causally visibility-filtered
+- **Multi-domain corpus** — Video_Games + Toys_and_Games + Electronics (~2.6M items), temporal train/validation/test split with leakage checks
 
-Tài liệu hỗ trợ trong `src/docs/`:
+## Evaluation
 
-- `investigations/` — các báo cáo điều tra theo phase (distill, retrieval benchmark, spec benchmark, vi_retrieval, amazon_source_compare...)
-- `literature/` — khảo sát code các repo paper (`repo_survey/`), index paper (`papers_context.md`), review framework (`framework_review/`)
-- `investigations/POOL_EVAL_RESULTS.md` — kết quả pool-protocol eval (campaign_009) + phân tích agent-vs-scorer ranker
-- `investigations/POOL_PROTOCOL_LITERATURE.md` — audit giao thức eval so với các paper (MemRec, RecAI, ItemRAG, AgentCFpp)
-- `BOTTLENECK.md`, `RETRIEVAL_RANKING_BOTTLENECK.md`, `final_bottleneck_report.md` — phân tích bottleneck
+Full campaign infrastructure: trajectory scoring, component benchmarks, campaign runner, multi-turn eval, JEV LLM-judge, and **pool-protocol metrics** for literature comparison (HR/NDCG/MRR/Recall on 10/20/50-item candidate pools).
 
-## Trạng thái hiện tại
+Latest campaign — **campaign_009**: complete 8-cell factorial ablation (`planner/planner_memory` × `reflect` × `distill_spec`), 348 paired requests per cell, bootstrap CIs + McNemar tests:
 
-- **Phase 0–3 — Research, môi trường, dataset, data pipeline:** hoàn thành. Domain: `Video_Games` + `Toys_and_Games` + `Electronics` (multi-domain bundle). Temporal split + leakage check bắt buộc.
-- **Recommendation foundation:** ItemCorpus (SQLite FTS5/BM25), CandidateScorer (popularity + ItemKNN), RankTool/FilterTool/SearchTool/SimilarTool/LookupTool/MemoryTool — hoàn thành.
-- **Agent layer:** PlanExecutor (LLM planner + reflection), distill_spec, Type1Agent, Inference layer — hoàn thành.
-- **Evaluation:** trajectory scoring + component benchmarks + campaign runner + multi-turn + JEV judge + pool_eval (pool-protocol metrics cho literature comparison) — hoàn thành.
-- **Campaign_009 (2026-11-30) — ablation hoàn chỉnh:** 8-cell factorial `exp_<agents><reflect><distill>` trên validation split (348 requests/cell), 12 paired contrasts có bootstrap CI + McNemar. Kết quả chính:
-  - `distill_spec`: +0.56–0.87 task_success trên descriptive (p<0.001) — component quan trọng nhất
-  - `reflect`: +0.24–0.31 trên descriptive, chỉ khi distill bật (interaction effect)
-  - `planner_memory`: không cải thiện; −0.43–0.78 trên exclusion (p<0.001)
-  - `pool_eval` (exp_111, shipped config): domain-matched pool-10 scorer HR@5=0.799/MRR=0.639 — comparable với literature
-  - Artifacts: `src/experiments/agent_eval/campaigns/campaign_009/` (ablation/, exp_*/run_1/)
-- **Reference material:** 13 repo clone + 67 paper PDF nằm NGOÀI repo tại `../cloned_repos/` (không commit).
+| Component | Effect |
+|---|---|
+| `distill_spec` | **+0.56 to +0.87 task_success** on descriptive requests (p<0.001) — without it, descriptive success = 0 |
+| `reflect` | +0.24 to +0.31 on descriptive, **only when distill is on** (interaction) |
+| `planner_memory` | No gain; **−0.43 to −0.78 on exclusion** (p<0.001) — memory biases toward history-consistent items |
 
-## Cài đặt
+Pool-protocol (shipped config, domain-matched pool-10): **HR@5 = 0.799, MRR = 0.639** — in the range of published MemRec/ItemRAG-style results.
 
-```bash
-pip install -r requirements.txt
-```
+📄 Full writeup: [`src/docs/investigations/POOL_EVAL_RESULTS.md`](src/docs/investigations/POOL_EVAL_RESULTS.md)
 
-## Chạy test
+## Quickstart
 
 ```bash
-python -m pytest -q
+pip install -e .          # from repo root; or reuse the existing .venv in src/
+# configure LLM keys in src/.env (see .env usage in src/docs/REPO_GUIDE.md)
+cd src && python -m pytest -q   # test suite
 ```
 
-## Chạy script kiểm tra thủ công
-
-Scripts trong `scripts/` cần `PYTHONPATH=.` (pytest tự set qua `pyproject.toml`, nhưng chạy trực tiếp thì không):
+Run an eval cell (example — see `src/docs/REPO_GUIDE.md` for the full guide):
 
 ```bash
-PYTHONPATH=. python scripts/check_llm_provider.py
+cd src
+PYTHONPATH=. python scripts/evaluation/run_agent_eval.py --eval-on validation --resume
 ```
 
-## Rebuild `src/resource/` (gitignored, ~17GB)
-
-`resource/` không nằm trong git — rebuild từ raw Amazon Reviews 2023:
+Rebuild `src/resource/` (~17GB, gitignored) from raw Amazon Reviews 2023:
 
 ```bash
 cd src
 DOMAIN=Video_Games PYTHONPATH=. python scripts/data_pipeline/run_pipeline.py --stages all --domain Video_Games
-# lặp cho Toys_and_Games, Electronics; merged bundle = không truyền --domain
+# repeat for Toys_and_Games, Electronics; omit --domain for the merged bundle
 ```
 
-4 stages: clean → k-core filter → ID mapping → temporal split + leakage check → corpus/ItemKNN artifacts. Thiếu `--force` sẽ không ghi đè output đã có.
-
-Benchmark `.jsonl` datasets (component benchmarks, multi-turn `conversations.jsonl`) **đã commit** trong `package/evaluation/` — không cần regenerate khi clone. `memory_correctness_dataset.jsonl` có drift-check: `python -m scripts.evaluation.build_memory_correctness_dataset --check` (regenerate bằng cách bỏ `--check`); các dataset planner/executor/grounding/integration là curated fixtures, sửa tay.
-
-Dense retrieval artifacts (optional): env riêng có torch + sentence-transformers → `python scripts/evaluation/build_semantic_embeddings.py pin/build` → điền `configs/eval/dense_retrieval.yaml`.
-
-## Cấu trúc thư mục
+## Repository layout
 
 ```
 agentic-rag-for-rcm-sys/
-  src/
-    package/       # corpus, recommenders, tools, agents, evaluation, inference, config...
-    scripts/       # data_pipeline/, evaluation/, demo/, ...
-    tests/         # unit + integration tests
-    configs/       # data.yaml, agent/, eval/, path/... (single source of truth)
-    docs/          # REPO_GUIDE + investigations/ + literature/ + audit reports
-    experiments/   # kết quả từng experiment (trajectories, scored.jsonl, metrics)
-    resource/      # data đã xử lý: raw/, mapped/, splits/, corpus artifacts (gitignored, ~17GB)
-    benchmarks/    # benchmark configs/fixtures
-  thesis_work/     # workspace của report/thesis writing (docx, apply scripts)
-  ../cloned_repos/ # third-party reference: 13 repo clones + papers/ (NGOÀI repo, không commit)
+├── src/
+│   ├── package/       # corpus, recommenders, tools, agents, evaluation, inference
+│   ├── scripts/       # data_pipeline/, evaluation/, demo/
+│   ├── tests/         # unit + integration tests
+│   ├── configs/       # data.yaml, agent/, eval/ — single source of truth
+│   ├── docs/          # REPO_GUIDE + investigations/ + literature/
+│   ├── experiments/   # per-experiment trajectories, scores, metrics, ablations
+│   ├── resource/      # processed data (gitignored)
+│   └── benchmarks/    # benchmark configs/fixtures
+├── thesis_work/       # report writing workspace (docx, apply scripts)
+└── ../cloned_repos/   # third-party reference: 13 paper repos + PDFs (outside git)
 ```
 
-## Nguyên tắc bắt buộc
+## Documentation
 
-1. LLM không thay thế ranking/retrieval model chuyên biệt — chỉ dùng cho planning, reranking (Top-K giới hạn), explanation.
-2. Không random split cho interaction data — chỉ temporal split (`train < validation < test`).
-3. Domain (`DOMAIN` env var) không được hard-code trong business logic.
-4. Mọi tool call của agent phải log được (timestamp, agent, action, tool, input hash, output, latency).
-5. Không báo "hoàn thành" một phase nếu chưa có code chạy được + test pass + doc cập nhật.
+| Doc | Contents |
+|---|---|
+| [`src/docs/REPO_GUIDE.md`](src/docs/REPO_GUIDE.md) | Architecture, how to run, eval framework — **start here** |
+| [`src/docs/repo_reading.md`](src/docs/repo_reading.md) | Full repository reading |
+| [`src/docs/literature/`](src/docs/literature/) | Survey of paper repos, paper index, framework review |
+| [`src/docs/investigations/`](src/docs/investigations/) | Phase-by-phase investigation reports |
+| [`src/docs/BOTTLENECK.md`](src/docs/BOTTLENECK.md) | Known bottlenecks and limitations |
 
----
+## Design principles
 
-## Prompts Reference
-
-> **Source of truth**: `_prompt.py` files in each module. This section is a curated view for quick lookup.
-
-### 1. Planner Agent (`package/agents/planner/_prompt.py`)
-**Purpose**: Plans tool calls for product recommendation  
-**Key components**:
-- `SYSTEM_PROMPT` — Full system prompt with tool descriptions, rules, examples
-- **Tools exposed**: ItemCFTool, SemanticSearchTool, RecoModelTool, QueryTool, SQLTool, MemoryTool
-- **Reference syntax**: `$1.candidates`, `$S.shown_items.1`, `$1.love_categories`
-- **Output format**: JSON `{steps: [...], ask_user: ...}`
-
-### 2. Answer Composer (`package/inference/compose/_prompt.py`)
-**Purpose**: Composes final user-facing response from ranked products  
-**Key components**:
-- `SYSTEM_PROMPT` — Rules for formatting product list (Vietnamese default)
-- `RETRY_NOTICE` — Sent when LLM output fails validation
-- **Shared texts** (defined in this file):
-  - `NO_RESULT_TEXT` — "Chưa tìm thấy sản phẩm phù hợp..."
-  - `TOOL_ERROR_TEXT` — "Xin lỗi, hệ thống chưa xử lý được..."
-  - `OK_HEADER` — "Dưới đây là các sản phẩm gợi ý cho bạn:"
-  - `PARTIAL_HEADER` — "Các sản phẩm tìm được (kết quả có thể chưa đầy đủ):"
-  - `ID_ONLY_NOTE` — "Chưa có thông tin chi tiết, chỉ có mã sản phẩm."
-
-### 3. Agent Request Templates (`package/agents/_schema.py`)
-**Purpose**: Evaluation request templates (VI/EN)  
-**Types**: `similar`, `personalized`, `constrained`, `cold_text`, `ambiguous`
-
----
-
-### Maintenance Rule
-> When you modify a `_prompt.py`, **update this section** in the same PR.  
-> Tài liệu trung tâm là `src/docs/REPO_GUIDE.md` — keep it in sync.
+1. The LLM never replaces specialized ranking/retrieval models — it plans, reranks (bounded Top-K), and explains.
+2. No random splits for interaction data — temporal split only (`train < validation < test`), enforced by leakage checks.
+3. `DOMAIN` is never hard-coded in business logic.
+4. Every agent tool call is logged (timestamp, agent, action, tool, input hash, output, latency).
+5. Nothing is "done" without runnable code + passing tests + updated docs.
