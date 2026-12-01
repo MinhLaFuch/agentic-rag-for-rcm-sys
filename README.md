@@ -10,28 +10,33 @@ Trần Phạm Anh Quân - 52300150
 # Đề tài
 Nghiên cứu và Ứng dụng Mô hình Agentic RAG trong Hệ thống Cá nhân hóa mua sắm trên nền tảng Thương mại Điện tử Việt Nam.
 
-Research-grade project: Traditional RecSys + Sequential Recommendation + Retrieval + LLM-powered Agentic Recommendation trên một domain của Amazon Reviews 2023.
+Research-grade project: Traditional RecSys + Sequential Recommendation + Retrieval + LLM-powered Agentic Recommendation trên multi-domain Amazon Reviews 2023 (Video_Games, Toys_and_Games, Electronics).
 
 # Tóm tắt trong folder `src`
 
-Tài liệu trung tâm: **`src/Project repository reading 29.10.md`** — repository reading đầy đủ (kiến trúc, evaluation framework, known issues, future work).
+Tài liệu trung tâm: **`src/docs/REPO_GUIDE.md`** — hướng dẫn kiến trúc, cách chạy, evaluation framework. Đọc kèm `src/docs/repo_reading.md`.
 
-Tài liệu hỗ trợ trong `src/docs/` (các investigation/eval-surface docs tuần 47):
+Tài liệu hỗ trợ trong `src/docs/`:
 
-- `investigation_week47.md` — điều tra eval surface
-- `eval_surface_inventory.md` — inventory các eval path
-- `eval_demo_check_week47.md` — kiểm tra demo/eval outputs
-- `ablation_scope.md`, `opik_assessment.md`, `case_proposal_week47.md` — phân tích ablation, Opik, case study
-- `repo_reading_update_log.md`, `report_update_log.md` — nhật ký cập nhật tài liệu
+- `investigations/` — các báo cáo điều tra theo phase (distill, retrieval benchmark, spec benchmark, vi_retrieval, amazon_source_compare...)
+- `literature/` — khảo sát code các repo paper (`repo_survey/`), index paper (`papers_context.md`), review framework (`framework_review/`)
+- `investigations/POOL_EVAL_RESULTS.md` — kết quả pool-protocol eval (campaign_009) + phân tích agent-vs-scorer ranker
+- `investigations/POOL_PROTOCOL_LITERATURE.md` — audit giao thức eval so với các paper (MemRec, RecAI, ItemRAG, AgentCFpp)
+- `BOTTLENECK.md`, `RETRIEVAL_RANKING_BOTTLENECK.md`, `final_bottleneck_report.md` — phân tích bottleneck
 
 ## Trạng thái hiện tại
 
-- **Phase 0–3 — Research, môi trường, dataset, data pipeline:** hoàn thành. Domain chính: `Video_Games` (+ Toys_and_Games, Electronics). Temporal split + leakage check bắt buộc.
+- **Phase 0–3 — Research, môi trường, dataset, data pipeline:** hoàn thành. Domain: `Video_Games` + `Toys_and_Games` + `Electronics` (multi-domain bundle). Temporal split + leakage check bắt buộc.
 - **Recommendation foundation:** ItemCorpus (SQLite FTS5/BM25), CandidateScorer (popularity + ItemKNN), RankTool/FilterTool/SearchTool/SimilarTool/LookupTool/MemoryTool — hoàn thành.
-- **Agent layer:** PlanExecutor (LLM planner + reflection), Type1Agent (fixed plan), Inference layer — hoàn thành.
-- **Evaluation:** 5-layer trajectory scoring + component benchmarks + campaign runner + multi-turn — hoàn thành; đã chạy campaign thật (`campaign_001`).
-- **Evaluation integrity audit (2026-11-15):** R1–R3 diagnostics + oracle-leakage fix (`exclusion` → oracle) + placeholder-output labeling — đã commit (`2caa25d`…`91719da`).
-- **Đang làm:** chuẩn bị experiments cho thesis; demo readiness verification; một số metric phụ (`evolving_interest`, `_score_language`) đang deferred.
+- **Agent layer:** PlanExecutor (LLM planner + reflection), distill_spec, Type1Agent, Inference layer — hoàn thành.
+- **Evaluation:** trajectory scoring + component benchmarks + campaign runner + multi-turn + JEV judge + pool_eval (pool-protocol metrics cho literature comparison) — hoàn thành.
+- **Campaign_009 (2026-11-30) — ablation hoàn chỉnh:** 8-cell factorial `exp_<agents><reflect><distill>` trên validation split (348 requests/cell), 12 paired contrasts có bootstrap CI + McNemar. Kết quả chính:
+  - `distill_spec`: +0.56–0.87 task_success trên descriptive (p<0.001) — component quan trọng nhất
+  - `reflect`: +0.24–0.31 trên descriptive, chỉ khi distill bật (interaction effect)
+  - `planner_memory`: không cải thiện; −0.43–0.78 trên exclusion (p<0.001)
+  - `pool_eval` (exp_111, shipped config): domain-matched pool-10 scorer HR@5=0.799/MRR=0.639 — comparable với literature
+  - Artifacts: `src/experiments/agent_eval/campaigns/campaign_009/` (ablation/, exp_*/run_1/)
+- **Reference material:** 13 repo clone + 67 paper PDF nằm NGOÀI repo tại `../cloned_repos/` (không commit).
 
 ## Cài đặt
 
@@ -72,17 +77,18 @@ Dense retrieval artifacts (optional): env riêng có torch + sentence-transforme
 ## Cấu trúc thư mục
 
 ```
-src/
-  package/       # corpus, recommenders, tools, agents, evaluation, inference, config...
-  scripts/       # data_pipeline/, evaluation/, demo/, ...
-  tests/         # unit + integration tests
-  configs/       # data.yaml, agent/, eval/, path/... (single source of truth)
-  docs/          # investigation & eval-surface documents (xem trên)
-  experiments/   # kết quả từng experiment (trajectories, scored.jsonl, metrics)
-  resource/      # data đã xử lý: raw/, mapped/, splits/, corpus artifacts
-  benchmarks/    # benchmark configs/fixtures
-  Project repository reading 29.10.md  # TÀI LIỆU TRUNG TÂM — repository reading đầy đủ
-notebooks/       # EDA/visualization only — KHÔNG chứa business logic
+agentic-rag-for-rcm-sys/
+  src/
+    package/       # corpus, recommenders, tools, agents, evaluation, inference, config...
+    scripts/       # data_pipeline/, evaluation/, demo/, ...
+    tests/         # unit + integration tests
+    configs/       # data.yaml, agent/, eval/, path/... (single source of truth)
+    docs/          # REPO_GUIDE + investigations/ + literature/ + audit reports
+    experiments/   # kết quả từng experiment (trajectories, scored.jsonl, metrics)
+    resource/      # data đã xử lý: raw/, mapped/, splits/, corpus artifacts (gitignored, ~17GB)
+    benchmarks/    # benchmark configs/fixtures
+  thesis_work/     # workspace của report/thesis writing (docx, apply scripts)
+  ../cloned_repos/ # third-party reference: 13 repo clones + papers/ (NGOÀI repo, không commit)
 ```
 
 ## Nguyên tắc bắt buộc
@@ -127,4 +133,4 @@ notebooks/       # EDA/visualization only — KHÔNG chứa business logic
 
 ### Maintenance Rule
 > When you modify a `_prompt.py`, **update this section** in the same PR.  
-> The central reading doc is `src/Project repository reading 29.10.md` — keep it in sync.
+> Tài liệu trung tâm là `src/docs/REPO_GUIDE.md` — keep it in sync.
