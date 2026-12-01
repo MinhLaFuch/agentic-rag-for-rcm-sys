@@ -38,7 +38,7 @@ from package.evaluation.spec import (  # noqa: E402
     paired_bootstrap_diff,
 )
 
-OUT_DIR = Path("investigations/distill_phase2")
+OUT_DIR = Path("experiments/investigations/distill_phase2")
 KINDS = ("cold_text", "similar", "exclusion")
 TOP_POPULAR = 1000  # popularity baseline pool: top-N by rating_number
 PRIMARY = {"cold_text": "spec_precision@10", "similar": "spec_precision@10",

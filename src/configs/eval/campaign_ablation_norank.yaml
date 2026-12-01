@@ -31,7 +31,7 @@ experiments:
 
 default_agents: ["planner_memory"]
 allow_missing_corpus_sources: true
-experiment_timeout_seconds: 7200
+experiment_timeout_seconds: 21600
 
 comparison_pairs: []
 

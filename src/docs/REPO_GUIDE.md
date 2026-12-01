@@ -354,6 +354,27 @@ The largest subsystem (~40 scripts). Organized by layer:
 - `metrics.py` — `metrics_from_positions` (HR/Recall/NDCG@k),
   `aggregate_seed_rows`.
 
+### 10.3b Pool-eval pass (`pool_eval.py`) — papers-style pooled protocol
+- `package/evaluation/pool_eval.py` + `AgentEvalPoolEvalConfig`
+  (`agent_eval.pool_eval` in `_schemas.py`): optional post-scoring pass
+  inside `run_agent_eval` (same `run_optional_*` pattern as JEV).
+  Per request: pool = targets + (N−1) negatives sampled from the causal
+  visible universe (`ProtocolContext`), negatives exclude targets AND
+  user's seen items, pool order shuffled (DRDT-style).
+- Dimensions: `pool_sizes` (10/20/50), `negative_policies`
+  (`domain_matched` = same-domain negatives ≈ papers' single-domain
+  catalogs; `global_random` = robustness), `rankers` (`scorer` =
+  eval HybridScorer via `scorer.score`; `agent` = LLM ranks pool
+  metadata, JSON-parsed).
+- Metrics: HR/NDCG/Recall@1/3/5 + MRR, overall + per-kind.
+- Artifacts: `pool_eval.jsonl` + `metrics.json["pool_eval"].summary`.
+- **Agent-invariant**: pools depend only on requests+seed+scorer/LLM —
+  identical across campaign cells; enable on ONE cell only.
+- Literature-comparison notes: `domain_matched` replicates MemRec/
+  ItemRAG-style same-domain random negatives; filter to single-target
+  requests for strict 1-positive protocol parity; conditioning is a
+  superset of theirs (user history + request text vs history only).
+
 ### 10.4 Campaign & runs
 - `campaign/` — `CampaignConfig`/`ExperimentConfig`/`ExperimentRun`
   (`_schema.py`), `CampaignRunner.run_campaign` (spawns per-experiment

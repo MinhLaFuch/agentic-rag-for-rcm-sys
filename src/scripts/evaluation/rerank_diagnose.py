@@ -255,7 +255,7 @@ def main() -> None:
                          "listwise_itemmem = listwise + per-candidate itemknn "
                          "neighbor titles (also_bought)")
     ap.add_argument("--output", type=Path,
-                    default=Path("investigations/rerank_diagnose"))
+                    default=Path("experiments/investigations/rerank_diagnose"))
     args = ap.parse_args()
 
     data_paths = resolve_bundle_paths()

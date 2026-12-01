@@ -97,6 +97,7 @@ from package.evaluation.recommender.core.evaluation_protocol import evaluation_p
 from package.evaluation.recommender.analysis.cohort_policy_for_paths import cohort_policy_for_paths
 from package.evaluation.recommender.analysis.build_core_model import build_core_model
 from package.evaluation.protocols import ProtocolContext
+from package.evaluation.pool_eval import run_pool_eval, summarize_pool_rows
 from package.evaluation.protocols.context import POOL_MODES
 
 SUMMARY_COLUMNS = (  # printed per (agent, kind); the full set is in metrics.json
@@ -505,11 +506,13 @@ def run_type1(
 def _resume_agent_config(cfg: dict[str, Any]) -> dict[str, Any]:
     """agent_eval config as hashed into resume_identity.
 
-    ``multi_turn`` and ``campaign_id`` are excluded: neither affects
-    trajectories (campaign_id is provenance — the trajectory_file name
-    already carries it), so toggling them must not invalidate --resume.
+    ``multi_turn``, ``campaign_id``, ``jev`` and ``pool_eval`` are excluded:
+    none affects trajectories (campaign_id is provenance — the trajectory_file
+    name already carries it; jev/pool_eval are post-hoc passes over saved
+    trajectories), so toggling them must not invalidate --resume.
     """
-    return {k: v for k, v in cfg.items() if k not in ("multi_turn", "campaign_id")}
+    return {k: v for k, v in cfg.items()
+            if k not in ("multi_turn", "campaign_id", "jev", "pool_eval")}
 
 
 def run_optional_multi_turn(cfg: dict[str, Any], exp_dir_candidate: Path) -> dict[str, Any] | None:
@@ -1226,6 +1229,46 @@ def main() -> None:
     # jev_info is None and nothing below changes.
     jev_info, jev_rows = run_optional_jev(cfg, trajectories, by_id, corpus, exp_dir_candidate)
 
+    # ---- optional pool-protocol pass (yaml-gated; literature-style pool ranking) ----
+    # Agent-invariant: pools depend only on requests + seed, rankers on the
+    # shared scorer / LLM — identical across campaign cells sharing a scorer.
+    # Writes <exp_dir>/pool_eval.jsonl; disabled -> pool_info is None.
+    pool_cfg = cfg.get("pool_eval") or {}
+    pool_info, pool_rows, pool_summary = None, [], None
+    if pool_cfg.get("enabled"):
+        try:
+            pool_ctx = protocol_ctx
+            if pool_ctx is None:
+                pool_users = {
+                    int(r.user_idx) for r in requests
+                    if getattr(r, "user_idx", None) is not None and getattr(r, "targets", None)
+                }
+                pool_ctx = ProtocolContext(
+                    item2id=item2id,
+                    corpus_db=data_paths.corpus_path,
+                    fit_df=fit_df,
+                    as_of=as_of,
+                    users=pool_users,
+                )
+            ran_ids = {t["request_id"] for t in trajectories}
+            pool_requests = [r for r in requests if r.request_id in ran_ids]
+            pool_info, pool_rows = run_pool_eval(
+                pool_cfg,
+                pool_requests,
+                corpus=corpus,
+                ctx=pool_ctx,
+                scorer=scorer,
+                llm=llm,
+                item2id=item2id,
+                idx2name=idx2name,
+                master_seed=int(seed),
+                max_requests=pool_cfg.get("max_requests"),
+            )
+            pool_summary = summarize_pool_rows(pool_rows)
+        except Exception as exc:  # noqa: BLE001 — auxiliary pass must not sink eval
+            pool_info = {"enabled": True, "status": "error",
+                         "error": f"{type(exc).__name__}: {exc}"}
+
     # ---- diagnostics (always-on; cheap aggregation, no extra LLM calls) ----
     # error_taxonomy reads trajectory steps, so kind is injected from the
     # request lookup on copies — trajectories.jsonl stays unchanged.
@@ -1274,10 +1317,15 @@ def main() -> None:
         }
     if jev_info is not None:
         exp_config["jev"] = jev_info
+    if pool_info is not None:
+        exp_config["pool_eval"] = pool_info
+    metrics_payload: dict[str, Any] = {"k": k, "summary": summary, "diagnostics": diagnostics}
+    if pool_info is not None and pool_summary is not None:
+        metrics_payload["pool_eval"] = {"info": pool_info, "summary": pool_summary}
     exp_dir = save_experiment(
         exp_dir_candidate,
         config=exp_config,
-        metrics={"k": k, "summary": summary, "diagnostics": diagnostics},
+        metrics=metrics_payload,
         seed=seed,
         dataset_info={"tag": data_paths.tag, "splits_dir": str(data_paths.splits_dir), "eval_on": args.eval_on, "num_users": num_users,
                       "num_items": len(item2id), "metadata_coverage": round(coverage, 4), "n_requests": len(requests),
@@ -1300,6 +1348,10 @@ def main() -> None:
     if jev_rows:
         (exp_dir / "jev_eval.jsonl").write_text(
             "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in jev_rows), encoding="utf-8"
+        )
+    if pool_rows:
+        (exp_dir / "pool_eval.jsonl").write_text(
+            "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in pool_rows), encoding="utf-8"
         )
     (exp_dir / "diagnostics.json").write_text(
         json.dumps(diagnostics, ensure_ascii=False, indent=2), encoding="utf-8"
@@ -1328,6 +1380,9 @@ def main() -> None:
         print(f"multi_turn -> {mt_info['output_path']} [{mt_info['status']}]")
     if jev_info is not None:
         print(f"jev -> {jev_info['output_path']} [{jev_info['status']}] n={jev_info['n_cases']}")
+    if pool_info is not None:
+        print(f"pool_eval -> {exp_dir / 'pool_eval.jsonl'} [{pool_info.get('status')}] "
+              f"n={pool_info.get('n_rows', 0)} agent_calls={pool_info.get('n_agent_calls', 0)}")
 
 
 if __name__ == "__main__":

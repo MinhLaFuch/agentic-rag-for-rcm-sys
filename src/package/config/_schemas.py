@@ -157,6 +157,36 @@ class AgentEvalJevConfig(BaseModel):
     )
 
 
+class AgentEvalPoolEvalConfig(BaseModel):
+    """Literature-style pool-protocol ranking eval inside agent_eval.yaml.
+
+    For each target-bearing request, samples pools of targets + negatives
+    (MemRec/ItemRAG/AgentCF++ pool-10 style) and ranks them with the eval
+    scorer and/or the LLM. Artifact: ``pool_eval.jsonl`` + metrics.json
+    ``pool_eval`` summary. Agent-invariant — enable on one run/cell only.
+    """
+
+    model_config = _BASE_CONFIG
+
+    enabled: bool = Field(default=False, description="Run pool-protocol ranking eval")
+    pool_sizes: list[int] = Field(
+        default_factory=lambda: [10, 20, 50],
+        description="Candidate pool sizes (papers use 10/20/50/100)",
+    )
+    negative_policies: list[str] = Field(
+        default_factory=lambda: ["domain_matched", "global_random"],
+        description="Negative sampling scope: domain_matched | global_random",
+    )
+    rankers: list[str] = Field(
+        default_factory=lambda: ["scorer", "agent"],
+        description="Pool rankers: scorer (eval HybridScorer) | agent (LLM)",
+    )
+    max_requests: int | None = Field(
+        default=None, gt=0,
+        description="Cap requests for smoke tests; null = all eligible",
+    )
+
+
 class AgentEvalConfig(BaseModel):
     """Agent evaluation config from configs/agent/agent_eval.yaml."""
 
@@ -241,6 +271,10 @@ class AgentEvalConfig(BaseModel):
     jev: AgentEvalJevConfig = Field(
         default_factory=AgentEvalJevConfig,
         description="Optional Jev LLM-as-judge post-hoc pass over answered trajectories",
+    )
+    pool_eval: AgentEvalPoolEvalConfig = Field(
+        default_factory=AgentEvalPoolEvalConfig,
+        description="Optional literature-style pool-protocol ranking eval (target + sampled negatives)",
     )
 
     @field_validator("agents")

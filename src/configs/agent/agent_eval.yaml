@@ -70,10 +70,26 @@ agent_eval:
   # Jev LLM-as-judge post-hoc pass — runs once per run_agent_eval invocation,
   # after trajectory scoring. Judges every trajectory with answer_status="ok"
   # (claim-level faithfulness + communication vs the recommended items'
-  # metadata). Disabled by default; requires JEV_API_KEY (hoặc
+  # metadata). Enabled by default; requires JEV_API_KEY (hoặc
   # TYPESAFE_API_KEY / OPENROUTER_API_KEY) — thiếu credential -> status
   # "skipped_no_credentials", không crash. Mỗi answer tốn vài judge calls —
   # dùng max_requests để giới hạn chi phí. Artifact: <exp_dir>/jev_eval.jsonl.
   jev:
-    enabled: false
+    enabled: true
     max_requests: null   # cap số answer được judge mỗi run; null = tất cả eligible
+  # Pool-protocol eval (literature-style): per request, sample pools of
+  # targets + negatives and rank them — mirrors MemRec/ItemRAG/AgentCF++
+  # pool-10, DRDT pool-20, RecMind pool-100. TWO rankers:
+  #   scorer = eval HybridScorer/ItemKNN (ranking-function comparison)
+  #   agent  = LLM ranks pool items from metadata (LLM-reranker comparison;
+  #            costs ~1 LLM call per request x policy x size — expensive)
+  # Negative policies: domain_matched (faithful to single-domain papers)
+  # and global_random (robustness control). Agent-invariant: identical
+  # results across campaign cells sharing a scorer — enable on ONE cell.
+  # Artifact: <exp_dir>/pool_eval.jsonl; summary in metrics.json["pool_eval"].
+  pool_eval:
+    enabled: false
+    pool_sizes: [10, 20, 50]
+    negative_policies: ["domain_matched", "global_random"]
+    rankers: ["scorer", "agent"]
+    max_requests: null   # cap requests for smoke tests; null = all eligible
