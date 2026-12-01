@@ -69,7 +69,8 @@ FTS_POPULATE_SQL = """
 INSERT INTO items_fts(rowid, title, store, brand, main_category, categories)
 SELECT i.rowid, i.title, i.store, i.brand, i.main_category,
        COALESCE((SELECT group_concat(c.category, ' ') FROM item_categories c
-                 WHERE c.item_id = i.item_id), '')
+                 WHERE c.item_id = i.item_id), ''),
+       i.features
 FROM items i
 """
 
