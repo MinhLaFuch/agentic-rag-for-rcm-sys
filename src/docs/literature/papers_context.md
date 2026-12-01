@@ -1,6 +1,8 @@
 # Papers Context — index & báo cáo liên quan
 
-Ngày tạo: 2026-11-25. Thư mục này lưu **context/báo cáo tổng hợp về các paper** trong `cloned_repos/papers/` (38 PDF) và mối liên hệ với code repo đã clone trong `cloned_repos/`.
+Ngày tạo: 2026-11-25. Thư mục này lưu **context/báo cáo tổng hợp về các paper** và mối liên hệ với code repo đã clone.
+
+> **Cập nhật 2026-12-01:** toàn bộ third-party reference material (13 repo clones + `papers/` PDF + `DACNTT_2627.xlsx`) đã được chuyển ra ngoài repo, nằm tại `../cloned_repos/` (sibling của `agentic-rag-for-rcm-sys/`). Các đường dẫn `cloned_repos/...` trong các report dưới đây đọc là "thư mục cloned_repos ngoài repo". Reports của chính project nằm ở `src/docs/literature/`.
 
 ## 1. Reports hiện có (đọc trước file này)
 
