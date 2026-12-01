@@ -19,3 +19,16 @@ def format_items(items: list[DemoItem]) -> list[list[str]]:
             item.store or "—",
         ])
     return rows
+
+
+def format_item_images(items: list[DemoItem]) -> list[tuple[str, str | None]]:
+    """Format items thành list (image_url, caption) cho gr.Gallery.
+
+    Items không có image_url bị bỏ qua; caption là tiêu đề item.
+    Thứ tự giữ nguyên thứ tự items đầu vào (gallery chỉ hiển thị phần có ảnh).
+    """
+    gallery = []
+    for item in items:
+        if item.image_url:
+            gallery.append((item.image_url, item.title or item.item_id))
+    return gallery

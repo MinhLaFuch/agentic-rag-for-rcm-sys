@@ -1,0 +1,80 @@
+{
+  "manifest_sha256": "a54174c765189b2eae759c98a5be9d0f3a9b5e510db1b1c22d8dff0d5204cd38",
+  "protocol": "pool10_uniform",
+  "metrics": {
+    "project_ranktool_itemknn": {
+      "denominator": 50,
+      "errors": {},
+      "metrics": {
+        "HR@1": 0.7,
+        "HR@5": 0.88,
+        "NDCG@5": 0.7994435626633044,
+        "NDCG@10": 0.8395732546185247,
+        "MRR": 0.789690476190476
+      }
+    },
+    "itemrag": {
+      "denominator": 50,
+      "errors": {},
+      "metrics": {
+        "HR@1": 0.28,
+        "HR@5": 0.78,
+        "NDCG@5": 0.5377375786346001,
+        "NDCG@10": 0.6097396909633209,
+        "MRR": 0.4878412698412698
+      }
+    },
+    "train_popularity": {
+      "denominator": 50,
+      "errors": {},
+      "metrics": {
+        "HR@1": 0.68,
+        "HR@5": 0.96,
+        "NDCG@5": 0.8327842901458756,
+        "NDCG@10": 0.8454715567258217,
+        "MRR": 0.795079365079365
+      }
+    }
+  },
+  "project_hr_at_1_deltas": {
+    "itemrag": {
+      "delta": 0.42,
+      "paired_bootstrap_95_ci": [
+        0.24,
+        0.58
+      ],
+      "project_only": 24,
+      "other_only": 3
+    },
+    "train_popularity": {
+      "delta": 0.02,
+      "paired_bootstrap_95_ci": [
+        -0.04,
+        0.1
+      ],
+      "project_only": 2,
+      "other_only": 1
+    }
+  },
+  "train_provenance": {
+    "scope": "dataset_bound",
+    "user_mapping_hash": "d38373ff5cac4820a6005d71a244d7c02cf6f13c09e87a344b8785cdefea509c",
+    "item_mapping_hash": "70c8a3c68264b57c54877a39f69a3250d72270dbfac180e1068d0e26bcdd812b",
+    "eval_on": "validation",
+    "fit_splits": [
+      "train_core"
+    ],
+    "tag": "multi_domain_v2_audit_20261030"
+  },
+  "cache_sha256": "f99ec3d9fc921fd2692090dd9ec27bccbbe093e61dafb57b461005742d842f0b",
+  "itemknn_k": 20,
+  "itemrag_models": {
+    "summary_model": "gpt-5.6-luna",
+    "ranking_model": "gpt-5.6-luna"
+  },
+  "history_policy": "manifest Toys train history projected into fitted item index",
+  "tie_break": "original locked pool order",
+  "candidate_slots_in_fit_core": 146,
+  "requests_with_cf_signal": 44,
+  "elapsed_seconds": 21.78806060000352
+}

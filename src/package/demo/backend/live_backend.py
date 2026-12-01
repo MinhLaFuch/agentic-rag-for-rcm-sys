@@ -5,6 +5,7 @@ from __future__ import annotations
 import threading
 import time
 from dataclasses import asdict
+from pathlib import Path
 from typing import Any
 
 import pandas as pd
@@ -22,14 +23,16 @@ from package.data.split import load_splits
 from package.inference import compose_answer, get_inference_limits, MODES, outcome_from_plan_results, outcome_from_type1
 from package.corpus import ItemCorpus
 from package.tools.base import ToolCallLogger
-from package.tools.scoring import BaselineScorer
+from package.tools.scoring import BaselineScorer, HybridScorer
 from package.corpus import build_corpus
 from package.corpus.load_corpus import load_corpus
 from package.data._shared.select_fit_target import select_fit_target
+from package.embeddings.build_runtime_retrieval import build_runtime_retrieval
 from package.recommenders.runtime.item_knn_recommender import ItemKNNRecommender
 from package.recommenders.shared.load_item_knn import load_item_knn
 from package.recommenders.shared.provenance import fit_provenance
 from package.recommenders.shared import item_knn_data_hash
+from package.evaluation.recommender.analysis.build_core_model import build_core_model
 from .._profile_builder import build_profiles
 from ..adapter import adapt_from_inference, adapt_from_plan_executor, adapt_from_plan_executor_error
 from ..samples import IDENTITY_INJECTION_EN, IDENTITY_INJECTION_VI
@@ -61,6 +64,7 @@ class LiveBackend:
         self._type1_agent: Type1Agent | None = None
         self._llm: Any = None
         self._item_id_to_metadata: dict[str, dict[str, Any]] = {}
+        self._item_id_to_image_url: dict[str, str] = {}  # sidecar item_images.parquet (all items, not just first 10k)
         self._user_id_to_internal_id: dict[str, int] = {}
         self._internal_id_to_user_id: dict[int, str] = {}
         self._item_id_to_internal_id: dict[str, int] = {}
@@ -71,6 +75,8 @@ class LiveBackend:
         self._intent_search: Any = None
         self._intent_query: Any = None
         self._knn_provenance = {"status": "not_initialized"}
+        self._scorer_provenance: dict[str, Any] = {"status": "not_initialized"}
+        self._retrieval_provenance: dict[str, Any] = {"status": "not_initialized"}
         self._memory_tool: Any = None  # Store MemoryTool for snapshots
         self._sessions: dict[str, Session] = {}  # session_key -> Session (multi-turn conversations)
 
@@ -142,58 +148,93 @@ class LiveBackend:
             )
             self._item_id_to_metadata = {row["item_id"]: row for row in rows}
 
+        # Load item image URLs from sidecar parquet (covers ALL items; unlike
+        # _item_id_to_metadata which is capped at the first 10k item_ids).
+        self._item_id_to_image_url = self._load_item_images(data_paths)
+
         # Fit ItemKNN
         print("Đang nạp ItemKNN...")
         knn_k = int(baselines_cfg["item_knn"]["k"])
         fit_pairs = fit_df[["user_idx", "item_idx"]]
-        if self._use_prebuilt:
-            item_knn_path = data_paths.item_knn_path(self._eval_on)
-            if not item_knn_path.exists():
-                raise RuntimeError(
-                    f"ItemKNN file not found: {item_knn_path}\n"
-                    f"Run: python scripts/data_pipeline/run_pipeline.py --stages 4\n"
-                    f"Or set use_prebuilt_corpus: false in configs/agent/demo.yaml (slower, for debug or small datasets)"
-                )
-            print(f"Load ItemKNN from {item_knn_path}")
-            try:
-                knn = load_item_knn(item_knn_path, knn_k, fit_pairs, user2id=user2id,
-                                     item2id=item2id, eval_on=self._eval_on, tag=data_paths.tag)
-                self._knn_provenance = {"status": "validated_cache", **knn._provenance}
-                fit_time = getattr(knn, "_fit_time", None)
-                print(f"ItemKNN: loaded from {item_knn_path} (fit took {fit_time:.1f}s when saved)" if fit_time else f"ItemKNN: loaded from {item_knn_path}")
-            except ValueError as exc:
-                print(f"  ItemKNN cache rejected ({exc}); fitting from current fit split and mappings")
-                self._knn_provenance = {"status": "refit_cache_rejected", "reason": str(exc)}
+        core_knn = build_core_model(data_paths, self._eval_on, knn_k, fit_df, user2id, item2id)
+        if core_knn is not None:
+            knn = core_knn
+            self._knn_provenance = {
+                "status": knn._evaluation_artifact_status,
+                **knn._evaluation_fit_provenance,
+            }
+        else:
+            if self._use_prebuilt:
+                item_knn_path = data_paths.item_knn_path(self._eval_on)
+                if not item_knn_path.exists():
+                    raise RuntimeError(
+                        f"ItemKNN file not found: {item_knn_path}\n"
+                        f"Run: python scripts/data_pipeline/run_pipeline.py --stages 4\n"
+                        f"Or set use_prebuilt_corpus: false in configs/agent/demo.yaml (slower, for debug or small datasets)"
+                    )
+                print(f"Load ItemKNN from {item_knn_path}")
+                try:
+                    knn = load_item_knn(item_knn_path, knn_k, fit_pairs, user2id=user2id,
+                                         item2id=item2id, eval_on=self._eval_on, tag=data_paths.tag)
+                    self._knn_provenance = {"status": "validated_cache", **knn._provenance}
+                    fit_time = getattr(knn, "_fit_time", None)
+                    print(f"ItemKNN: loaded from {item_knn_path} (fit took {fit_time:.1f}s when saved)" if fit_time else f"ItemKNN: loaded from {item_knn_path}")
+                except ValueError as exc:
+                    print(f"  ItemKNN cache rejected ({exc}); fitting from current fit split and mappings")
+                    self._knn_provenance = {"status": "refit_cache_rejected", "reason": str(exc)}
+                    t0 = time.perf_counter()
+                    knn = ItemKNNRecommender(knn_k).fit(fit_pairs)
+                    knn._fit_time = time.perf_counter() - t0
+                    print(f"ItemKNN: fitted in {knn._fit_time:.1f}s")
+            else:
+                self._knn_provenance = {"status": "refit_requested"}
+                print("Fit ItemKNN on fit data (use_prebuilt_corpus=false)")
                 t0 = time.perf_counter()
                 knn = ItemKNNRecommender(knn_k).fit(fit_pairs)
                 knn._fit_time = time.perf_counter() - t0
                 print(f"ItemKNN: fitted in {knn._fit_time:.1f}s")
-        else:
-            self._knn_provenance = {"status": "refit_requested"}
-            print("Fit ItemKNN on fit data (use_prebuilt_corpus=false)")
-            t0 = time.perf_counter()
-            knn = ItemKNNRecommender(knn_k).fit(fit_pairs)
-            knn._fit_time = time.perf_counter() - t0
-            print(f"ItemKNN: fitted in {knn._fit_time:.1f}s")
 
         if not hasattr(knn, "_fit_data_hash"):
             knn._fit_data_hash = item_knn_data_hash(fit_pairs)
-        self._knn_provenance.update(
-            fit_provenance(fit_pairs, user2id=user2id, item2id=item2id,
-                           eval_on=self._eval_on, tag=data_paths.tag))
+        if core_knn is None:
+            self._knn_provenance.update(
+                fit_provenance(fit_pairs, user2id=user2id, item2id=item2id,
+                               eval_on=self._eval_on, tag=data_paths.tag))
         self._knn_provenance.update(data_hash=knn._fit_data_hash, neighbors=knn_k)
 
         # Build tools
+        demo_cfg = load_config("agent/demo")["demo"]
+        scorer_mode = str(demo_cfg.get("scorer_mode", "baseline"))
+        scorer_weight = float(demo_cfg.get("scorer_popularity_weight", 4.0))
+        scorer = HybridScorer(knn, popularity_weight=scorer_weight) if scorer_mode == "hybrid" else BaselineScorer(knn)
+        self._scorer_provenance = {
+            "mode": scorer_mode,
+            "name": scorer.name,
+            "popularity_weight": scorer_weight if scorer_mode == "hybrid" else scorer.popularity_weight,
+        }
+
+        retrieval_options, self._retrieval_provenance = build_runtime_retrieval(
+            demo_cfg, load_config("eval/dense_retrieval")["dense_retrieval"],
+            corpus_path=data_paths.corpus_path,
+            default_embeddings=data_paths.corpus_dir / f"item_embeddings_{data_paths.tag}.npz",
+        )
+        vi_mode = retrieval_options.pop("vi_translate_mode", "dict")
+        if vi_mode == "llm":
+            try:
+                retrieval_options["vi_query_llm"] = build_llm_provider(load_config("agent/llm"))
+            except Exception as exc:  # noqa: BLE001 — demo must not die on translator setup
+                print(f"[vi_translate] mode=llm unavailable ({type(exc).__name__}: {exc}) — dict fallback")
+        print(f"[runtime scorer] active={self._scorer_provenance['name']} (mode={scorer_mode})")
+
         logger = ToolCallLogger()
         tools = build_tools(
-            knn, BaselineScorer(knn), user2id, item2id, fit_df, corpus, logger=logger, as_of_timestamp=None
+            knn, scorer, user2id, item2id, fit_df, corpus, logger=logger, as_of_timestamp=None,
+            **retrieval_options,
         )
 
-        # Store MemoryTool for snapshots
-        tools_memory = build_tools(
-            knn, BaselineScorer(knn), user2id, item2id, fit_df, corpus, logger=logger, as_of_timestamp=None
-        )
-        self._memory_tool = tools_memory.memory if hasattr(tools_memory, "memory") else None
+        # Reuse the same MemoryTool instance for snapshots (it is stateless,
+        # but a single instance keeps logger/provenance consistent).
+        self._memory_tool = tools.memory if hasattr(tools, "memory") else None
 
         self._planner_tools = tools
         self._intent_search = tools.search
@@ -212,6 +253,27 @@ class LiveBackend:
         self._initialized = True
         elapsed = time.time() - start_time
         print(f"Khởi động hoàn tất ({elapsed:.1f}s)")
+
+    @staticmethod
+    def _load_item_images(data_paths: Any) -> dict[str, str]:
+        """Load item_id -> image_url from the item_images.parquet sidecar.
+
+        The parquet sits next to the corpus sqlite (same layout as
+        item_availability.parquet). Missing file or read errors degrade to an
+        empty dict — images are cosmetic and must not break the demo.
+        """
+        path = data_paths.corpus_path.parent / "item_images.parquet"
+        if not path.exists():
+            print(f"Item images: sidecar not found at {path} (run scripts/data_pipeline/build_item_images.py)")
+            return {}
+        try:
+            df = pd.read_parquet(path, columns=["item_id", "image_url"])
+        except Exception as exc:  # noqa: BLE001
+            print(f"Item images: failed to read {path}: {type(exc).__name__}: {exc}")
+            return {}
+        mapping = dict(zip(df["item_id"], df["image_url"]))
+        print(f"Item images: loaded {len(mapping):,} urls from {path}")
+        return mapping
 
     def _ensure_planner(self) -> None:
         """Dựng LLM provider + planner executors lười (chỉ khi cần planner hoặc type1+llm)."""
@@ -323,10 +385,12 @@ class LiveBackend:
         session = self._session_for(request)
         executor.session = session
 
-        # Memory snapshots (before and after)
-        memory_before = take_memory_snapshot(self._memory_tool, user_id) if request.use_memory else None
-
+        # Memory snapshots (before and after). Snapshot nằm trong try để mọi
+        # lỗi giữa chừng vẫn đi qua finally reset executor.session/reflect_rounds.
+        memory_before = None
         try:
+            if request.use_memory:
+                memory_before = take_memory_snapshot(self._memory_tool, user_id)
             results = executor.run(effective_text)
             plan_error = None
         except (ValueError, LLMProviderError) as exc:
@@ -382,20 +446,31 @@ class LiveBackend:
                 memory=memory_view,
             )
 
-        result = adapt_from_inference(answer, request=request, item_id_to_metadata=self._item_id_to_metadata, trace=trace)
+        result = adapt_from_inference(
+            answer, request=request, item_id_to_metadata=self._item_id_to_metadata,
+            trace=trace, item_id_to_image_url=self._item_id_to_image_url,
+        )
         result.memory = memory_view
         result.session_turns = len(session.turns) if session is not None else None
         return result
 
     def _session_for(self, request: DemoRequest) -> Session | None:
-        """Session của conversation theo session_key; None = single-turn."""
+        """Session của conversation theo session_key; None = single-turn.
+
+        LRU: key được dùng lại được đưa về cuối dict; khi vượt max_sessions
+        (demo.yaml) thì evict key cũ nhất — trước đây _sessions phình vô hạn
+        theo số "New conversation".
+        """
         key = getattr(request, "session_key", None)
         if not key:
             return None
-        session = self._sessions.get(key)
+        session = self._sessions.pop(key, None)
         if session is None:
             session = Session(**asdict(get_session_limits()))
-            self._sessions[key] = session
+            max_sessions = get_demo_limits().max_sessions
+            while len(self._sessions) >= max_sessions:
+                self._sessions.pop(next(iter(self._sessions)))
+        self._sessions[key] = session
         return session
 
     def _build_memory_view(
@@ -549,7 +624,10 @@ class LiveBackend:
                 error=f"{type(exc).__name__}: {str(exc)[:200]}",
             )
 
-        return adapt_from_inference(answer, request=request, item_id_to_metadata=self._item_id_to_metadata, trace=None)
+        return adapt_from_inference(
+            answer, request=request, item_id_to_metadata=self._item_id_to_metadata,
+            trace=None, item_id_to_image_url=self._item_id_to_image_url,
+        )
 
     def _respond_intent(self, request: DemoRequest, history: pd.DataFrame) -> DemoResult:
         """Intent search tường minh (keyword + filters), không LLM, không CF rerank."""
@@ -575,6 +653,7 @@ class LiveBackend:
                 item_id=r["item_id"], domain=r.get("domain", ""), title=r.get("title") or "",
                 store=r.get("store"), price=r.get("price"), average_rating=r.get("average_rating"),
                 rating_number=r.get("rating_number"), main_category=r.get("main_category"),
+                image_url=self._item_id_to_image_url.get(r["item_id"]),
             )
             for r in out["items"]
         ]

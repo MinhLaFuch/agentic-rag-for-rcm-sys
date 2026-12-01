@@ -15,6 +15,7 @@ def adapt_from_inference(
     request: DemoRequest,
     item_id_to_metadata: dict[str, dict[str, Any]],
     trace: DemoTrace | None = None,
+    item_id_to_image_url: dict[str, str] | None = None,
 ) -> DemoResult:
     """Adapter từ Inference.Answer sang DemoResult.
 
@@ -23,6 +24,7 @@ def adapt_from_inference(
         request: DemoRequest gốc
         item_id_to_metadata: Mapping từ item_id sang metadata (để bổ sung nếu thiếu)
         trace: DemoTrace từ planner/type1 (có thể None cho type1), sẽ được cập nhật với thông tin inference
+        item_id_to_image_url: Mapping item_id -> image URL (sidecar parquet; optional)
 
     Returns:
         DemoResult cho UI
@@ -48,6 +50,7 @@ def adapt_from_inference(
                 average_rating=meta.get("average_rating"),
                 rating_number=meta.get("rating_number"),
                 main_category=meta.get("main_category"),
+                image_url=meta.get("image_url") or (item_id_to_image_url or {}).get(item_id),
             )
         )
 

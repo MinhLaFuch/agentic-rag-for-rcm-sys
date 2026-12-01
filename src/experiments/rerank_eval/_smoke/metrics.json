@@ -1,0 +1,261 @@
+{
+  "meta": {
+    "as_of": 1617737606549,
+    "eval_on": "validation",
+    "seeds": [
+      0
+    ],
+    "ks": [
+      1,
+      3,
+      5,
+      10,
+      20
+    ],
+    "specs": [
+      "pool10_uniform"
+    ],
+    "n_requests": 4,
+    "n_targets": 8,
+    "universe_size": 2003873,
+    "fit_rows": 48766894,
+    "history_excluded": true,
+    "std_semantics": "std across seeds (per-seed request-level mean)",
+    "seed_note": "pool composition depends on seed; LLM arm only compared within seeds [0,1]",
+    "candidate_cap": 100,
+    "features_chars": 200,
+    "user_history_items": 10,
+    "llm_cost": {
+      "llm_calls": 4,
+      "llm_failures": 0,
+      "failure_rate": 0.0,
+      "llm_error_kinds": {},
+      "prompt_tokens": 5033,
+      "completion_tokens": 2180,
+      "total_tokens": 7213,
+      "tokens_per_call": 1803.25,
+      "rerank_seconds_total": 12.9,
+      "format_usage": {
+        "json_schema": 4
+      },
+      "reranker_stats": {
+        "calls": 4,
+        "requests": 4,
+        "parse_failures": 0,
+        "schema_attempts": 4,
+        "json_object_attempts": 0,
+        "text_attempts": 0
+      },
+      "model": "gemini-2.5-flash-lite"
+    },
+    "item_text_columns": "schema-tolerant: title/store/price/ratings/main_category always; brand/features/release_date/description when present (v3)",
+    "candidate_order": "sorted by (-itemknn prior_score, item_id) before the LLM call; unscored candidates keep that order at the tail",
+    "failure_policy": "failed LLM call -> itemknn ordering for that pool (counted in llm_failures)",
+    "requests_file": "experiments\\agent_eval\\campaigns\\campaign_005\\exp_5_agents_planner_inference_mode_template_reflect_rounds_0_multi_turn_True\\run_1\\requests.jsonl",
+    "requests_sha256": "b6d81868c9c26e446792485143f6986aa19193b37f1b03c12af4b24c6cd664d7"
+  },
+  "protocols": {
+    "pool10_uniform": {
+      "llm_rerank": {
+        "HR@1": {
+          "mean": 0.25,
+          "std": 0.0
+        },
+        "Recall@1": {
+          "mean": 0.08333333333333333,
+          "std": 0.0
+        },
+        "NDCG@1": {
+          "mean": 0.25,
+          "std": 0.0
+        },
+        "HR@3": {
+          "mean": 0.75,
+          "std": 0.0
+        },
+        "Recall@3": {
+          "mean": 0.5833333333333333,
+          "std": 0.0
+        },
+        "NDCG@3": {
+          "mean": 0.4663922791457089,
+          "std": 0.0
+        },
+        "HR@5": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "Recall@5": {
+          "mean": 0.9166666666666666,
+          "std": 0.0
+        },
+        "NDCG@5": {
+          "mean": 0.6136323175794811,
+          "std": 0.0
+        },
+        "HR@10": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "Recall@10": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "NDCG@10": {
+          "mean": 0.6554224313210317,
+          "std": 0.0
+        }
+      },
+      "itemknn": {
+        "HR@1": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "Recall@1": {
+          "mean": 0.6666666666666666,
+          "std": 0.0
+        },
+        "NDCG@1": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "HR@3": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "Recall@3": {
+          "mean": 0.75,
+          "std": 0.0
+        },
+        "NDCG@3": {
+          "mean": 0.8086598407528445,
+          "std": 0.0
+        },
+        "HR@5": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "Recall@5": {
+          "mean": 0.9166666666666666,
+          "std": 0.0
+        },
+        "NDCG@5": {
+          "mean": 0.9097135140031183,
+          "std": 0.0
+        },
+        "HR@10": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "Recall@10": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "NDCG@10": {
+          "mean": 0.9467237528738515,
+          "std": 0.0
+        }
+      },
+      "popularity": {
+        "HR@1": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "Recall@1": {
+          "mean": 0.6666666666666666,
+          "std": 0.0
+        },
+        "NDCG@1": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "HR@3": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "Recall@3": {
+          "mean": 0.8333333333333333,
+          "std": 0.0
+        },
+        "NDCG@3": {
+          "mean": 0.8826803184943108,
+          "std": 0.0
+        },
+        "HR@5": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "Recall@5": {
+          "mean": 0.8333333333333333,
+          "std": 0.0
+        },
+        "NDCG@5": {
+          "mean": 0.8826803184943108,
+          "std": 0.0
+        },
+        "HR@10": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "Recall@10": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "NDCG@10": {
+          "mean": 0.9505063052105347,
+          "std": 0.0
+        }
+      },
+      "same_category": {
+        "HR@1": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "Recall@1": {
+          "mean": 0.6666666666666666,
+          "std": 0.0
+        },
+        "NDCG@1": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "HR@3": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "Recall@3": {
+          "mean": 0.8333333333333333,
+          "std": 0.0
+        },
+        "NDCG@3": {
+          "mean": 0.8826803184943108,
+          "std": 0.0
+        },
+        "HR@5": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "Recall@5": {
+          "mean": 0.8333333333333333,
+          "std": 0.0
+        },
+        "NDCG@5": {
+          "mean": 0.8826803184943108,
+          "std": 0.0
+        },
+        "HR@10": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "Recall@10": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "NDCG@10": {
+          "mean": 0.9505063052105347,
+          "std": 0.0
+        }
+      }
+    }
+  }
+}

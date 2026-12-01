@@ -18,6 +18,8 @@ import difflib
 import sqlite3
 import time
 import warnings
+from contextlib import contextmanager
+from contextvars import ContextVar
 from collections.abc import Iterable
 from functools import lru_cache
 from pathlib import Path
@@ -49,6 +51,21 @@ def _get_corpus_limits() -> tuple[int, float]:
     cfg = load_config("agent/tools")["tools"]
     return int(cfg["max_query_rows"]), float(cfg["sql_time_budget_seconds"])
 
+
+
+_offline_select_seconds = ContextVar('offline_select_seconds', default=None)
+
+
+@contextmanager
+def offline_select_budget(seconds):
+    """Scoped, finite SELECT deadline for trusted offline evaluation."""
+    if type(seconds) not in (float, int) or not 0 < seconds <= 300:
+        raise ValueError('Offline SQL budget must be in (0, 300] seconds')
+    token = _offline_select_seconds.set(seconds)
+    try:
+        yield
+    finally:
+        _offline_select_seconds.reset(token)
 
 
 class ItemCorpus:
@@ -127,15 +144,9 @@ class ItemCorpus:
         if df["item_id"].duplicated().any():
             raise ValueError("duplicate item_id in metadata; de-duplicate before building the corpus")
 
-        for col in ITEM_COLUMNS:
-            if col not in df.columns:
-                df[col] = None
-        df["first_seen_ts"] = pd.to_numeric(df["first_seen_ts"], errors="coerce")
-        df["price"] = pd.to_numeric(
-            df["price"].astype("string").str.replace(r"[$,]", "", regex=True), errors="coerce"
-        )  # "19.99" -> 19.99 ; null / ranges -> NaN -> NULL
-        df["average_rating"] = numeric_column(df["average_rating"], "average_rating")
-        df["rating_number"] = numeric_column(df["rating_number"], "rating_number")
+        from ._helper import prepare_item_columns
+
+        df = prepare_item_columns(df)
 
         conn = sqlite3.connect(":memory:")
         conn.execute(ITEMS_TABLE_SCHEMA)
@@ -181,7 +192,8 @@ class ItemCorpus:
         if not sql.lower().startswith(("select", "with")):
             raise ToolInputError("only SELECT statements are allowed")
 
-        deadline = time.monotonic() + _get_corpus_limits()[1]
+        seconds = _offline_select_seconds.get() or _get_corpus_limits()[1]
+        deadline = time.monotonic() + seconds
         self._conn.set_progress_handler(lambda: 1 if time.monotonic() > deadline else 0, 10_000)
         try:
             # Add newline before closing paren to handle trailing -- comments

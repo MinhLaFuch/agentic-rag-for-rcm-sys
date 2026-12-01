@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sqlite3
 import time
+from typing import Literal, overload
 
 import pandas as pd
 
@@ -12,7 +13,7 @@ from package.data.loader import load_item_metadata
 
 from .item_corpus import ItemCorpus
 from package.data._schema import ITEM_COLUMNS
-from ._helper import normalize_categories, numeric_column
+from ._helper import normalize_categories, prepare_item_columns
 from ._sql import (
     CATEGORIES_INDEXES,
     CATEGORIES_TABLE_SCHEMA,
@@ -21,6 +22,39 @@ from ._sql import (
     ITEMS_INDEXES,
     ITEMS_TABLE_SCHEMA,
 )
+
+
+@overload
+def build_corpus(
+    meta_files: list[tuple[str, str]],
+    item2id: dict[str, int],
+    min_coverage: float,
+    timing: Literal[True],
+    first_seen_ts: dict[str, int] | None = None,
+    min_coverage_by_domain: dict[str, float] | None = None,
+) -> tuple[ItemCorpus, pd.DataFrame, float, dict[str, float]]: ...
+
+
+@overload
+def build_corpus(
+    meta_files: list[tuple[str, str]],
+    item2id: dict[str, int],
+    min_coverage: float,
+    timing: Literal[False] = False,
+    first_seen_ts: dict[str, int] | None = None,
+    min_coverage_by_domain: dict[str, float] | None = None,
+) -> tuple[ItemCorpus, pd.DataFrame, float]: ...
+
+
+@overload
+def build_corpus(
+    meta_files: list[tuple[str, str]],
+    item2id: dict[str, int],
+    min_coverage: float,
+    timing: bool = False,
+    first_seen_ts: dict[str, int] | None = None,
+    min_coverage_by_domain: dict[str, float] | None = None,
+) -> tuple[ItemCorpus, pd.DataFrame, float] | tuple[ItemCorpus, pd.DataFrame, float, dict[str, float]]: ...
 
 
 def build_corpus(
@@ -54,23 +88,23 @@ def build_corpus(
         before_counts = meta.groupby("domain").size().to_dict()
         fields = [field for field in meta.columns if field not in {"parent_asin", "domain"}]
 
-        def completeness(row: pd.Series) -> int:
-            score = 0
-            for field in fields:
-                value = row[field]
-                if value is None or (isinstance(value, str) and not value.strip()):
-                    continue
-                try:
-                    if pd.isna(value):
-                        continue
-                except (TypeError, ValueError):
-                    pass
-                if isinstance(value, (list, tuple, dict, set)) and not value:
-                    continue
-                score += 1
-            return score
+        def _field_present(value: object) -> int:
+            if value is None:
+                return 0
+            if isinstance(value, str):
+                return 1 if value.strip() else 0
+            if isinstance(value, (list, tuple, dict, set)):
+                return 1 if value else 0
+            try:
+                return 0 if pd.isna(value) else 1
+            except (TypeError, ValueError):
+                return 1
 
-        meta["_completeness"] = meta.apply(completeness, axis=1)
+        scores = [0] * len(meta)
+        for field in fields:
+            for idx, value in enumerate(meta[field].tolist()):
+                scores[idx] += _field_present(value)
+        meta["_completeness"] = scores
         meta = meta.sort_values("_completeness", ascending=False, kind="stable")
         meta = meta.drop_duplicates(["domain", "parent_asin"], keep="first")
         meta = meta.drop(columns="_completeness").reset_index(drop=True)
@@ -100,15 +134,7 @@ def build_corpus(
     if first_seen_ts is not None:
         df["first_seen_ts"] = df["item_id"].map(first_seen_ts)
 
-    for col in ITEM_COLUMNS:
-        if col not in df.columns:
-            df[col] = None
-    df["first_seen_ts"] = pd.to_numeric(df["first_seen_ts"], errors="coerce")
-    df["price"] = pd.to_numeric(
-        df["price"].astype("string").str.replace(r"[$,]", "", regex=True), errors="coerce"
-    )
-    df["average_rating"] = numeric_column(df["average_rating"], "average_rating")
-    df["rating_number"] = numeric_column(df["rating_number"], "rating_number")
+    df = prepare_item_columns(df)
 
     conn = sqlite3.connect(":memory:")
     conn.execute(ITEMS_TABLE_SCHEMA)

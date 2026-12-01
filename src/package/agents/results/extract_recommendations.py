@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 # Preference order: a ranked list beats raw retrieval order, which beats LookupTool (SQL IN order, not rank order).
-_GROUPS = (("RankTool",), ("SearchTool", "FilterTool", "SimilarTool"), ("LookupTool",))
+_GROUPS = (("RankTool",), ("SearchTool", "FilterTool", "SimilarTool", "SoftFilterTool"), ("LookupTool",))
 _ROWS_KEY = {"RankTool": "ranked", "LookupTool": "items"}  # every other tool returns `candidates`
 
 

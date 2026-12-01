@@ -20,12 +20,13 @@ from package.api import build_llm_provider
 from package.api import LLMProviderError
 from package.corpus import ItemCorpus
 from package.recommenders import ItemKNNRecommender
+from package.tools import BaselineScorer
 
 PRINT_DATA_CHARS = 300  # cắt data từng step khi in để log gọn
 
 REQUESTS = [  # user_id / item_id phải có trong fixture bên dưới
-    "Tôi là user u2, vừa mua Video_Games::vg_a. Gợi ý cho tôi vài sản phẩm tương tự.",
-    "Tôi là user u2. Tóm tắt thói quen mua hàng của tôi, rồi tìm cho tôi phụ kiện game giá dưới 20 đô.",
+    "Tôi là khách hàng u2, vừa mua Video_Games::vg_a. Gợi ý cho tôi vài sản phẩm tương tự.",
+    "Tôi là khách hàng u2. Tóm tắt thói quen mua hàng của tôi, rồi tìm cho tôi phụ kiện game giá dưới 20 đô.",
     "Gợi ý cho tôi sản phẩm hay.",  # cố tình thiếu thông tin: mong plan rỗng hoặc lỗi rõ ràng, không bịa id
 ]
 

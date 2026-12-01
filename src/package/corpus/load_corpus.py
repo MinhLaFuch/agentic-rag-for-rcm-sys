@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sqlite3
 import time
 from pathlib import Path
@@ -138,19 +139,24 @@ def load_corpus(
     if version == 2 and file_hash(path) != metadata.get("artifact_sha256"):
         raise ValueError("Corpus artifact checksum mismatch")
 
-    # Load corpus using SQLite backup into memory
-    # Step (g): backup
+    # Load corpus. Default: SQLite backup into memory (fast queries, ~4.5GB RAM).
+    # CORPUS_IN_MEMORY=0 opens the artifact read-only in place instead — same
+    # query_only/authorizer protections, zero copy, for RAM-constrained hosts.
     t_backup = time.perf_counter()
-    mem_conn = sqlite3.connect(":memory:", check_same_thread=False)
-    file_conn = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
-    try:
-        file_conn.backup(mem_conn)
-        mem_conn.commit()
-    finally:
-        file_conn.close()
+    in_memory = os.environ.get("CORPUS_IN_MEMORY", "1") != "0"
+    if in_memory:
+        mem_conn = sqlite3.connect(":memory:", check_same_thread=False)
+        file_conn = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
+        try:
+            file_conn.backup(mem_conn)
+            mem_conn.commit()
+        finally:
+            file_conn.close()
+    else:
+        mem_conn = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, check_same_thread=False)
 
     backup_time = time.perf_counter() - t_backup
-    print(f"  Corpus backup: {backup_time:.2f}s")
+    print(f"  Corpus backup: {backup_time:.2f}s" + ("" if in_memory else " (skipped: file-backed)"))
 
     # Validate table/index/FTS existence
     required_tables = ["items", "item_categories", "items_fts"]

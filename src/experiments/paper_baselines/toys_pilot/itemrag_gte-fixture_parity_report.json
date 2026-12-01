@@ -1,0 +1,8 @@
+{
+  "upstream": "45f41b15e39899e7e922339ec1423cfab4bdaf92",
+  "embedding_sha256": "a2d548b80be1ed77f8a17084d1db4aebacd7654cf0e4ffa6e4a913a8f14f54ca",
+  "count": 256,
+  "ordered_identical_rows": 256,
+  "mean_overlap_at_5": 1.0,
+  "max_absolute_score_delta": 0.0
+}

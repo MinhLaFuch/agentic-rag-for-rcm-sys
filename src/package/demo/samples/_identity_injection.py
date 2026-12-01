@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 # Câu để inject user_id vào request text (khi profile có user_id và chưa có trong text)
-IDENTITY_INJECTION_VI = "Tôi là user {user_id}."
-IDENTITY_INJECTION_EN = "I am user {user_id}."
+IDENTITY_INJECTION_VI = "Tôi là khách hàng {user_id}."
+IDENTITY_INJECTION_EN = "I am customer {user_id}."
 
 
 def identity_injection_vi(user_id: str) -> str:

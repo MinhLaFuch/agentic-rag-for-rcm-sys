@@ -37,6 +37,8 @@ outputs:
   baselines: "baselines"                                # run_baselines.py / tune_baselines.py → exp_NNN/
   agent_eval: "agent_eval"                              # run_agent_eval.py → exp_NNN/
   candidate_recall: "candidate_recall"                  # candidate_recall.py → exp_NNN/
+  protocol_eval: "protocol_eval"                        # protocol_eval.py → exp_NNN/ (hard/soft pool metrics)
+  rerank_eval: "rerank_eval"                            # rerank_pool_eval.py → exp_NNN/ (LLM rerank on sampled pools)
   ranking_eval: "ranking_eval"                          # ranking_eval.py → exp_NNN/ + _checkpoints/
   ranking_diagnostics: "ranking_diagnostics"            # analyze_ranking_bottlenecks.py → exp_NNN/
   ablation: "agent_eval/ablation"                       # compare_experiments.py → <contrast>/{report.md,comparison.*,disagreements.jsonl}

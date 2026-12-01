@@ -19,13 +19,30 @@ agent_eval:
   min_metadata_coverage_by_domain: {}
   trajectory_error_chars: 300     # lỗi của step / plan bị cắt còn chừng này ký tự trong file trajectory (cùng mức inference.reason_chars)
   max_consecutive_llm_errors: 5   # lỗi provider (timeout/auth...) liên tiếp từng này lần thì dừng cả lần chạy
-  trajectory_file: "agent_eval_trajectories.jsonl"  # ghi dần trong log_dir để --resume được; cuối lần chạy copy vào exp_NNN/ (experiments/agent_eval/, xem outputs: trong path/data_paths.yaml)
+  trajectory_file: "agent_eval_trajectories.jsonl"  # ghi dần để --resume được; experiment_dir set (campaign) -> trong run dir, không thì log_dir; cuối lần chạy copy vào exp dir thành trajectories.jsonl
   request_scope: "realistic"     # realistic | oracle | all — realistic loại request dùng target metadata; oracle chỉ chạy các request đó; all gộp cả hai
+  descriptive_queries_path: null # JSONL {"item_idx": int, "query": str} — khi set, build_requests thêm kind "descriptive" (ORACLE) cho từng entry; null = tắt
+  requests_file: null            # JSONL of AgentRequest dicts — override toàn bộ request set (bỏ qua build_requests); null = build_requests bình thường
+  request_kinds: null            # allowlist kind (vd [descriptive, cold_text, exclusion]) — fast iteration tier; null = tất cả kinds
   enable_session: false          # true = tạo Session mới cho mỗi request (nền tảng multi-turn; hiện eval vẫn single-turn)
-  metadata_policy: "historical_static_catalog"  # historical_static_catalog | snapshot — default mask aggregate price/rating không có version; snapshot là so sánh non-causal
+  metadata_policy: "historical_static_catalog"  # historical_static_catalog | price_visible | snapshot — default mask aggregate price/rating không có version; price_visible chỉ mở price (merchant metadata, drift nhỏ); snapshot là so sánh non-causal
   use_prebuilt_corpus: true      # false = build corpus trong RAM thay vì đọc corpus prebuilt (debug/tag nhỏ)
   allow_missing_corpus_sources: false  # true = chấp nhận corpus prebuilt khi thiếu file meta thô (schema + item mapping vẫn được kiểm)
   campaign_id: null         # campaign runner điền vào qua CONFIG_OVERLAY_PATH khi chạy trong campaign (traceability exp -> campaign); null khi chạy riêng
+  exclude_tools: []         # ablation: tên class tool bị loại khỏi planner/planner_memory (vd [RankTool]); [] = full toolset
+  distill_spec: true        # true = pre-planner query distillation (1 extractor LLM call/request, spec JSON inject vào system prompt); A/B flag — default ON since exp_4 met all §6.2 flip criteria (unanswerable 1.00, cold_text 0.95, no kind regression >10pp)
+  spec_category_repair: true   # true = pass 2 LLM call sửa category label không tồn tại trong catalog (kể cả label tiếng Việt) về label thật; chỉ chạy khi distill_spec=true và có category_unverified; A/B flag — default ON since spec_repair A/B (descriptive task_success 0.480→0.587, spec_unverified 107→2, clarify 9.7%→3.1%, no kind regression)
+  availability_dates: true  # true = nạp item_availability.parquet (Date First Available, causal) làm nguồn visibility bổ sung cho first_seen_ts; A/B flag — default ON since exp_3 (gains replicate; exclusion delta proven planner-sampling confound)
+  user_history_context: false  # true = inject N item title mua gần nhất (fit split, causal) vào planner system prompt làm personalization context; A/B flag — default OFF cho tới khi eval arm validate; chỉ inject cho kind personalized/similar (exp_3: inject mọi kind làm descriptive tụt ~0.13)
+  user_history_max_items: 10   # số item history gần nhất đưa vào context khi user_history_context bật
+  protocol_metrics: [category_history_coarse, category_query_implied]  # soft metric modes: category_coarse | category_fine_min100 | category_history_coarse | category_query_implied
+                               # mỗi mode thêm cột <mode>_recall@k / <mode>_hit_rate@k / <mode>_targets_in_pool —
+                               # chấm top-k trong pool category-constrained; recall@k/hit_rate@k gốc vẫn là
+                               # HARD metric (full visible catalog). [] = tắt (không overhead).
+                               # Default = 2 non-oracle modes (§6.7): history-coarse + query-implied
+                               # (request/trajectory categories ∪ history main cat) — full-catalog
+                               # columns vẫn là anchor; oracle modes (category_coarse/fine_min100)
+                               # chỉ bật qua overlay cho diagnostic.
   experiment_dir: null      # null = tự cấp exp_NNN/ dưới outputs.agent_eval; campaign overlay set đường tuyệt đối
                             # tới campaigns/<id>/<exp>/run_N/ để config.yaml/metrics.json nằm chung run dir
   item_knn_reuse_cache: false  # true = load ItemKNN từ cache đã validate (data_hash + provenance + checksum)
@@ -35,7 +52,7 @@ agent_eval:
   # Multi-turn conversation evaluation — runs once per run_agent_eval invocation,
   # after the main eval. Disabled by default. Per-experiment opt-in via campaign
   # agent_config.multi_turn (bool or dict); campaign policy never/once/all caps
-  # how many runs execute it (see configs/evaluation/campaign.yaml).
+  # how many runs execute it (see configs/eval/campaign.yaml).
   multi_turn:
     enabled: false
     dataset: "package/evaluation/multi_turn/conversations.jsonl"  # src/-relative
@@ -50,3 +67,29 @@ agent_eval:
                        # timeout_seconds (whole step).
     timeout_seconds: 1800  # wall-clock cap for the ENTIRE multi-turn subprocess; timeout -> status "timeout".
                            # Per-turn limits belong under limits.* (Phase C), not here.
+  # Jev LLM-as-judge post-hoc pass — runs once per run_agent_eval invocation,
+  # after trajectory scoring. Judges every trajectory with answer_status="ok"
+  # (claim-level faithfulness + communication vs the recommended items'
+  # metadata). Enabled by default; requires JEV_API_KEY (hoặc
+  # TYPESAFE_API_KEY / OPENROUTER_API_KEY) — thiếu credential -> status
+  # "skipped_no_credentials", không crash. Mỗi answer tốn vài judge calls —
+  # dùng max_requests để giới hạn chi phí. Artifact: <exp_dir>/jev_eval.jsonl.
+  jev:
+    enabled: true
+    max_requests: null   # cap số answer được judge mỗi run; null = tất cả eligible
+  # Pool-protocol eval (literature-style): per request, sample pools of
+  # targets + negatives and rank them — mirrors MemRec/ItemRAG/AgentCF++
+  # pool-10, DRDT pool-20, RecMind pool-100. TWO rankers:
+  #   scorer = eval HybridScorer/ItemKNN (ranking-function comparison)
+  #   agent  = LLM ranks pool items from metadata (LLM-reranker comparison;
+  #            costs ~1 LLM call per request x policy x size — expensive)
+  # Negative policies: domain_matched (faithful to single-domain papers)
+  # and global_random (robustness control). Agent-invariant: identical
+  # results across campaign cells sharing a scorer — enable on ONE cell.
+  # Artifact: <exp_dir>/pool_eval.jsonl; summary in metrics.json["pool_eval"].
+  pool_eval:
+    enabled: false
+    pool_sizes: [10, 20, 50]
+    negative_policies: ["domain_matched", "global_random"]
+    rankers: ["scorer", "agent"]
+    max_requests: null   # cap requests for smoke tests; null = all eligible

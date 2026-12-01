@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 
 # Allowed values duplicated here (not imported) to keep package.config a leaf layer.
 AGENT_NAMES = ("baseline", "type1", "planner", "planner_memory")
-METADATA_POLICIES = ("historical_static_catalog", "snapshot", "no_filter")
+METADATA_POLICIES = ("historical_static_catalog", "price_visible", "snapshot", "no_filter")
 QUERY_NORMALIZATIONS = ("raw", "ascii_fold")
 QUERY_MODES = ("history", "category_oracle")
 SPLIT_NAMES = ("validation", "test")
@@ -20,6 +20,48 @@ TOOL_VALIDATION_MODELS = ("knn", "popularity")
 REQUEST_SCOPES = ("realistic", "oracle", "all")
 
 _BASE_CONFIG = {"extra": "forbid"}
+
+
+class RerankStageConfig(BaseModel):
+    """LLM rerank stage block inside agent.yaml (package.agents.rerank).
+
+    When enabled and the request kind is in ``kinds``, the agent reranks the
+    retrieved candidate set with one extra LLM call after tool execution and
+    before answer composition. ``model=None`` reuses the planner's provider;
+    a model name builds a dedicated provider from agent/llm.yaml settings.
+    """
+
+    model_config = _BASE_CONFIG
+
+    enabled: bool = Field(default=False, description="Run the LLM rerank stage")
+    kinds: list[str] = Field(
+        default_factory=lambda: ["descriptive", "personalized", "similar"],
+        description="Request kinds eligible for reranking",
+    )
+    candidate_cap: int = Field(default=50, gt=0, description="Max candidates scored per request")
+    model: str | None = Field(default=None, description="Model override; null reuses agent/llm.yaml model")
+    features_chars: int = Field(default=200, gt=0, description="Max chars of item features/description in the prompt")
+    max_tokens: int = Field(default=4000, gt=0, description="Token budget for the rerank completion")
+    temperature: float = Field(default=0.0, ge=0.0, le=2.0, description="Rerank sampling temperature")
+
+
+class SoftFilterConfig(BaseModel):
+    """Soft-constraint retrieval block inside agent.yaml.
+
+    ``enabled`` adds SoftFilterTool (package.tools.retrieval.soft_filter_tool)
+    to the planner toolkit: soft/preference constraints are scored per
+    candidate instead of hard-excluding, so retrieval rarely returns empty.
+    ``relax_on_empty`` makes FilterTool drop its lowest-priority constraint
+    once and retry when a filter set matches 0 items. Both default OFF.
+    """
+
+    model_config = _BASE_CONFIG
+
+    enabled: bool = Field(default=False, description="Expose SoftFilterTool to the planner")
+    relax_on_empty: bool = Field(
+        default=False,
+        description="FilterTool auto-relaxes the lowest-priority constraint once on an empty result",
+    )
 
 
 class AgentConfig(BaseModel):
@@ -34,6 +76,14 @@ class AgentConfig(BaseModel):
     max_tokens: int = Field(gt=0, description="Max tokens per LLM call")
     temperature: float = Field(ge=0.0, le=2.0, description="LLM temperature")
     type1: Type1Config = Field(description="Type1Agent-specific config")
+    rerank_stage: RerankStageConfig = Field(
+        default_factory=RerankStageConfig,
+        description="Optional LLM rerank stage over retrieved candidates (default off)",
+    )
+    soft_filter: SoftFilterConfig = Field(
+        default_factory=SoftFilterConfig,
+        description="Optional soft-constraint retrieval tool + FilterTool empty-pool relaxation (default off)",
+    )
 
     @field_validator("temperature")
     @classmethod
@@ -85,6 +135,58 @@ class AgentEvalMultiTurnConfig(BaseModel):
     )
 
 
+class AgentEvalJevConfig(BaseModel):
+    """Jev LLM-as-judge post-hoc pass inside agent_eval.yaml.
+
+    Runs once per run_agent_eval invocation, after trajectory scoring: every
+    trajectory with ``answer_status == "ok"`` gets its answer judged by Jev
+    (claim-level faithfulness + communication) against the recommended items'
+    corpus metadata. Artifact: ``jev_eval.jsonl`` in the experiment dir.
+    Requires a judge credential (judge.yaml api_key or TYPESAFE_API_KEY /
+    OPENROUTER_API_KEY); missing credentials -> status
+    ``skipped_no_credentials``, never a crash. Each judged answer costs
+    several judge calls — cap with ``max_requests``.
+    """
+
+    model_config = _BASE_CONFIG
+
+    enabled: bool = Field(default=False, description="Run Jev judge over answered trajectories")
+    max_requests: int | None = Field(
+        default=None, gt=0,
+        description="Cap judged answers per run (cost control); null = all eligible",
+    )
+
+
+class AgentEvalPoolEvalConfig(BaseModel):
+    """Literature-style pool-protocol ranking eval inside agent_eval.yaml.
+
+    For each target-bearing request, samples pools of targets + negatives
+    (MemRec/ItemRAG/AgentCF++ pool-10 style) and ranks them with the eval
+    scorer and/or the LLM. Artifact: ``pool_eval.jsonl`` + metrics.json
+    ``pool_eval`` summary. Agent-invariant — enable on one run/cell only.
+    """
+
+    model_config = _BASE_CONFIG
+
+    enabled: bool = Field(default=False, description="Run pool-protocol ranking eval")
+    pool_sizes: list[int] = Field(
+        default_factory=lambda: [10, 20, 50],
+        description="Candidate pool sizes (papers use 10/20/50/100)",
+    )
+    negative_policies: list[str] = Field(
+        default_factory=lambda: ["domain_matched", "global_random"],
+        description="Negative sampling scope: domain_matched | global_random",
+    )
+    rankers: list[str] = Field(
+        default_factory=lambda: ["scorer", "agent"],
+        description="Pool rankers: scorer (eval HybridScorer) | agent (LLM)",
+    )
+    max_requests: int | None = Field(
+        default=None, gt=0,
+        description="Cap requests for smoke tests; null = all eligible",
+    )
+
+
 class AgentEvalConfig(BaseModel):
     """Agent evaluation config from configs/agent/agent_eval.yaml."""
 
@@ -106,11 +208,54 @@ class AgentEvalConfig(BaseModel):
     max_consecutive_llm_errors: int = Field(gt=0, description="Max consecutive LLM errors before aborting")
     trajectory_file: str = Field(description="Trajectory file name")
     request_scope: str = Field(default="realistic", description="realistic | oracle | all request scope")
+    descriptive_queries_path: str | None = Field(
+        default=None,
+        description="JSONL {item_idx, query} adding kind 'descriptive' (oracle) requests; null disables",
+    )
+    requests_file: str | None = Field(
+        default=None,
+        description="JSONL of AgentRequest dicts overriding build_requests entirely; null = normal generation",
+    )
+    request_kinds: list[str] | None = Field(
+        default=None,
+        description="Allowlist of request kinds to run (e.g. fast iteration tier); null = all kinds",
+    )
     enable_session: bool = Field(default=False, description="Create a fresh Session per request")
     metadata_policy: str = Field(default="historical_static_catalog", description="Metadata masking policy")
     use_prebuilt_corpus: bool = Field(default=True, description="Load prebuilt corpus instead of building in RAM")
     allow_missing_corpus_sources: bool = Field(default=False, description="Allow missing raw metadata sources")
     campaign_id: str | None = Field(default=None, description="Campaign identifier when run under a campaign (traceability exp -> campaign)")
+    exclude_tools: list[str] = Field(
+        default_factory=list,
+        description="Tool class names excluded from planner/planner_memory toolsets (ablation); empty = full toolset",
+    )
+    distill_spec: bool = Field(
+        default=False,
+        description="Pre-planner query distillation: one extractor LLM call per request, spec JSON injected into the planner system prompt",
+    )
+    spec_category_repair: bool = Field(
+        default=False,
+        description="Second-pass LLM repair of distiller category labels that fail catalog verification (maps VI/paraphrased labels to real catalog categories); requires distill_spec",
+    )
+    availability_dates: bool = Field(
+        default=False,
+        description="Use details['Date First Available'] (item_availability.parquet cạnh corpus) as an additional causal visibility source alongside first_seen_ts",
+    )
+    user_history_context: bool = Field(
+        default=False,
+        description="Inject the user's causal fit-split purchase history (last N item titles) into the planner system prompt as personalization context",
+    )
+    user_history_max_items: int = Field(
+        default=10, gt=0,
+        description="Max recent purchase-history items shown to the planner when user_history_context is on",
+    )
+    protocol_metrics: list[str] = Field(
+        default_factory=list,
+        description="Soft protocol pools scored per request "
+                    "(category_coarse | category_fine_min100 | category_history_coarse); "
+                    "empty disables. recall@k/hit_rate@k stay the hard full-catalog metrics; "
+                    "each enabled mode emits <mode>_recall@k / <mode>_hit_rate@k / <mode>_targets_in_pool",
+    )
     experiment_dir: str | None = Field(
         default=None,
         description="Explicit experiment output dir; null allocates the next exp_NNN under outputs.agent_eval",
@@ -122,6 +267,14 @@ class AgentEvalConfig(BaseModel):
     multi_turn: AgentEvalMultiTurnConfig = Field(
         default_factory=AgentEvalMultiTurnConfig,
         description="Optional multi-turn conversation evaluation step",
+    )
+    jev: AgentEvalJevConfig = Field(
+        default_factory=AgentEvalJevConfig,
+        description="Optional Jev LLM-as-judge post-hoc pass over answered trajectories",
+    )
+    pool_eval: AgentEvalPoolEvalConfig = Field(
+        default_factory=AgentEvalPoolEvalConfig,
+        description="Optional literature-style pool-protocol ranking eval (target + sampled negatives)",
     )
 
     @field_validator("agents")
@@ -154,6 +307,15 @@ class AgentEvalConfig(BaseModel):
         return v
 
 
+class LLMPricing(BaseModel):
+    """Token pricing for cost metrics; null rates mean the model is unpriced."""
+
+    model_config = _BASE_CONFIG
+
+    prompt_usd_per_1m_tokens: float | None = Field(default=None, ge=0.0)
+    completion_usd_per_1m_tokens: float | None = Field(default=None, ge=0.0)
+
+
 class LLMConfig(BaseModel):
     """LLM config from configs/agent/llm.yaml."""
 
@@ -164,6 +326,7 @@ class LLMConfig(BaseModel):
     base_url: str = Field(default="", description="Base URL for OpenAI-compatible endpoint")
     api_key: str = Field(default="", description="API key (can be empty for local servers)")
     timeout_seconds: float = Field(gt=0.0, description="Request timeout in seconds")
+    pricing: LLMPricing | None = Field(default=None, description="USD per 1M tokens; None = cost unmeasurable")
 
 
 class MemoryConfig(BaseModel):
@@ -288,6 +451,9 @@ class BaselinesConfig(BaseModel):
         description="Opt-in HybridItemKNNRecommender weight (CF + full pre-target-history popularity)")
     item_knn: ItemKnnBaselineConfig = Field(description="ItemKNN baseline params")
     bpr_mf: BprMfBaselineConfig = Field(description="BPR-MF baseline params")
+    eval_user_sample: int = Field(
+        default=0, ge=0,
+        description="Cap evaluated target-bearing users (seeded sample, same for all models); 0 = all")
 
 
 class ItemKnnBaselineConfig(BaseModel):
@@ -371,6 +537,11 @@ class CandidateRecallConfig(BaseModel):
     seed_items: int = Field(gt=0, description="Recent items seeding ItemCF")
     query_items: int = Field(gt=0, description="Recent titles joined into semantic query")
     query_modes: list[str] = Field(description="history | category_oracle query modes")
+    protocol_metrics: list[str] = Field(
+        default_factory=list,
+        description="Soft pool-conditional recall modes "
+        "(category_coarse | category_fine_min100 | category_history_coarse | full_catalog)",
+    )
     metadata_policy: str = Field(description="Metadata masking policy")
     query_normalization: str = Field(description="Query preprocessing mode")
     use_prebuilt_corpus: bool = Field(description="Load prebuilt corpus instead of building in RAM")
@@ -449,6 +620,11 @@ class TuningBprMfGrid(BaseModel):
     epochs: list[int] = Field(description="epochs grid values")
 
 
+class TuningItemKnnHybridGrid(BaseModel):
+    model_config = _BASE_CONFIG
+    weights: list[float] = Field(description="hybrid_weight grid for HybridItemKNNRecommender")
+
+
 class TuningConfig(BaseModel):
     """Tuning config from configs/eval/tuning.yaml."""
 
@@ -458,6 +634,9 @@ class TuningConfig(BaseModel):
     run_final_test: bool = Field(description="Refit winner on train+validation and evaluate test once")
     models: list[str] = Field(description="Default model list")
     item_knn: TuningItemKnnGrid = Field(description="ItemKNN tuning grid")
+    item_knn_hybrid: TuningItemKnnHybridGrid | None = Field(
+        default=None, description="ItemKNN hybrid weight grid (tune_item_knn_hybrid.py)"
+    )
     bpr_mf: TuningBprMfGrid = Field(description="BPR-MF tuning grid")
 
 
@@ -474,6 +653,29 @@ class ComponentBenchmarksConfig(BaseModel):
         default_factory=dict,
         description="Component name -> benchmark dataset path (src-relative), used by _run_all.py",
     )
+    run_backlog: bool = Field(
+        default=False,
+        description="Whether to run backlog (known-unsupported) datasets; false -> skipped_backlog",
+    )
+    backlog_datasets: dict[str, dict[str, Any]] = Field(
+        default_factory=dict,
+        description="Label -> {component, dataset} entries for backlog benchmark datasets",
+    )
+
+
+class DenseRetrievalConfig(BaseModel):
+    """Dense retrieval config from configs/eval/dense_retrieval.yaml."""
+
+    model_config = _BASE_CONFIG
+
+    enabled: bool = Field(description="Wire vector_store/query_encoder into SearchTool via build_tools")
+    artifacts_dir: str | None = Field(
+        default=None, description="src-relative dir with manifest.json/vectors.npy/valid.npy/item_ids.json"
+    )
+    encoder_lock: str | None = Field(
+        default=None, description="src-relative encoder lock json from build_semantic_embeddings.py pin"
+    )
+    rrf_k: int = Field(gt=0, description="RRF fusion constant for BM25+dense hybrid search")
 
 
 class RankingDiagnosticsConfig(BaseModel):
@@ -542,10 +744,41 @@ class DemoConfig(BaseModel):
     default_language: str = Field(description="vi | en")
     max_recent_items_display: int = Field(gt=0)
     max_turn_history_rows: int = Field(gt=0)
+    max_sessions: int = Field(gt=0, description="Max multi-turn Sessions kept by LiveBackend (LRU)")
     eval_on: str = Field(description="validation | test — split loaded by LiveBackend")
     use_prebuilt_corpus: bool = Field(description="Load prebuilt corpus instead of building in RAM")
     allow_missing_corpus_sources: bool = Field(description="Accept prebuilt corpus when raw meta files are missing")
     intent_path_enabled: bool = Field(default=False, description="Type1 intent search path (keyword + filters); default off")
+    scorer_mode: str = Field(default="baseline", description="baseline | hybrid")
+    scorer_popularity_weight: float = Field(default=4.0, ge=0.0, description="Popularity weight for HybridScorer when scorer_mode=hybrid")
+    retrieval_mode: str = Field(default="bm25", description="bm25 | hybrid")
+    embeddings_path: str | None = Field(default=None, description="Validated embedding artifact directory or NPZ for hybrid retrieval")
+    ann_index_path: str | None = Field(default=None, description="Persisted FAISS ANN index directory for fast runtime dense search")
+    bm25_index_path: str | None = Field(default=None, description="Persisted SparseBM25Index directory for sub-100ms lexical search")
+    translate_vietnamese: bool = Field(default=True, description="Automatically translate Vietnamese queries to English catalog terms in SearchTool")
+    vi_translate_mode: str = Field(default="dict", description="dict | llm — dict = phrase map only; llm = dict fast-path + LLM translation for long/low-coverage VI queries")
+    fallback_to_bm25: bool = Field(default=True, description="Allow explicit logged fallback to BM25 in demo runtime if hybrid artifact/encoder fails")
+
+    @field_validator("scorer_mode")
+    @classmethod
+    def validate_scorer_mode(cls, v: str) -> str:
+        if v not in ("baseline", "hybrid"):
+            raise ValueError("scorer_mode must be 'baseline' or 'hybrid'")
+        return v
+
+    @field_validator("retrieval_mode")
+    @classmethod
+    def validate_retrieval_mode(cls, v: str) -> str:
+        if v not in ("bm25", "hybrid"):
+            raise ValueError("retrieval_mode must be 'bm25' or 'hybrid'")
+        return v
+
+    @field_validator("vi_translate_mode")
+    @classmethod
+    def validate_vi_translate_mode(cls, v: str) -> str:
+        if v not in ("dict", "llm"):
+            raise ValueError("vi_translate_mode must be 'dict' or 'llm'")
+        return v
 
     @field_validator("default_language")
     @classmethod
@@ -563,7 +796,7 @@ class DemoConfig(BaseModel):
 
 
 class CampaignExperimentFileConfig(BaseModel):
-    """One experiment entry inside configs/evaluation/campaign.yaml."""
+    """One experiment entry inside configs/eval/campaign.yaml."""
 
     model_config = _BASE_CONFIG
 
@@ -578,7 +811,7 @@ class CampaignExperimentFileConfig(BaseModel):
 
 
 class CampaignFileConfig(BaseModel):
-    """configs/evaluation/campaign.yaml — shape validated by load_config; consumed by CampaignConfig.from_dict."""
+    """configs/eval/campaign.yaml — shape validated by load_config; consumed by CampaignConfig.from_dict."""
 
     model_config = _BASE_CONFIG
 
@@ -594,9 +827,17 @@ class CampaignFileConfig(BaseModel):
     default_agents: list[str] = Field(
         default_factory=lambda: ["baseline", "type1", "planner", "planner_memory"]
     )
+    agent_config_defaults: dict[str, Any] = Field(
+        default_factory=dict,
+        description="Campaign-wide agent_config defaults merged under each experiment's own agent_config",
+    )
     allow_missing_corpus_sources: bool = True
     experiment_timeout_seconds: int = 3600
     multi_turn: str = Field(default="once", description="Multi-turn eval mode: once | never | all")
+    ablation: dict[str, Any] = Field(
+        default_factory=dict,
+        description="Optional post-run ablation contrasts; a/b reference experiment names",
+    )
 
     @field_validator("multi_turn")
     @classmethod
@@ -648,8 +889,68 @@ class ScoringConfig(BaseModel):
 
     model_config = _BASE_CONFIG
 
-    mode: str = Field(default="baseline", description="baseline | hybrid")
+    mode: str = Field(default="baseline", description="baseline | hybrid | learned")
     hybrid_popularity_weight: float = Field(default=4.0, ge=0, description="Hybrid scorer popularity weight")
+    learned_weights: list[float] | None = Field(
+        default=None, min_length=3, max_length=3,
+        description="LearnedScorer affine weights [w_pop, w_cf, w_bias] on per-request "
+                    "min-max-normalised signals; null = LearnedScorer.DEFAULT_WEIGHTS")
+
+
+class PlannerPromptsConfig(BaseModel):
+    """Planner LLM prompts from configs/agent/prompts.yaml."""
+
+    model_config = _BASE_CONFIG
+
+    system_prompt: str = Field(description="Planner system prompt template")
+    retry_notice: str = Field(description="User message appended when the plan reply is not valid JSON")
+    reflect_notice: str = Field(description="User message sent with the step report when plan-reflect triggers")
+    distilled_spec_block: str = Field(
+        default="",
+        description="Optional block appended to the planner system prompt when agent_eval.distill_spec injects a spec; {spec_json} placeholder",
+    )
+    user_history_block: str = Field(
+        default="",
+        description="Optional block appended to the planner system prompt when a user_context (purchase history) is passed to PlanExecutor.run; {history_lines} placeholder",
+    )
+    memory_guidance: str = Field(
+        default="",
+        description="MemoryTool-specific rules + few-shot examples; injected via {memory_guidance} only when the toolkit actually contains MemoryTool",
+    )
+    soft_filter_block: str = Field(
+        default="",
+        description="Hard-vs-soft constraint guidance; appended to the planner system prompt only when the toolkit actually contains SoftFilterTool (agent.soft_filter.enabled)",
+    )
+
+
+class InferencePromptsConfig(BaseModel):
+    """Inference composer LLM prompts from configs/agent/prompts.yaml."""
+
+    model_config = _BASE_CONFIG
+
+    system_prompt: str = Field(description="Compose system prompt template")
+    retry_notice: str = Field(description="User message appended on compose retry")
+
+
+class AgentReplyTextsConfig(BaseModel):
+    """Fixed user-facing reply texts from configs/agent/reply_texts.yaml (no wrapper key)."""
+
+    model_config = _BASE_CONFIG
+
+    no_result_text: str = Field(description="Fallback reply when no items were retrieved")
+    tool_error_text: str = Field(description="Fallback reply when tools errored")
+    ok_header: str = Field(description="Header for fully successful replies")
+    partial_header: str = Field(description="Header for partially failed replies")
+    id_only_note: str = Field(description="Note appended when candidate ids lack titles")
+
+
+class AgentPromptsConfig(BaseModel):
+    """LLM prompt strings from configs/agent/prompts.yaml (no wrapper key)."""
+
+    model_config = _BASE_CONFIG
+
+    planner: PlannerPromptsConfig
+    inference: InferencePromptsConfig
 
 
 class JudgeConfig(BaseModel):
@@ -684,6 +985,8 @@ def validate_config(name: str, config_dict: dict[str, Any]) -> dict[str, Any]:
 
     config_map = {
         "agent/agent": ("agent", AgentConfig),
+        "agent/prompts": (None, AgentPromptsConfig),
+        "agent/reply_texts": (None, AgentReplyTextsConfig),
         "agent/agent_eval": ("agent_eval", AgentEvalConfig),
         "agent/demo": ("demo", DemoConfig),
         "agent/llm": (None, LLMConfig),
@@ -700,10 +1003,11 @@ def validate_config(name: str, config_dict: dict[str, Any]) -> dict[str, Any]:
         "eval/memory_utility": ("memory_utility", MemoryUtilityConfig),
         "eval/tuning": ("tuning", TuningConfig),
         "eval/component_benchmarks": ("component_benchmarks", ComponentBenchmarksConfig),
+        "eval/dense_retrieval": ("dense_retrieval", DenseRetrievalConfig),
         "eval/judge": (None, JudgeConfig),
         "eval/ranking_diagnostics": ("ranking_diagnostics", RankingDiagnosticsConfig),
         "data/split": ("split", SplitConfig),
-        "evaluation/campaign": (None, CampaignFileConfig),  # No key wrapper
+        "eval/campaign": (None, CampaignFileConfig),  # No key wrapper
     }
 
     if name not in config_map:
