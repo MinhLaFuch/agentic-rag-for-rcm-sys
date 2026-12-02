@@ -19,7 +19,11 @@ def main():
     parser.add_argument('--protocol')
     parser.add_argument('--checkout', type=Path)
     parser.add_argument('--upstream-python', type=Path)
+    parser.add_argument('--requests-count', type=int)
+    parser.add_argument('--skip', type=int, default=0)
     args = parser.parse_args()
+    if args.action != 'prepare' and (args.requests_count is not None or args.skip):
+        parser.error('--requests-count and --skip are only for prepare')
     start = time.perf_counter()
     args.output.mkdir(parents=True, exist_ok=True)
     manifest_path = args.output / 'manifest.json'
@@ -33,7 +37,7 @@ def main():
         print(f"upstream_exit_code={result['exit_code']}")
         raise SystemExit(result['exit_code'])
     if args.action == 'prepare':
-        manifest, catalog = build(args.resource)
+        manifest, catalog = build(args.resource, requests_count=args.requests_count, skip=args.skip)
         with gzip.open(catalog_path, 'wt', encoding='utf-8') as stream:
             json.dump(catalog, stream)
         manifest_path.write_text(json.dumps(manifest, indent=2), encoding='utf-8')

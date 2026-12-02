@@ -1,6 +1,6 @@
  # Báo cáo tích hợp benchmark Toys_and_Games
 
-**Tr?ng th?i hi?n t?i.** Kaggle FullCatalog, Validate v? pilot ItemRAG 50 request ?? ho?n t?t. Xem m?c k?t qu? cu?i b?o c?o ?? ??i chi?u v?i train popularity. C?c quy?t ??nh Go/No-Go ? c?c m?c tr??c ghi l?i tr?ng th?i t?i t?ng m?c. Ch?a c? k?t qu? pilot InteRecAgent.
+**Trạng thái ItemRAG.** Đã xác minh lại phép so sánh ghép cặp trên pilot 50 request. Lượt 100 request dừng ở bước tạo summary. Cache khớp 651/1.243 item và chưa có request nào đủ summary để xếp hạng.
 
 
 Ngày 30/11/2026. Project `retrival_reranking` tại `554e0cb59cb4e3bd4c91ffc4095aa05f0e65d222`. Code benchmark nằm trong [`src/benchmarks/paper_baselines`](src/benchmarks/paper_baselines/), ở working tree. ItemRAG `45f41b15e39899e7e922339ec1423cfab4bdaf92` và Microsoft RecAI `0959ecb05b0794748426e73e6efc1b6b35ec433d` được kiểm tra từ checkout ngoài repository. Encoder `Alibaba-NLP/gte-large-en-v1.5` pin tại `64398e609b86432f369a09219c102a3eaa1d3c9e` theo metadata SHA từ Hugging Face. Không có kết quả main benchmark, test set hoặc LLM API call trong đợt này.
@@ -203,3 +203,50 @@ Tái lập từ `src` với output pilot ItemRAG đã có:
 ```
 
 Để chạy nghiên cứu chính, khóa trước cohort temporal lớn hơn, pool, seed và metric chính. Mốc đề xuất là 500 request, pool 10 và 20 theo request ghép cặp, đồng thời báo theo nhóm popularity của target và độ phủ fit core. Cần tạo lại Step 2 replay và cache LLM cho các query mới. Trên cohort mới, fit hoặc ghi rõ phạm vi fit của từng phương pháp, giữ train popularity và thêm ItemRAG title-only dùng cùng LLM để đo đóng góp của enrichment. Báo retrieval và end-to-end agent trên track riêng với candidate budget và universe đã khóa. Pilot này chỉ đo RankTool và ItemRAG trên pool đã cấp, chưa có số đo end-to-end hoặc InteRecAgent. Lượt so sánh này chỉ đọc validation và train artifacts, không gọi thêm API.
+
+## Benchmark ch?nh v? t?i l?p ItemRAG Toys
+
+Benchmark project da khoa 500 request validation Toys bang seed 42, bo 50 request pilot dau tien trong thu tu da khoa. Kiem tra truc tiep xac nhan hai cohort khong trung user. Manifest SHA-256 `aa79ca9cecf75bd121c631c78132662bcaf34fcf0a817b0262d208a9d0107f9b`. Pool chinh `pool10_uniform` co 6.201 item can enrichment, gom ca history va candidates. Pham vi fit cua RankTool la train_core da mien, con train artifacts cua ItemRAG la Toys. Do day la phep so sanh theo cau hinh hien co.
+
+| 500 request | HR@1 | HR@5 | NDCG@5 | NDCG@10 | MRR |
+|---|---:|---:|---:|---:|---:|
+| RankTool ItemKNN | 0.468 | 0.798 | 0.646 | 0.711 | 0.621 |
+| Train popularity | 0.516 | 0.880 | 0.714 | 0.754 | 0.675 |
+
+Chenh lech HR@1 cua RankTool so voi popularity la -4,8 diem phan tram, bootstrap ghep cap 95% [-7,4; -2,2]. ItemRAG 500 request cho ket qua Kaggle moi va luot LLM moi. ZIP dau vao nam o `src/experiments/paper_baselines/toys_main/itemrag-main-kaggle.zip`. Upload Dataset rieng, chon dung thu muc `INPUT` trong notebook va dung thu muc `RUNS` rieng. Sau Preflight, Fixture va Scale10k, chay FullCatalog va Validate. Cohort 6.201 query vuot suc chua cua Scale5k. FullCatalog can tinh lai Step 2 va xuat danh sach cho 6.201 query. Bo du lieu train da duoc tai su dung theo checksum.
+
+Sau khi tai ket qua Kaggle ve, dat archive va checksum canh nhau duoi `toys_main`. Lenh benchmark tu `src` voi `$checkout` la checkout ItemRAG da pin:
+
+```powershell
+$p = 'experiments/paper_baselines/toys_main'
+.\.venv\Scripts\python.exe -m benchmarks.paper_baselines.itemrag_pilot --contract $p --archive "$p/itemrag-results.tar.gz" --checkout $checkout --output "$p/itemrag_llm"
+```
+
+Khi dry-run in dung 500 request va 6.201 summary jobs, truyen cau hinh provider da dung o pilot va `--live` de chay. Sau do chay:
+
+```powershell
+.\.venv\Scripts\python.exe -m benchmarks.paper_baselines.compare_ranktool --contract $p --itemrag "$p/itemrag_llm" --output "$p/comparison.json"
+```
+
+Tai lap paper tren Toys dung lich su va summaries do tac gia phat hanh, evaluator goc tai SHA da pin, target o vi tri 1 va negative sampler goc. Dry-run tao dung 1.000 prompt tu 19.026 user va 14.718 item. Script ghim SHA-256 cua release ZIP va ho tro ba lan chay. Ranking model mac dinh la `gpt-4.1-mini`. Model thay the, gioi han output, hoac dung summaries phat hanh thay vi sinh lai la nhung dieu kien can ghi trong bao cao. Thu tu user lay 1.000 dong dau giong evaluator cong bo. Chua xac minh ba lan chay paper dung chinh xac cung danh sach user hoac cung model snapshot.
+
+```powershell
+.\.venv\Scripts\python.exe -m benchmarks.paper_baselines.reproduce_itemrag --archive "$p/itemrag-author-data.zip" --checkout $checkout --output "$p/paper_release"
+```
+
+Dry-run khong goi API. Them `--live --runs 3` khi co quyen truy cap model. Se co 3.000 luot ranking neu cache trong. Buoc nay tai lap ket qua ranking Toys voi summaries phat hanh, can them ket qua cold-start, cac domain con lai va cac baseline goc neu muon doi chieu toan bo bang cua paper.
+
+## Kiểm tra cache của lượt ItemRAG 100 request
+
+Kiểm tra offline trên 100 request đầu của manifest `toys_main` với `pool10_uniform`. Archive Kaggle và provenance của Step 2 replay đã được xác minh. Đối chiếu cache theo prompt upstream, provenance của từng item, model `gpt-5.6-luna`, endpoint và định dạng Responses.
+
+| Kiểm tra | Kết quả |
+|---|---:|
+| Item cần summary | 1.243 |
+| Item có summary khớp cache | 651 (52,37%) |
+| Request có đủ summary cho lịch sử gần đây và toàn bộ ứng viên | 0/100 |
+| Request có thể chấm ranking từ lượt này | 0/100 |
+
+Ít nhất một summary còn thiếu ở từng request. Request gần hoàn tất nhất thiếu một summary. Cache cung cấp số đo độ phủ summary cho lượt 100 request. HR, NDCG và MRR của lượt này chưa xác định.
+
+Chạy lại `compare_ranktool` offline trên manifest `toys_pilot` và predictions ItemRAG đã lưu cho 50 request. Kết quả tính lại khớp metrics và khoảng tin cậy trong `paired_ranktool_pilot.json`. Trên cùng 50 request và pool 10 ứng viên, HR@1 là 0,700 cho RankTool ItemKNN, 0,680 cho train popularity và 0,280 cho ItemRAG. Chênh lệch RankTool so với ItemRAG là 42 điểm phần trăm, CI bootstrap ghép cặp 95% từ 24 đến 58 điểm phần trăm. Đây là kết quả pilot fixed-pool trên validation. Cỡ mẫu 50 và phạm vi train khác nhau giữa các phương pháp giới hạn khả năng khái quát. Số lượt gọi LLM trong lần kiểm tra này là 0.
