@@ -34,6 +34,52 @@ Pool-10 numbers sit in the range reported by MemRec/ItemRAG-style pool
 evaluations — the literature-comparable row is
 `domain_matched | pool10 | scorer` (HR@5 = 0.799, MRR = 0.639).
 
+## Published pool-protocol numbers (extracted from paper texts)
+
+Source texts: `docs/literature/framework_review/texts/`. Both papers use
+pool-10-style candidate sets (1 target + 9 negatives); ItemRAG negatives are
+random, MemRec/AgentCF++ negatives are same-domain — closest analogues to our
+`global_random` and `domain_matched` policies respectively.
+
+**ItemRAG** (SIGIR'26; leave-one-out next-item, LLM ranks 10 candidates,
+GPT-4.1-mini; metrics ×100):
+
+| domain | H@1 | H@3 | H@5 | N@5 |
+|---|---|---|---|---|
+| Toys & Games | 0.481 | 0.731 | 0.835 | 0.670 |
+| Beauty & Personal Care | 0.477 | 0.701 | 0.839 | 0.666 |
+| Sports & Outdoors | 0.507 | 0.741 | 0.879 | 0.698 |
+| Arts, Crafts & Sewing | 0.562 | 0.822 | 0.910 | 0.750 |
+
+ItemRAG's own non-LLM baselines on Toys: SASRec H@5=0.751, LightGCN=0.815.
+Our `domain_matched|pool10|scorer` row (HR@1=0.489, HR@3=0.728, HR@5=0.799,
+NDCG@5=0.647) sits between those baselines and ItemRAG itself — HR@3 matches
+ItemRAG-Toys almost exactly (0.728 vs 0.731).
+
+**MemRec** (ACL'26; InstructRec splits, candidate list N=10, gpt-4o-mini):
+
+| model (Books) | H@1 | H@3 | H@5 | N@5 |
+|---|---|---|---|---|
+| SASRec | 0.091 | 0.283 | 0.485 | 0.282 |
+| i2Agent (best baseline) | 0.346 | 0.606 | 0.771 | 0.614 |
+| **MemRec** | **0.512** | **0.692** | **0.801** | **0.660** |
+
+MemRec's headline Books row is nearly identical to ours (H@1 0.512 vs 0.489,
+H@5 0.801 vs 0.799, N@5 0.660 vs 0.647) — expected, since both are
+"agentic pipeline + collaborative ranking over pool-10".
+
+**AgentCF++** (SIGIR'25; pool-10 same-domain negatives, reports MRR only):
+AgentCF++ MRR ≈ 0.32–0.40 across five cross-domain splits (SASRec ≈ 0.30–0.38).
+Not directly comparable to our MRR=0.639 — their task is user-agent
+interaction simulation on cross-domain catalogs, a harder/different setting;
+cite protocol only, not numbers.
+
+**Comparability caveat (required in report):** these papers evaluate
+history→next-item single-target prediction; we evaluate request-conditioned
+multi-target recommendation under a causal temporal protocol. Our task is a
+superset in conditioning but different in target structure — present numbers
+as "same ballpark, different task", never as direct SOTA comparison.
+
 ## Per-kind breakdown, pool10
 
 | kind | policy | ranker | HR@1 | HR@3 | HR@5 | NDCG@5 | MRR |
@@ -115,7 +161,8 @@ comparison.csv,disagreements.jsonl}`; `campaign_result.json` patched.
 ## Thesis framing
 
 - Literature table: `domain_matched | pool10 | scorer` row vs published
-  pool-protocol numbers, with disclosed conditioning difference
+  numbers in "Published pool-protocol numbers" above, with disclosed
+  conditioning difference
   (request+history vs history-only; ours is a superset).
 - Ranker result: *"the LLM ranker is competitive only when request text
   carries the discriminative signal; when preference signal resides in user
