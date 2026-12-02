@@ -1,4 +1,4 @@
-﻿"""Build a warm-item Toys validation contract from the audited temporal bundle."""
+"""Build a warm-item Toys validation contract from the audited temporal bundle."""
 
 import hashlib
 import json
@@ -28,7 +28,10 @@ def toy_batches(path, columns):
         yield [selected.column(name).to_numpy(zero_copy_only=False) for name in columns]
 
 
-def build(resource):
+def build(resource, *, requests_count=None, skip=0):
+    count = CONFIG['pilot_size'] if requests_count is None else requests_count
+    if count < 1 or skip < 0:
+        raise ValueError('Request count must be positive and skip nonnegative')
     tag = CONFIG['bundle']
     splits = resource / 'splits' / tag
     source = json.loads((splits / 'stage_3.manifest.json').read_text())
@@ -85,10 +88,10 @@ def build(resource):
         request_id = f'toys-validation-{user}-{stamp}-{target}'
         cases.append((digest([CONFIG['seed'], request_id]), user, stamp, target, history, request_id))
     cases.sort()
-    if len(cases) < CONFIG['pilot_size']:
+    if len(cases) < skip + count:
         raise ValueError(f'Only {len(cases)} eligible cases from {len(targets)} users and {len(catalog)} titled items')
     requests = []
-    for _, user, stamp, target, history, request_id in cases[:CONFIG['pilot_size']]:
+    for _, user, stamp, target, history, request_id in cases[skip:skip + count]:
         past = {item for _, item in history}
         pools = {}
         for size in CONFIG['pool_sizes']:
@@ -114,6 +117,8 @@ def build(resource):
                                    train_items=len(asins), catalog_items=len(catalog),
                                    dense_cosine_two_float32_bytes=8 * len(catalog)**2,
                                    train_ordered_pair_upper_bound=ordered_pairs))
+    if skip or count != CONFIG['pilot_size']:
+        manifest['cohort_selection'] = dict(skip=skip, count=count)
     return manifest, catalog
 
 

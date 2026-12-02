@@ -143,3 +143,5 @@ desktop.ini
 /itemrag-results.tar.gz
 /itemrag-results.tar.gz.sha256
 /src/experiments/paper_baselines/itemrag_llm_pilot/
+/src/experiments/paper_baselines/toys_main/
+/src/experiments/paper_baselines/toys_pilot/interecagent/cache/
