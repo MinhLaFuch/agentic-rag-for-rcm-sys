@@ -1,0 +1,6707 @@
+[
+ {
+  "request_id": "similar-sparse-0",
+  "kind": "similar",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 3,
+  "targets": {
+   "Toys_and_Games::B0BTR6295J": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Toys_and_Games::B0BW3DF1XN": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B0C571K6X5": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-sparse-1",
+  "kind": "similar",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B075R97C9K": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-sparse-2",
+  "kind": "similar",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 3,
+  "targets": {
+   "Video_Games::B09XV4PSK8": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B07S8PVSDS": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B09WDCP5MC": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-sparse-3",
+  "kind": "similar",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07R32PZZ6": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-sparse-4",
+  "kind": "similar",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B08BG6CVQD": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-sparse-5",
+  "kind": "similar",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 2,
+  "targets": {
+   "Electronics::B08F1P3BCC": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B086JXJ1LF": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-sparse-6",
+  "kind": "similar",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B083TBWLPR": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-sparse-7",
+  "kind": "similar",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B00354951S": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-sparse-8",
+  "kind": "similar",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 3,
+  "targets": {
+   "Video_Games::B08Q42V4TY": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B0BH13KJ64": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B07TBBB9BQ": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-sparse-9",
+  "kind": "similar",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B08CM3B4WC": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-sparse-10",
+  "kind": "similar",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B07WRDBG88": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-sparse-11",
+  "kind": "similar",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09C5TBQQ2": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-sparse-12",
+  "kind": "similar",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 2,
+  "targets": {
+   "Toys_and_Games::B0007ZCIUI": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B0B9GFKYSZ": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-sparse-13",
+  "kind": "similar",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B07H4Q33H3": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-sparse-14",
+  "kind": "similar",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08K8W68BX": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-sparse-15",
+  "kind": "similar",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 2,
+  "targets": {
+   "Electronics::B095WQVC5M": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B088CW81Y6": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-sparse-16",
+  "kind": "similar",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B08CBGJ8P7": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-sparse-17",
+  "kind": "similar",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08QCYNLPC": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-sparse-18",
+  "kind": "similar",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08WJSHSLC": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-sparse-19",
+  "kind": "similar",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B0BG56H1NZ": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-warm-0",
+  "kind": "similar",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08QRYTPGH": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-warm-1",
+  "kind": "similar",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B00IM3P8GS": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-warm-2",
+  "kind": "similar",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 6,
+  "targets": {
+   "Electronics::B08ZKL77Q5": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B0BKPX3YSH": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B08BC188VJ": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B0C5B6XN1C": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B01NAZ27PM": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B07TZGV19Z": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-warm-3",
+  "kind": "similar",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08FD52RR6": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-warm-4",
+  "kind": "similar",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0748KYTZN": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-warm-5",
+  "kind": "similar",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 2,
+  "targets": {
+   "Electronics::B0861S37C3": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B07QH53F42": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-warm-6",
+  "kind": "similar",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 2,
+  "targets": {
+   "Electronics::B0BLZZRZ2H": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B085G96HZ2": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-warm-7",
+  "kind": "similar",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 3,
+  "targets": {
+   "Electronics::B08F1XLD1Z": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B07X9YQDFD": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B07D3ZFTMW": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-warm-8",
+  "kind": "similar",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 4,
+  "targets": {
+   "Toys_and_Games::B07MBFG9W2": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B07V3JYVQH": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B08G3NV1VZ": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B084H2QBXB": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-warm-9",
+  "kind": "similar",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 2,
+  "targets": {
+   "Electronics::B088BP48Z9": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B08NSTS1TM": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-warm-10",
+  "kind": "similar",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09G3MBH6V": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-warm-11",
+  "kind": "similar",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 9,
+  "targets": {
+   "Toys_and_Games::B0791X617D": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B088C3KRH3": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B091Y3DNXS": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B00J2TGZTK": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B08GKHQS92": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B071R7HSH5": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B08TGXFZJT": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B09ZD2G75S": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B09PDL84HF": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-warm-12",
+  "kind": "similar",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 4,
+  "targets": {
+   "Video_Games::B08JP2FT27": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Video_Games::B076GYVWRY": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B0C49KQRX4": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B086W7PH7N": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-warm-13",
+  "kind": "similar",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B088BKY69Y": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-warm-14",
+  "kind": "similar",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Video_Games::B08N7PX4WX": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-warm-15",
+  "kind": "similar",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 2,
+  "targets": {
+   "Electronics::B087QJKRY8": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B07R8GCP7D": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-warm-16",
+  "kind": "similar",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 2,
+  "targets": {
+   "Electronics::B0C5J8Q9LY": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B0B428Z89X": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-warm-17",
+  "kind": "similar",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 2,
+  "targets": {
+   "Electronics::B07JL18G1D": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B07W75MYB2": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-warm-18",
+  "kind": "similar",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0989VJ8KY": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "similar-warm-19",
+  "kind": "similar",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 2,
+  "targets": {
+   "Toys_and_Games::B0BM64W6NY": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Toys_and_Games::B09B1YCT71": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SimilarTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-sparse-0",
+  "kind": "personalized",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 2,
+  "targets": {
+   "Toys_and_Games::B08FW9Q2GG": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B09V1FT19S": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-sparse-1",
+  "kind": "personalized",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09S1FPFVS": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-sparse-2",
+  "kind": "personalized",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B09198674S": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-sparse-3",
+  "kind": "personalized",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Video_Games::B09FBW2988": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-sparse-4",
+  "kind": "personalized",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 2,
+  "targets": {
+   "Electronics::B0827SLLMB": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B09L423J1Q": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-sparse-5",
+  "kind": "personalized",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 2,
+  "targets": {
+   "Video_Games::B07T85XHX6": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Video_Games::B0941XMYPV": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-sparse-6",
+  "kind": "personalized",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 2,
+  "targets": {
+   "Electronics::B0BCXY36KF": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B09C2JCWT6": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-sparse-7",
+  "kind": "personalized",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09FJV3GBC": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-sparse-8",
+  "kind": "personalized",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B00NVKHLP8": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-sparse-9",
+  "kind": "personalized",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08YFJYD5Z": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-sparse-10",
+  "kind": "personalized",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 2,
+  "targets": {
+   "Video_Games::B09QRWMVD7": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Toys_and_Games::B00JVF64WS": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-sparse-11",
+  "kind": "personalized",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08KY684PB": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-sparse-12",
+  "kind": "personalized",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B0013N2182": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-sparse-13",
+  "kind": "personalized",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 11,
+  "targets": {
+   "Toys_and_Games::B07171L4FT": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Toys_and_Games::B07C9W8DJK": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Toys_and_Games::B01BFK66P6": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Toys_and_Games::B00E72RMEE": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B09LQ6T5WP": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B0BRTXHKYZ": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B095JX15XF": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B0BFM2GP2B": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B07YFG742J": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B08Q7RDZ27": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B08CY958PD": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-sparse-14",
+  "kind": "personalized",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 5,
+  "targets": {
+   "Electronics::B09DFL95SV": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B0BXLH8PGN": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B099LCK96Q": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B09M65RWQP": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B095WN7D2T": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-sparse-15",
+  "kind": "personalized",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0BMQD4ZWR": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-sparse-16",
+  "kind": "personalized",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 3,
+  "targets": {
+   "Electronics::B08932J7NC": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B08F9LN79L": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B08NT5JQPD": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-sparse-17",
+  "kind": "personalized",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 3,
+  "targets": {
+   "Toys_and_Games::B08F56X6QN": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B08YR4HF3V": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B09BN2VKJG": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-sparse-18",
+  "kind": "personalized",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B015329HQC": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-sparse-19",
+  "kind": "personalized",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B01FFACQYW": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-warm-0",
+  "kind": "personalized",
+  "segment": "warm",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0BDF4DVXC": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-warm-1",
+  "kind": "personalized",
+  "segment": "warm",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 5,
+  "targets": {
+   "Electronics::B085TDV9DW": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B00C6A1IB2": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B07823T5BG": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B01LAFEDEW": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B081XSL347": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-warm-2",
+  "kind": "personalized",
+  "segment": "warm",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0BDMZ1DJ8": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-warm-3",
+  "kind": "personalized",
+  "segment": "warm",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B082M94GY9": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-warm-4",
+  "kind": "personalized",
+  "segment": "warm",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 2,
+  "targets": {
+   "Electronics::B092W3K376": {
+    "stage": "rank_in",
+    "in_tools": [
+     "FilterTool",
+     "RankTool_in"
+    ]
+   },
+   "Electronics::B09B36FJVT": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-warm-5",
+  "kind": "personalized",
+  "segment": "warm",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08PSQ2SS1": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-warm-6",
+  "kind": "personalized",
+  "segment": "warm",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08FNT65ZN": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-warm-7",
+  "kind": "personalized",
+  "segment": "warm",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07K9DD2SZ": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-warm-8",
+  "kind": "personalized",
+  "segment": "warm",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09PZW8R7L": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-warm-9",
+  "kind": "personalized",
+  "segment": "warm",
+  "miss": false,
+  "task_success": null,
+  "recall@10": 1.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07GZFM1ZM": {
+    "stage": "fetched",
+    "in_tools": [
+     "FilterTool",
+     "LookupTool",
+     "RankTool_in",
+     "RankTool_out"
+    ]
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-warm-10",
+  "kind": "personalized",
+  "segment": "warm",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B002DPUUL4": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-warm-11",
+  "kind": "personalized",
+  "segment": "warm",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B08GWG9D4Z": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-warm-12",
+  "kind": "personalized",
+  "segment": "warm",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 5,
+  "targets": {
+   "Video_Games::B00NETKFJU": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Video_Games::B015NKL2YO": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Toys_and_Games::B0BWGV4DCS": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Toys_and_Games::B09DGTKLVF": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Toys_and_Games::B079X4C3FN": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-warm-13",
+  "kind": "personalized",
+  "segment": "warm",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07RJZPTLX": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-warm-14",
+  "kind": "personalized",
+  "segment": "warm",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08GHHBPFB": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-warm-15",
+  "kind": "personalized",
+  "segment": "warm",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B00VS1MGB6": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-warm-16",
+  "kind": "personalized",
+  "segment": "warm",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Video_Games::B09CW63H33": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-warm-17",
+  "kind": "personalized",
+  "segment": "warm",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B01621M1S4": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-warm-18",
+  "kind": "personalized",
+  "segment": "warm",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 2,
+  "targets": {
+   "Electronics::B089K11VG4": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B0BYMMJBSC": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "personalized-warm-19",
+  "kind": "personalized",
+  "segment": "warm",
+  "miss": true,
+  "task_success": null,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0784XD4XP": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "cold_text-cold-0",
+  "kind": "cold_text",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B0912WH4VL": {
+    "stage": "rank_in",
+    "in_tools": [
+     "FilterTool",
+     "RankTool_in"
+    ]
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "cold_text-cold-1",
+  "kind": "cold_text",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B08M9N1QY4": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "cold_text-cold-2",
+  "kind": "cold_text",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07VXGNHWY": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "cold_text-cold-3",
+  "kind": "cold_text",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07BLNWZHS": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "cold_text-cold-4",
+  "kind": "cold_text",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07R4SPKVM": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "cold_text-cold-5",
+  "kind": "cold_text",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0BWVDRR6L": {
+    "stage": "rank_in",
+    "in_tools": [
+     "FilterTool",
+     "RankTool_in"
+    ]
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "cold_text-cold-6",
+  "kind": "cold_text",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B0BMH2BCFZ": {
+    "stage": "rank_in",
+    "in_tools": [
+     "FilterTool",
+     "RankTool_in"
+    ]
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "cold_text-cold-7",
+  "kind": "cold_text",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08LKNZTSP": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "cold_text-cold-8",
+  "kind": "cold_text",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B08HCTHLHL": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "cold_text-cold-9",
+  "kind": "cold_text",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B073SF1VCH": {
+    "stage": "rank_in",
+    "in_tools": [
+     "FilterTool",
+     "RankTool_in"
+    ]
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "cold_text-cold-10",
+  "kind": "cold_text",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Video_Games::B08LT6PT1X": {
+    "stage": "rank_in",
+    "in_tools": [
+     "FilterTool",
+     "RankTool_in"
+    ]
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "cold_text-cold-11",
+  "kind": "cold_text",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09632TN9J": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "cold_text-cold-12",
+  "kind": "cold_text",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B08C9K34RZ": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "cold_text-cold-13",
+  "kind": "cold_text",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B078G91T8X": {
+    "stage": "rank_in",
+    "in_tools": [
+     "FilterTool",
+     "RankTool_in"
+    ]
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "cold_text-cold-14",
+  "kind": "cold_text",
+  "segment": "cold",
+  "miss": false,
+  "task_success": true,
+  "recall@10": 1.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0006BCCAE": {
+    "stage": "fetched",
+    "in_tools": [
+     "FilterTool",
+     "LookupTool",
+     "RankTool_in",
+     "RankTool_out"
+    ]
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "cold_text-cold-15",
+  "kind": "cold_text",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07XZJ1V1P": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "cold_text-cold-16",
+  "kind": "cold_text",
+  "segment": "cold",
+  "miss": false,
+  "task_success": true,
+  "recall@10": 1.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0C8HDXFXN": {
+    "stage": "fetched",
+    "in_tools": [
+     "FilterTool",
+     "LookupTool",
+     "RankTool_in",
+     "RankTool_out"
+    ]
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "cold_text-cold-17",
+  "kind": "cold_text",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09QJDR8YS": {
+    "stage": "rank_in",
+    "in_tools": [
+     "FilterTool",
+     "RankTool_in"
+    ]
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "cold_text-cold-18",
+  "kind": "cold_text",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0C3HNDTW1": {
+    "stage": "rank_in",
+    "in_tools": [
+     "FilterTool",
+     "RankTool_in"
+    ]
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "cold_text-cold-19",
+  "kind": "cold_text",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B08XW49GYK": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "ambiguous-none-0",
+  "kind": "ambiguous",
+  "segment": "none",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": []
+ },
+ {
+  "request_id": "ambiguous-none-1",
+  "kind": "ambiguous",
+  "segment": "none",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": []
+ },
+ {
+  "request_id": "ambiguous-none-2",
+  "kind": "ambiguous",
+  "segment": "none",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": []
+ },
+ {
+  "request_id": "ambiguous-none-3",
+  "kind": "ambiguous",
+  "segment": "none",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": []
+ },
+ {
+  "request_id": "ambiguous-none-4",
+  "kind": "ambiguous",
+  "segment": "none",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": []
+ },
+ {
+  "request_id": "ambiguous-none-5",
+  "kind": "ambiguous",
+  "segment": "none",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": []
+ },
+ {
+  "request_id": "exclusion-sparse-0",
+  "kind": "exclusion",
+  "segment": "sparse",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-sparse-1",
+  "kind": "exclusion",
+  "segment": "sparse",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-sparse-2",
+  "kind": "exclusion",
+  "segment": "sparse",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-sparse-3",
+  "kind": "exclusion",
+  "segment": "sparse",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-sparse-4",
+  "kind": "exclusion",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 2,
+  "targets": {
+   "Toys_and_Games::B005OC00XG": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Toys_and_Games::B084P3SM82": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-sparse-5",
+  "kind": "exclusion",
+  "segment": "sparse",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-sparse-6",
+  "kind": "exclusion",
+  "segment": "sparse",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-sparse-7",
+  "kind": "exclusion",
+  "segment": "sparse",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-sparse-8",
+  "kind": "exclusion",
+  "segment": "sparse",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-sparse-9",
+  "kind": "exclusion",
+  "segment": "sparse",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-sparse-10",
+  "kind": "exclusion",
+  "segment": "sparse",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-sparse-11",
+  "kind": "exclusion",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B092QF2K74": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-sparse-12",
+  "kind": "exclusion",
+  "segment": "sparse",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-sparse-13",
+  "kind": "exclusion",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0C9K1X2N3": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-sparse-14",
+  "kind": "exclusion",
+  "segment": "sparse",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-sparse-15",
+  "kind": "exclusion",
+  "segment": "sparse",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-sparse-16",
+  "kind": "exclusion",
+  "segment": "sparse",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-sparse-17",
+  "kind": "exclusion",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B01KG57RIG": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-sparse-18",
+  "kind": "exclusion",
+  "segment": "sparse",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-sparse-19",
+  "kind": "exclusion",
+  "segment": "sparse",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-warm-0",
+  "kind": "exclusion",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07RLLP698": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-warm-1",
+  "kind": "exclusion",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09B2CKQ7C": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-warm-2",
+  "kind": "exclusion",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 2,
+  "targets": {
+   "Electronics::B0BDFX1HPD": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B08SQBMV1H": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-warm-3",
+  "kind": "exclusion",
+  "segment": "warm",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-warm-4",
+  "kind": "exclusion",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 3,
+  "targets": {
+   "Electronics::B08JV6MDDN": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B08PV2NRFT": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B08XLGVVVX": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-warm-5",
+  "kind": "exclusion",
+  "segment": "warm",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-warm-6",
+  "kind": "exclusion",
+  "segment": "warm",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-warm-7",
+  "kind": "exclusion",
+  "segment": "warm",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-warm-8",
+  "kind": "exclusion",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08CK31S42": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-warm-9",
+  "kind": "exclusion",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B00IO62DO8": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-warm-10",
+  "kind": "exclusion",
+  "segment": "warm",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-warm-11",
+  "kind": "exclusion",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 3,
+  "targets": {
+   "Toys_and_Games::B08LQ8MM7X": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B00W95RR32": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B0C2TS4D2V": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-warm-12",
+  "kind": "exclusion",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B073M8QT1S": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-warm-13",
+  "kind": "exclusion",
+  "segment": "warm",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-warm-14",
+  "kind": "exclusion",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 4,
+  "targets": {
+   "Toys_and_Games::B0BBQ4SHC1": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Toys_and_Games::B08J4L7FHY": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Toys_and_Games::B08JYG9TTW": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Toys_and_Games::B07DM9SLC2": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-warm-15",
+  "kind": "exclusion",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07RRN9GZY": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-warm-16",
+  "kind": "exclusion",
+  "segment": "warm",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-warm-17",
+  "kind": "exclusion",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07416LZDH": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-warm-18",
+  "kind": "exclusion",
+  "segment": "warm",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "exclusion-warm-19",
+  "kind": "exclusion",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 2,
+  "targets": {
+   "Electronics::B09QS7P4RQ": {
+    "stage": "never",
+    "in_tools": []
+   },
+   "Electronics::B0939MWKDK": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "unanswerable-none-0",
+  "kind": "unanswerable",
+  "segment": "none",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": []
+ },
+ {
+  "request_id": "unanswerable-none-1",
+  "kind": "unanswerable",
+  "segment": "none",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": []
+ },
+ {
+  "request_id": "unanswerable-none-2",
+  "kind": "unanswerable",
+  "segment": "none",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": []
+ },
+ {
+  "request_id": "unanswerable-none-3",
+  "kind": "unanswerable",
+  "segment": "none",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": []
+ },
+ {
+  "request_id": "unanswerable-none-4",
+  "kind": "unanswerable",
+  "segment": "none",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": []
+ },
+ {
+  "request_id": "unanswerable-none-5",
+  "kind": "unanswerable",
+  "segment": "none",
+  "miss": false,
+  "task_success": true,
+  "recall@10": null,
+  "n_targets": 0,
+  "targets": {},
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-sparse-0",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Video_Games::B08JP2FT27": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-0",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Video_Games::B08N7PX4WX": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-1",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Video_Games::B00NETKFJU": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-cold-0",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": false,
+  "task_success": true,
+  "recall@10": 1.0,
+  "n_targets": 1,
+  "targets": {
+   "Video_Games::B08LT6PT1X": {
+    "stage": "fetched",
+    "in_tools": [
+     "FilterTool",
+     "LookupTool"
+    ]
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-cold-1",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Video_Games::B08Q42V4TY": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-2",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Video_Games::B076GYVWRY": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-1",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Video_Games::B09XV4PSK8": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SearchTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-cold-2",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Video_Games::B07T85XHX6": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-cold-3",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Video_Games::B09QRWMVD7": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-2",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Video_Games::B09FBW2988": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-3",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Video_Games::B09CW63H33": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-3",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Video_Games::B015NKL2YO": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-4",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Video_Games::B0941XMYPV": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-5",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B0BG56H1NZ": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-6",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B0BM64W6NY": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-sparse-7",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": false,
+  "task_success": true,
+  "recall@10": 1.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B0912WH4VL": {
+    "stage": "fetched",
+    "in_tools": [
+     "FilterTool",
+     "LookupTool"
+    ]
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-4",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B0BWGV4DCS": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-5",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B08CM3B4WC": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-sparse-8",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B0BMH2BCFZ": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-sparse-9",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B0007ZCIUI": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-cold-4",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B07171L4FT": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-6",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B07C9W8DJK": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-7",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B01BFK66P6": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-10",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B07MBFG9W2": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-sparse-11",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B00JVF64WS": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-cold-5",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B08F56X6QN": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-12",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B0BBQ4SHC1": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-8",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B005OC00XG": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-13",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B084P3SM82": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-sparse-14",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B0BTR6295J": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-9",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B0BW3DF1XN": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-sparse-15",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B07WRDBG88": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-10",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B09DGTKLVF": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-11",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B015329HQC": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-12",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B0013N2182": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-13",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B08BG6CVQD": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-sparse-16",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B08HCTHLHL": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-14",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B09B1YCT71": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-15",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B0791X617D": {
+    "stage": "retrieval",
+    "in_tools": [
+     "FilterTool"
+    ]
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-16",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B08M9N1QY4": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-sparse-17",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B07H4Q33H3": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-17",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B08C9K34RZ": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-18",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B08LQ8MM7X": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-sparse-19",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B08J4L7FHY": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-18",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B073M8QT1S": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-19",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B08GWG9D4Z": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-20",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B08CBGJ8P7": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-21",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B08XW49GYK": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-20",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B08FW9Q2GG": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-22",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B08JYG9TTW": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-23",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B07DM9SLC2": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-24",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B079X4C3FN": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-25",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B00VS1MGB6": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-sparse-21",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B00E72RMEE": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-22",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Toys_and_Games::B09198674S": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-cold-6",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07S8PVSDS": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-26",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09QJDR8YS": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-cold-7",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B092W3K376": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-27",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07GZFM1ZM": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SearchTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-cold-8",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08WJSHSLC": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-28",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": false,
+  "task_success": true,
+  "recall@10": 1.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09G3MBH6V": {
+    "stage": "fetched",
+    "in_tools": [
+     "FilterTool",
+     "LookupTool"
+    ]
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-cold-9",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08F1P3BCC": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-29",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0B9GFKYSZ": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-sparse-23",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B00NVKHLP8": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-sparse-24",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08KY684PB": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-30",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0784XD4XP": {
+    "stage": "retrieval",
+    "in_tools": [
+     "FilterTool"
+    ]
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-cold-10",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0BLZZRZ2H": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "FilterTool",
+   "LookupTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-31",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09V1FT19S": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-32",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08GHHBPFB": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-sparse-25",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0BWVDRR6L": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-33",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09B36FJVT": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-34",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08YFJYD5Z": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-35",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08ZKL77Q5": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-36",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B002DPUUL4": {
+    "stage": "fetched",
+    "in_tools": [
+     "FilterTool",
+     "LookupTool"
+    ]
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-26",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0C3HNDTW1": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-37",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B00W95RR32": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-cold-11",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09LQ6T5WP": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-27",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07JL18G1D": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-sparse-28",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0BDF4DVXC": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-sparse-29",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B082M94GY9": {
+    "stage": "retrieval",
+    "in_tools": [
+     "FilterTool"
+    ]
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-30",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07RJZPTLX": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-38",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0C8HDXFXN": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-39",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B073SF1VCH": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-40",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B086JXJ1LF": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-31",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09DFL95SV": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-32",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0BRTXHKYZ": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-33",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B00IM3P8GS": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SearchTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-41",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09PZW8R7L": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-34",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B085G96HZ2": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-42",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0C49KQRX4": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-43",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0BCXY36KF": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-35",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": false,
+  "task_success": true,
+  "recall@10": 1.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09B2CKQ7C": {
+    "stage": "fetched",
+    "in_tools": [
+     "FilterTool",
+     "LookupTool"
+    ]
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-44",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08F1XLD1Z": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-36",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0748KYTZN": {
+    "stage": "fetched",
+    "in_tools": [
+     "FilterTool",
+     "LookupTool"
+    ]
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-cold-12",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B078G91T8X": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-45",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0C5J8Q9LY": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-cold-13",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B095JX15XF": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-sparse-37",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0BFM2GP2B": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-38",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B095WQVC5M": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-cold-14",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07YFG742J": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-39",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0BKPX3YSH": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-46",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09632TN9J": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-cold-15",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08K8W68BX": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-sparse-40",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08YR4HF3V": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-47",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07BLNWZHS": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-48",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09S1FPFVS": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-41",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0B428Z89X": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-cold-16",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08QCYNLPC": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-sparse-42",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07V3JYVQH": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-43",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0C9K1X2N3": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-cold-17",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08PSQ2SS1": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-44",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B085TDV9DW": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-49",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09C2JCWT6": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-cold-18",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B088BP48Z9": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-45",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07K9DD2SZ": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-50",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0BDMZ1DJ8": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-51",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08QRYTPGH": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-52",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B088C3KRH3": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-46",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0C2TS4D2V": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-47",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B091Y3DNXS": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-48",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07W75MYB2": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-53",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08932J7NC": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-54",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07X9YQDFD": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-55",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": false,
+  "task_success": true,
+  "recall@10": 1.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B00J2TGZTK": {
+    "stage": "fetched",
+    "in_tools": [
+     "FilterTool",
+     "LookupTool"
+    ]
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-49",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0BDFX1HPD": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-50",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B088CW81Y6": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-51",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B089K11VG4": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-56",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08BC188VJ": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-57",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0006BCCAE": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-58",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09FJV3GBC": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-cold-19",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08G3NV1VZ": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-59",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0BXLH8PGN": {
+    "stage": "retrieval",
+    "in_tools": [
+     "FilterTool"
+    ]
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-60",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08GKHQS92": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SearchTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-61",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0C5B6XN1C": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-52",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B075R97C9K": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-62",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B071R7HSH5": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-63",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08JV6MDDN": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-64",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B087QJKRY8": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-65",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08FNT65ZN": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-53",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B099LCK96Q": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-66",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08PV2NRFT": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-67",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B01621M1S4": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-cold-20",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08LKNZTSP": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-68",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09WDCP5MC": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-69",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B084H2QBXB": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-70",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09M65RWQP": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-71",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0827SLLMB": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-54",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B083TBWLPR": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-sparse-55",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08NSTS1TM": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-72",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09C5TBQQ2": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-73",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07RRN9GZY": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-cold-21",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B086W7PH7N": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-74",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B00IO62DO8": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-75",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0C571K6X5": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-76",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B01FFACQYW": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-cold-22",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B01KG57RIG": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-77",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08TGXFZJT": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-78",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09ZD2G75S": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-79",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07R4SPKVM": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-80",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0BYMMJBSC": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-81",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07RLLP698": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "RankTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-cold-23",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B095WN7D2T": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-sparse-56",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B00C6A1IB2": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-82",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0989VJ8KY": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-83",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07823T5BG": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-84",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07416LZDH": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-cold-24",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0BMQD4ZWR": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-85",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09QS7P4RQ": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-86",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B00354951S": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-87",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07XZJ1V1P": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-88",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0BH13KJ64": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-89",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08F9LN79L": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-90",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08XLGVVVX": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "SearchTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-91",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0861S37C3": {
+    "stage": "fetched",
+    "in_tools": [
+     "FilterTool",
+     "LookupTool"
+    ]
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-92",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B0939MWKDK": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-sparse-57",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07R32PZZ6": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-93",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08FD52RR6": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-58",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08CK31S42": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-94",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08SQBMV1H": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-95",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B01NAZ27PM": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-96",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07TZGV19Z": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-59",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07QH53F42": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-97",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09PDL84HF": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-98",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07R8GCP7D": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-60",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07TBBB9BQ": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-warm-99",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08NT5JQPD": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-cold-25",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B01LAFEDEW": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-100",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07VXGNHWY": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-101",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B092QF2K74": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-cold-26",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08Q7RDZ27": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-61",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09BN2VKJG": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ },
+ {
+  "request_id": "descriptive-cold-27",
+  "kind": "descriptive",
+  "segment": "cold",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B08CY958PD": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-102",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B07D3ZFTMW": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-62",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B081XSL347": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-sparse-63",
+  "kind": "descriptive",
+  "segment": "sparse",
+  "miss": true,
+  "task_success": true,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B09L423J1Q": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": [
+   "FilterTool",
+   "LookupTool"
+  ]
+ },
+ {
+  "request_id": "descriptive-warm-103",
+  "kind": "descriptive",
+  "segment": "warm",
+  "miss": true,
+  "task_success": false,
+  "recall@10": 0.0,
+  "n_targets": 1,
+  "targets": {
+   "Electronics::B088BKY69Y": {
+    "stage": "never",
+    "in_tools": []
+   }
+  },
+  "plan_tools": []
+ }
+]

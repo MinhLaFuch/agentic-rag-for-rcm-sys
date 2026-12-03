@@ -1,0 +1,214 @@
+{
+ "n_targets": 191,
+ "top_fetch": 1500,
+ "miss_sentinel": 1501,
+ "mean_rank_note": "mean over ranks with >1500 censored to 1501",
+ "metrics_arm_x_qvar": {
+  "prod|dict_en": {
+   "n": 191,
+   "recall@10": 0.0419,
+   "recall@50": 0.0681,
+   "recall@200": 0.1257,
+   "mean_rank_censored1501": 1181.3,
+   "n_in_top1500": 59
+  },
+  "brand|dict_en": {
+   "n": 191,
+   "recall@10": 0.0366,
+   "recall@50": 0.0733,
+   "recall@200": 0.1257,
+   "mean_rank_censored1501": 1186.4,
+   "n_in_top1500": 59
+  },
+  "feat|dict_en": {
+   "n": 191,
+   "recall@10": 0.0157,
+   "recall@50": 0.0366,
+   "recall@200": 0.1047,
+   "mean_rank_censored1501": 1231.2,
+   "n_in_top1500": 50
+  },
+  "feat_desc|dict_en": {
+   "n": 191,
+   "recall@10": 0.0157,
+   "recall@50": 0.0524,
+   "recall@200": 0.089,
+   "mean_rank_censored1501": 1230.2,
+   "n_in_top1500": 50
+  },
+  "prod|bench_en": {
+   "n": 191,
+   "recall@10": 0.1675,
+   "recall@50": 0.3455,
+   "recall@200": 0.6387,
+   "mean_rank_censored1501": 377.5,
+   "n_in_top1500": 167
+  },
+  "brand|bench_en": {
+   "n": 191,
+   "recall@10": 0.1728,
+   "recall@50": 0.3455,
+   "recall@200": 0.6387,
+   "mean_rank_censored1501": 380.5,
+   "n_in_top1500": 167
+  },
+  "feat|bench_en": {
+   "n": 191,
+   "recall@10": 0.1204,
+   "recall@50": 0.3246,
+   "recall@200": 0.5288,
+   "mean_rank_censored1501": 440.4,
+   "n_in_top1500": 162
+  },
+  "feat_desc|bench_en": {
+   "n": 191,
+   "recall@10": 0.1361,
+   "recall@50": 0.3665,
+   "recall@200": 0.5445,
+   "mean_rank_censored1501": 404.5,
+   "n_in_top1500": 167
+  },
+  "prod|vi_raw": {
+   "n": 191,
+   "recall@10": 0.0052,
+   "recall@50": 0.0314,
+   "recall@200": 0.089,
+   "mean_rank_censored1501": 1315.1,
+   "n_in_top1500": 34
+  },
+  "brand|vi_raw": {
+   "n": 191,
+   "recall@10": 0.0052,
+   "recall@50": 0.0262,
+   "recall@200": 0.089,
+   "mean_rank_censored1501": 1321.1,
+   "n_in_top1500": 32
+  },
+  "feat|vi_raw": {
+   "n": 0
+  },
+  "feat_desc|vi_raw": {
+   "n": 0
+  }
+ },
+ "paired_deltas_vs_prod": {
+  "brand|dict_en": {
+   "n": 191,
+   "mean_rank_delta": -5.11,
+   "median_rank_delta": 0.0,
+   "pct_improved": 8.4,
+   "pct_worse": 17.3,
+   "flips_into_top200": 0,
+   "flips_out_of_top200": 0
+  },
+  "feat|dict_en": {
+   "n": 191,
+   "mean_rank_delta": -49.95,
+   "median_rank_delta": 0.0,
+   "pct_improved": 12.6,
+   "pct_worse": 21.5,
+   "flips_into_top200": 4,
+   "flips_out_of_top200": 8
+  },
+  "feat_desc|dict_en": {
+   "n": 191,
+   "mean_rank_delta": -48.95,
+   "median_rank_delta": 0.0,
+   "pct_improved": 13.1,
+   "pct_worse": 22.0,
+   "flips_into_top200": 3,
+   "flips_out_of_top200": 10
+  },
+  "brand|bench_en": {
+   "n": 191,
+   "mean_rank_delta": -3.01,
+   "median_rank_delta": 0.0,
+   "pct_improved": 32.5,
+   "pct_worse": 31.9,
+   "flips_into_top200": 0,
+   "flips_out_of_top200": 0
+  },
+  "feat|bench_en": {
+   "n": 191,
+   "mean_rank_delta": -62.85,
+   "median_rank_delta": -5.0,
+   "pct_improved": 35.6,
+   "pct_worse": 54.5,
+   "flips_into_top200": 11,
+   "flips_out_of_top200": 32
+  },
+  "feat_desc|bench_en": {
+   "n": 191,
+   "mean_rank_delta": -26.99,
+   "median_rank_delta": -3.0,
+   "pct_improved": 37.7,
+   "pct_worse": 53.9,
+   "flips_into_top200": 15,
+   "flips_out_of_top200": 33
+  },
+  "brand|vi_raw": {
+   "n": 191,
+   "mean_rank_delta": -5.98,
+   "median_rank_delta": 0.0,
+   "pct_improved": 2.1,
+   "pct_worse": 13.6,
+   "flips_into_top200": 0,
+   "flips_out_of_top200": 0
+  },
+  "feat|vi_raw": {
+   "n": 0,
+   "mean_rank_delta": NaN,
+   "median_rank_delta": NaN,
+   "pct_improved": NaN,
+   "pct_worse": NaN,
+   "flips_into_top200": 0,
+   "flips_out_of_top200": 0
+  },
+  "feat_desc|vi_raw": {
+   "n": 0,
+   "mean_rank_delta": NaN,
+   "median_rank_delta": NaN,
+   "pct_improved": NaN,
+   "pct_worse": NaN,
+   "flips_into_top200": 0,
+   "flips_out_of_top200": 0
+  }
+ },
+ "paired_deltas_feat_vs_brand": {
+  "feat_vs_brand|dict_en": {
+   "n": 191,
+   "mean_rank_delta": -44.84,
+   "pct_improved": 12.6,
+   "pct_worse": 21.5,
+   "flips_into_top200": 4,
+   "flips_out_of_top200": 8
+  },
+  "feat_vs_brand|bench_en": {
+   "n": 191,
+   "mean_rank_delta": -59.84,
+   "pct_improved": 35.6,
+   "pct_worse": 55.0,
+   "flips_into_top200": 11,
+   "flips_out_of_top200": 32
+  },
+  "feat_vs_brand|vi_raw": {
+   "n": 0,
+   "mean_rank_delta": NaN,
+   "pct_improved": NaN,
+   "pct_worse": NaN,
+   "flips_into_top200": 0,
+   "flips_out_of_top200": 0
+  }
+ },
+ "query_notes": {
+  "dict_en": "VI request text -> VietnameseQueryTranslator dict path (production fallback; no LLM env configured)",
+  "bench_en": "EN keywords, LLM-translated per-target descriptive query from retrieval_benchmark (semi-oracle upper bound)",
+  "vi_raw": "untranslated VI request text"
+ },
+ "arm_notes": {
+  "prod": "current items_fts (title,store,main_category,categories)",
+  "brand": "rebuild schema minus features (title,store,brand,main_category,categories)",
+  "feat": "rebuild schema (adds features) — commit 8d6c2dc",
+  "feat_desc": "feat + first 1000 chars of description (exploratory; NOT in the committed schema)"
+ }
+}

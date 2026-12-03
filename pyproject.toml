@@ -29,12 +29,12 @@ requires = ["setuptools>=68,<75"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["."]
 include = ["package*"]
 
 [tool.pytest.ini_options]
-testpaths = ["src/tests"]
-pythonpath = ["src"]
+testpaths = ["tests"]
+pythonpath = ["."]
 markers = [
     "integration: marks tests that require real components but synthetic data",
 ]

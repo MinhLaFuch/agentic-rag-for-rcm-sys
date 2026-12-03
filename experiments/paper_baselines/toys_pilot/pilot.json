@@ -1,0 +1,41 @@
+{
+  "method": "independent_train_popularity",
+  "manifest_hash": "a54174c765189b2eae759c98a5be9d0f3a9b5e510db1b1c22d8dff0d5204cd38",
+  "protocols": {
+    "pool10_uniform": {
+      "denominator": 50,
+      "errors": {},
+      "metrics": {
+        "HR@1": 0.68,
+        "HR@5": 0.96,
+        "NDCG@5": 0.8327842901458756,
+        "NDCG@10": 0.8454715567258217,
+        "MRR": 0.795079365079365
+      }
+    },
+    "pool20_uniform": {
+      "denominator": 50,
+      "errors": {},
+      "metrics": {
+        "HR@1": 0.52,
+        "HR@5": 0.84,
+        "NDCG@5": 0.7034130130372273,
+        "NDCG@10": 0.7494631969611855,
+        "NDCG@20": 0.7542594462925482,
+        "MRR": 0.6773034547152195
+      }
+    },
+    "pool100_uniform": {
+      "denominator": 50,
+      "errors": {},
+      "metrics": {
+        "HR@1": 0.26,
+        "HR@5": 0.66,
+        "NDCG@5": 0.4632116909239818,
+        "NDCG@10": 0.4953529986950828,
+        "NDCG@20": 0.520570639255492,
+        "MRR": 0.42233131072308666
+      }
+    }
+  }
+}
