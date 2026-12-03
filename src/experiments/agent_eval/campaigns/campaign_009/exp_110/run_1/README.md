@@ -1,9 +1,0 @@
-# run_1
-
-- timestamp: 2026-11-30T12:11:46.938790+00:00
-- seed: 42
-- git_commit: 001f560dc11551f0891bc1611aea71c5595f6761
-- runtime_seconds: 3498.33
-- dataset: {"tag": "multi_domain", "splits_dir": "C:\\Users\\ph181\\Documents\\Repositories\\agentic-rag-for-rcm-sys\\src\\resource\\splits\\multi_domain", "eval_on": "validation", "num_users": 22254955, "num_items": 2520553, "metadata_coverage": 1.0, "n_requests": 348, "profile_as_of_timestamp": 1617737606549, "mapping_hash": "8cf6e2a42e8332855c470fd13d357077af5e62d640cecdb5a670a87126241407", "user_mapping_hash": "f5c243b92088617dce0ed6c8b8927d8b499ae06562fc48390051a669e50dc1d7", "mapping_hash_protocol": "sorted_key_index_json_v1", "split_files": {"train": {"path": "C:\\Users\\ph181\\Documents\\Repositories\\agentic-rag-for-rcm-sys\\src\\resource\\splits\\multi_domain\\train.parquet", "size_bytes": 1482422306, "mtime_ns": 1795844846062300800, "sha256": "6e6cd4c5ef27257543a751fe311b16855ee29296afc1505969034549dcf46b94"}, "validation": {"path": "C:\\Users\\ph181\\Documents\\Repositories\\agentic-rag-for-rcm-sys\\src\\resource\\splits\\multi_domain\\validation.parquet", "size_bytes": 293552357, "mtime_ns": 1795844846069773100, "sha256": "a53d79a04af8dae087ba9e2feb3637d0876da79baf0fa2fa449e272e8f4afede"}, "test": {"path": "C:\\Users\\ph181\\Documents\\Repositories\\agentic-rag-for-rcm-sys\\src\\resource\\splits\\multi_domain\\test.parquet", "size_bytes": 263947149, "mtime_ns": 1795844846076791900, "sha256": "1e433f4cfb3c9b01d2fc6de86bb11837d1465d13671ff7aa01bce5eefbeef172"}}}
-
-Kinds ['constrained', 'cold_text', 'exclusion', 'descriptive'] take their constraints/exclusions from held-out items: an ORACLE upper bound, never report them as real-query results. 'similar' and 'personalized' use fit history only. Ambiguous requests have no ground truth; their success = the agent asked a question instead of acting.
