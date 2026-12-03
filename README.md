@@ -18,7 +18,7 @@ Hệ gợi ý sản phẩm dựa trên LLM-agent trên corpus đa miền **Amazo
 - **Reflect rounds** — tự sửa kế hoạch khi retrieval cho kết quả kém
 - **`planner_memory`** — tùy chọn điều kiện hóa theo profile người dùng
 - **Multi-turn session** — hội thoại nhiều lượt với session state (constraints, exclusions, shown items)
-- **Đánh giá đầy đủ** — HR@K, NDCG@K, MRR, paired bootstrap, LLM-judge, ablation campaigns
+- **Đánh giá đầy đủ** — HR@K, NDCG@K, MRR, paired bootstrap, ablation campaigns
 
 ## Kiến trúc
 
@@ -71,16 +71,30 @@ JEV_API_KEY=
 
 ## Dữ liệu
 
-Code đọc dữ liệu đã xử lý từ thư mục `resource/` (không nằm trong repository — ~23GB).
+Code đọc dữ liệu đã xử lý từ thư mục `resource/` (cần được tạo ra khi sử dụng data — không nằm trong repository, ~23GB).
 
-Dataset gốc là **Amazon Reviews 2023** (public — https://amazon-reviews-2023.github.io/), gồm 3 miền: Electronics, Toys_and_Games, Video_Games. Pipeline build lại:
+Dataset gốc là **Amazon Reviews 2023** (public — https://amazon-reviews-2023.github.io/), gồm 3 miền: Electronics, Toys_and_Games, Video_Games.
+
+**Bỏ data raw vào `resource/raw/`** với đúng tên file (tải từ link reviews + metadata của từng miền trên trang dataset):
+
+```
+resource/raw/
+  Electronics.jsonl.gz          # reviews
+  meta_Electronics.jsonl.gz     # item metadata
+  Toys_and_Games.jsonl.gz
+  meta_Toys_and_Games.jsonl.gz
+  Video_Games.jsonl.gz
+  meta_Video_Games.jsonl.gz
+```
+
+Sau đó chạy pipeline để build `cleaned → filtered → mapped → splits → item_knn → corpus`:
 
 ```bash
 PYTHONPATH=. python scripts/data_pipeline/run_pipeline.py --stages all --domain Video_Games
 # lặp lại cho Toys_and_Games, Electronics; bỏ --domain để build merged bundle
 ```
 
-Xem `configs/data.yaml` để biết layout `resource/` mong đợi.
+Layout đầy đủ xem `configs/path/data_paths.yaml`.
 
 ## Cách chạy
 
