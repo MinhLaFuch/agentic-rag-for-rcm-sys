@@ -1,96 +1,114 @@
-# Agentic RAG for E-Commerce Recommendation
+# Agentic RAG cho Hệ Gợi ý Thương mại Điện tử
 
-An LLM-agent-based recommendation system over a multi-domain Amazon Reviews 2023 corpus — combining collaborative filtering, dense/lexical retrieval, and a tool-using planner agent with spec distillation, reflection, and optional user-memory.
+Hệ gợi ý sản phẩm dựa trên LLM-agent trên corpus đa miền **Amazon Reviews 2023** — kết hợp collaborative filtering, dense/lexical retrieval, và planner agent sử dụng tools với spec distillation, reflection và user-memory tùy chọn.
 
-**Course project** — Information Technology, Semester 1 (2026–2027)
-**Topic**: Research and application of Agentic RAG models in a personalized shopping recommendation system for Vietnamese e-commerce.
+**Đồ án CNTT 2 — HK2 2025-2026**
 
 | | |
 |---|---|
-| Team | mê ngủ nướng |
-| Members | Đặng Hồ Thiên Phúc — 52300145 · Trần Phạm Anh Quân — 52300150 |
+| Nhóm | mê ngủ nướng |
+| Thành viên | Đặng Hồ Thiên Phúc — 52300145 · Trần Phạm Anh Quân — 52300150 |
 
 ---
 
-## Features
+## Tính năng
 
-- **Tool-using planner agent** — LLM plans retrieval/ranking tool calls (SQL filters, semantic search, ItemKNN, memory) instead of a fixed pipeline
-- **`distill_spec`** — natural-language request → structured item spec (categories, price, exclusions) before retrieval
-- **Reflect rounds** — optional self-correction when retrieval yields poor results
-- **`planner_memory`** — optional user-profile memory conditioning
-- **Hybrid retrieval** — SQLite FTS5/BM25 + dense embeddings + ItemKNN collaborative signal, causally visibility-filtered
-- **Multi-domain corpus** — Video_Games + Toys_and_Games + Electronics (~2.6M items), temporal train/validation/test split with leakage checks
+- **Planner agent dùng tools** — LLM lập kế hoạch gọi các tool retrieval/ranking (SQL filter, semantic search, ItemKNN, memory) thay vì pipeline cố định
+- **`distill_spec`** — chuyển yêu cầu ngôn ngữ tự nhiên thành spec có cấu trúc (categories, price, exclusions) trước khi retrieval
+- **Reflect rounds** — tự sửa kế hoạch khi retrieval cho kết quả kém
+- **`planner_memory`** — tùy chọn điều kiện hóa theo profile người dùng
+- **Multi-turn session** — hội thoại nhiều lượt với session state (constraints, exclusions, shown items)
+- **Đánh giá đầy đủ** — HR@K, NDCG@K, MRR, paired bootstrap, LLM-judge, ablation campaigns
 
-## Evaluation
+## Kiến trúc
 
-Full campaign infrastructure: trajectory scoring, component benchmarks, campaign runner, multi-turn eval, JEV LLM-judge, and **pool-protocol metrics** for literature comparison (HR/NDCG/MRR/Recall on 10/20/50-item candidate pools).
-
-Latest campaign — **campaign_009**: complete 8-cell factorial ablation (`planner/planner_memory` × `reflect` × `distill_spec`), 348 paired requests per cell, bootstrap CIs + McNemar tests:
-
-| Component | Effect |
-|---|---|
-| `distill_spec` | **+0.56 to +0.87 task_success** on descriptive requests (p<0.001) — without it, descriptive success = 0 |
-| `reflect` | +0.24 to +0.31 on descriptive, **only when distill is on** (interaction) |
-| `planner_memory` | No gain; **−0.43 to −0.78 on exclusion** (p<0.001) — memory biases toward history-consistent items |
-
-Pool-protocol (shipped config, domain-matched pool-10): **HR@5 = 0.799, MRR = 0.639** — in the range of published MemRec/ItemRAG-style results.
-
-📄 Full writeup: [`src/docs/investigations/POOL_EVAL_RESULTS.md`](src/docs/investigations/POOL_EVAL_RESULTS.md)
-
-## Quickstart
-
-```bash
-pip install -e .          # from repo root; or reuse the existing .venv in src/
-# configure LLM keys in src/.env (see .env usage in src/docs/REPO_GUIDE.md)
-cd src && python -m pytest -q   # test suite
+```
+request → planner (LLM) → plan steps → tools → candidates → scorer → answer composer (LLM, grounded)
+                ↑ reflect_rounds (tùy chọn)         ↑ memory tool (tùy chọn)
 ```
 
-Run an eval cell (example — see `src/docs/REPO_GUIDE.md` for the full guide):
+## Cấu trúc repository
+
+```
+├── package/       # code chính: corpus, recommenders, tools, agents, evaluation, inference, demo
+├── configs/       # toàn bộ cấu hình YAML (data, agent, eval) — single source of truth
+├── scripts/       # data_pipeline/, evaluation/, demo/
+├── tests/         # unit + integration tests
+├── benchmarks/    # benchmark configs và paper-baseline reproductions
+├── pyproject.toml # định nghĩa package + dependencies
+└── README.md
+```
+
+## Yêu cầu
+
+- Python 3.12
+- Dependencies xem mục Cài đặt
+
+## Cài đặt
 
 ```bash
-cd src
+python -m venv .venv
+.venv\Scripts\activate            # Windows
+# source .venv/bin/activate       # Linux/macOS
+
+pip install -e .                  # core dependencies
+pip install -e ".[dev]"           # + pytest (chạy tests)
+pip install -e ".[demo]"          # + gradio (demo UI)
+pip install -e ".[ann]"           # + faiss-cpu (dense retrieval)
+# embeddings cần thêm: torch, sentence-transformers, scikit-learn
+```
+
+### Cấu hình LLM
+
+Tạo file `.env` ở thư mục gốc (không commit file này):
+
+```
+LLM_BASE_URL=https://your-openai-compatible-endpoint/v1
+LLM_API_KEY=your-key
+JEV_BASE_URL=                       # tùy chọn — chỉ cần cho LLM-as-judge eval
+JEV_API_KEY=
+```
+
+## Dữ liệu
+
+Code đọc dữ liệu đã xử lý từ thư mục `resource/` (không nằm trong repository — ~23GB).
+
+Dataset gốc là **Amazon Reviews 2023** (public — https://amazon-reviews-2023.github.io/), gồm 3 miền: Electronics, Toys_and_Games, Video_Games. Pipeline build lại:
+
+```bash
+PYTHONPATH=. python scripts/data_pipeline/run_pipeline.py --stages all --domain Video_Games
+# lặp lại cho Toys_and_Games, Electronics; bỏ --domain để build merged bundle
+```
+
+Xem `configs/data.yaml` để biết layout `resource/` mong đợi.
+
+## Cách chạy
+
+### Tests
+
+```bash
+PYTHONPATH=. python -m pytest tests -q
+```
+
+### Demo UI (Gradio)
+
+```bash
+PYTHONPATH=. python scripts/demo/run_demo.py --domain Video_Games
+# mở http://127.0.0.1:7860
+```
+
+### Evaluation
+
+```bash
+# chạy 1 eval cell trên validation split
 PYTHONPATH=. python scripts/evaluation/run_agent_eval.py --eval-on validation --resume
 ```
 
-Rebuild `src/resource/` (~17GB, gitignored) from raw Amazon Reviews 2023:
+Cấu hình eval nằm trong `configs/eval/` — overlay YAML cho từng experiment.
 
-```bash
-cd src
-DOMAIN=Video_Games PYTHONPATH=. python scripts/data_pipeline/run_pipeline.py --stages all --domain Video_Games
-# repeat for Toys_and_Games, Electronics; omit --domain for the merged bundle
-```
+## Ghi chú
 
-## Repository layout
-
-```
-agentic-rag-for-rcm-sys/
-├── src/
-│   ├── package/       # corpus, recommenders, tools, agents, evaluation, inference
-│   ├── scripts/       # data_pipeline/, evaluation/, demo/
-│   ├── tests/         # unit + integration tests
-│   ├── configs/       # data.yaml, agent/, eval/ — single source of truth
-│   ├── docs/          # REPO_GUIDE + investigations/ + literature/
-│   ├── experiments/   # per-experiment trajectories, scores, metrics, ablations
-│   ├── resource/      # processed data (gitignored)
-│   └── benchmarks/    # benchmark configs/fixtures
-├── thesis_work/       # report writing workspace (docx, apply scripts)
-└── ../cloned_repos/   # third-party reference: 13 paper repos + PDFs (outside git)
-```
-
-## Documentation
-
-| Doc | Contents |
-|---|---|
-| [`src/docs/REPO_GUIDE.md`](src/docs/REPO_GUIDE.md) | Architecture, how to run, eval framework — **start here** |
-| [`src/docs/repo_reading.md`](src/docs/repo_reading.md) | Full repository reading |
-| [`src/docs/literature/`](src/docs/literature/) | Survey of paper repos, paper index, framework review |
-| [`src/docs/investigations/`](src/docs/investigations/) | Phase-by-phase investigation reports |
-| [`src/docs/BOTTLENECK.md`](src/docs/BOTTLENECK.md) | Known bottlenecks and limitations |
-
-## Design principles
-
-1. The LLM never replaces specialized ranking/retrieval models — it plans, reranks (bounded Top-K), and explains.
-2. No random splits for interaction data — temporal split only (`train < validation < test`), enforced by leakage checks.
-3. `DOMAIN` is never hard-coded in business logic.
-4. Every agent tool call is logged (timestamp, agent, action, tool, input hash, output, latency).
-5. Nothing is "done" without runnable code + passing tests + updated docs.
+- Inference mode `template` chạy được **không cần LLM** (test pipeline offline); mode `llm` cần endpoint trong `.env`
+- ANN/dense retrieval cần thêm `faiss-cpu` + `sentence-transformers` (phần optional)
+- Mọi config resolve qua `configs/` — không hard-code domain hay đường dẫn trong business logic
+- Temporal split only (`train < validation < test`) — không random split cho interaction data
