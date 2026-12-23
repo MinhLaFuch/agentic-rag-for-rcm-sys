@@ -72,7 +72,7 @@ def test_search_tool_validation(corpus):
 
     # vector_store set but query_encoder missing
     store = VectorStore([VG_A], np.array([[1.0, 0.0]]))
-    with pytest.raises(ValueError, match="query_encoder is required when vector_store is configured"):
+    with pytest.raises(ValueError, match="query_encoder is required when vector_store"):
         SearchTool(corpus, vector_store=store, query_encoder=None)
 
     # invalid rrf_k

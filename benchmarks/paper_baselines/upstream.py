@@ -1,4 +1,4 @@
-﻿"""Verify an external source checkout before running its code."""
+"""Verify an external source checkout before running its code."""
 
 import os
 import shutil

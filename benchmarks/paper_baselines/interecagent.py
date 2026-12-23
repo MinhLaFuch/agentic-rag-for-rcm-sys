@@ -1,4 +1,4 @@
-﻿"""Prepare and run the InteRecAgent one-turn fixed-candidate ranking baseline.
+"""Prepare and run the InteRecAgent one-turn fixed-candidate ranking baseline.
 
 This adapter preserves the paper's one-turn ranking task on the project's
 locked candidate pools. It prompts the pinned InteRecAgent ranking interface

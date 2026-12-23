@@ -24,6 +24,7 @@ import numpy as np
 from package.agents.rerank import ItemTextLoader, LLMReranker
 from package.agents.rerank.llm_reranker import _extract_json_object
 from package.api import LLMMessage, build_llm_provider
+from package.config.get_data_paths import get_data_paths
 from package.config.load_config import load_config
 from package.config.resolve_bundle_paths import resolve_bundle_paths
 from package.data.manifest import verify_tag_manifest
@@ -242,7 +243,7 @@ def main() -> None:
     ensure_utf8_stdout()
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--requests", type=Path,
-                    default=Path("experiments/agent_eval/campaigns/campaign_005/exp_5_agents_planner_inference_mode_template_reflect_rounds_0_multi_turn_True/run_1/requests.jsonl"))
+                    default=get_data_paths().experiments_dir / "agent_eval/campaigns/campaign_005/exp_5_agents_planner_inference_mode_template_reflect_rounds_0_multi_turn_True/run_1/requests.jsonl")
     ap.add_argument("--n-cases", type=int, default=48)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--spec", default="pool100_uniform")
@@ -255,7 +256,7 @@ def main() -> None:
                          "listwise_itemmem = listwise + per-candidate itemknn "
                          "neighbor titles (also_bought)")
     ap.add_argument("--output", type=Path,
-                    default=Path("experiments/investigations/rerank_diagnose"))
+                    default=get_data_paths().experiments_dir / "investigations/rerank_diagnose")
     args = ap.parse_args()
 
     data_paths = resolve_bundle_paths()

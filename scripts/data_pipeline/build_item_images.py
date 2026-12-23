@@ -23,6 +23,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from package.config import get_data_paths
+
 
 def iter_meta(path: Path):
     with gzip.open(path, "rt", encoding="utf-8") as f:
@@ -56,9 +58,9 @@ def extract_image_url(row: dict) -> str | None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--raw-dir", type=Path, default=Path("resource/raw"))
+    ap.add_argument("--raw-dir", type=Path, default=get_data_paths().raw_dir)
     ap.add_argument("--mapped", type=Path,
-                    default=Path("resource/mapped/multi_domain/item2id.json"),
+                    default=get_data_paths().mapped_dir / "item2id.json",
                     help="item2id.json used to filter item_ids (pass empty string to skip)")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--domains", nargs="*", default=None,

@@ -31,7 +31,7 @@ def main():
         try:version=importlib.metadata.version(name) if available else None
         except importlib.metadata.PackageNotFoundError:version='unknown'
         packages[name]=dict(import_spec_available=available,version=version)
-    corpus=paths.corpus_path if hasattr(paths,'corpus_path') else Path('resource/corpus')/('corpus_'+d['tag']+'.sqlite')
+    corpus=paths.corpus_path if hasattr(paths,'corpus_path') else paths.raw_dir.parent/'corpus'/('corpus_'+d['tag']+'.sqlite')
     corpus=Path(corpus)
     conn=sqlite3.connect(corpus.resolve().as_uri()+'?mode=ro',uri=True)
     conn.execute('PRAGMA query_only=ON');catalog_items=conn.execute('SELECT COUNT(*) FROM items').fetchone()[0];conn.close()

@@ -39,6 +39,7 @@ from package.data.loader import load_item_metadata
 from package.data.mapping import load_mappings
 from package.data.split import split_path
 from package.corpus import ItemCorpus
+from package.corpus.item_corpus import offline_select_budget
 from package.tools import SimilarTool, RankTool, LookupTool, FilterTool
 from package.recommenders import ItemKNNRecommender, PopularityRecommender
 from package.tools.scoring import BaselineScorer
@@ -204,7 +205,14 @@ def run(args: argparse.Namespace, data_paths: DataPaths) -> None:
     else:
         print("  (skipped SimilarTool: needs tool_validation.model = knn)")
 
-    pool = sql(filters={"exclude_item_ids": [id2item[i] for i in hist]}, limit=200)
+    # Offline validation: the 5s agent-facing SQL budget is too tight for a
+    # cold rating_number sort over the full catalog right after the KNN fit.
+    with offline_select_budget(60):
+        pool = sql(filters={"exclude_item_ids": [id2item[i] for i in hist]}, limit=200)
+    if not pool.ok:
+        print(f"  FilterTool pool query failed: {pool.error}")
+        check("FilterTool pool query for RankTool", False, str(pool.error)[:200])
+        sys.exit(1)
     r = reco(user_id=demo_user, candidates=pool.data["candidates"], top_k=5)
     show_result("RankTool: rank FilterTool's top-200 for the user", r, "ranked")
     if r.ok:

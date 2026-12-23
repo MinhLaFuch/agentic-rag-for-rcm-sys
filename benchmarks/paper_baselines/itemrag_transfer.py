@@ -1,4 +1,4 @@
-﻿"""Package and verify the allowlisted ItemRAG inputs for a remote run."""
+"""Package and verify the allowlisted ItemRAG inputs for a remote run."""
 
 import argparse
 import hashlib

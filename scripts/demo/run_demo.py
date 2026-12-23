@@ -35,6 +35,8 @@ from package.demo import (
 )
 from package.utils import ensure_utf8_stdout
 
+AGENT_MODE = "planner"  # UI cố định Planner (LLM); Type1 vẫn còn trong backend
+
 
 def parse_args() -> argparse.Namespace:
     ap = argparse.ArgumentParser(description="Demo UI for LLM agent recommender system")
@@ -68,52 +70,28 @@ def build_ui(
 
     # --- Main container ---
     with gr.Blocks(title="Demo LLM Agent Recommender System") as demo:
-        gr.Markdown("# Demo LLM Agent Recommender System")
-
-        # --- Warnings ---
-        gr.Markdown("💬 **Multi-turn demo**: Planner remembers this conversation (shown items, constraints, feedback). "
-                    "Type1 is single-turn only. Use **New conversation** to reset.")
-
-        # --- Input ---
-        with gr.Row():
-            with gr.Column(scale=1):
-                profile_dropdown = gr.Dropdown(
-                    label="Profile",
-                    choices=profile_choices,
-                    value=default_profile_id,
-                    interactive=True,
-                )
-                profile_card = gr.Markdown(label="Profile Card")
-
-            with gr.Column(scale=3):
-                request_input = gr.Textbox(
-                    label="Request",
-                    placeholder="e.g., Recommend 5 products similar to Video_Games::B00...",
-                    lines=3,
-                )
-                with gr.Accordion("Sample requests", open=False):
-                    for kind, text in sample_requests("vi").items():
-                        gr.Button(
-                            f"{kind}",
-                            size="sm",
-                        ).click(
-                            lambda t=text: t,
-                            outputs=request_input,
-                        )
-
-        # --- Toggles ---
-        with gr.Row():
-            memory_toggle = gr.Checkbox(label="Memory (agent can read profile memory)", value=False)
-            multiturn_toggle = gr.Checkbox(label="Multi-turn (planner remembers conversation)", value=True)
-            reflect_toggle = gr.Radio(
-                choices=[("Off (0)", 0), ("On (1)", 1)],
-                value=0,
-                label="Reflect (fix plan on error)",
+        with gr.Sidebar("Settings", open=True):
+            profile_dropdown = gr.Dropdown(
+                label="Profile",
+                choices=profile_choices,
+                value=default_profile_id,
+                interactive=True,
             )
-            mode_radio = gr.Radio(
-                choices=[("Planner (LLM)", "planner"), ("Type1 (no LLM)", "type1")],
-                value="planner",
-                label="Agent mode",
+            profile_card = gr.Markdown(label="Profile Card")
+            memory_toggle = gr.Checkbox(
+                label="Memory",
+                info="Agent can read profile memory",
+                value=False,
+            )
+            multiturn_toggle = gr.Checkbox(
+                label="Multi-turn",
+                info="Planner remembers this conversation",
+                value=True,
+            )
+            reflect_toggle = gr.Checkbox(
+                label="Reflect",
+                info="Fix plan on error",
+                value=False,
             )
             inference_radio = gr.Radio(
                 choices=[("LLM", "llm"), ("Template", "template")],
@@ -121,49 +99,67 @@ def build_ui(
                 label="Inference",
             )
 
-        # --- Submit button ---
-        submit_btn = gr.Button("Submit", variant="primary", size="lg")
+        with gr.Column():
+            gr.Markdown("# Demo LLM Agent Recommender System")
 
-        # --- Results (tabs) ---
-        with gr.Tabs():
-            with gr.TabItem("Response"):
-                with gr.Row():
-                    status_output = gr.Markdown(label="Status")
-                with gr.Row():
-                    text_output = gr.Markdown(label="Response")
-                with gr.Row():
-                    items_table = gr.Dataframe(
-                        label="Recommended items",
-                        headers=["Name", "Domain", "Price", "Rating", "Store"],
-                        datatype=["str", "str", "str", "str", "str"],
+            # --- Input ---
+            request_input = gr.Textbox(
+                label="Request",
+                placeholder="e.g., Recommend 5 products similar to Video_Games::B00...",
+                lines=3,
+            )
+            with gr.Row():
+                submit_btn = gr.Button("Submit", variant="primary", scale=4)
+                new_conversation_btn = gr.Button("New conversation", scale=1)
+            with gr.Accordion("Sample requests", open=False):
+                for kind, text in sample_requests("vi").items():
+                    gr.Button(
+                        f"{kind}",
+                        size="sm",
+                    ).click(
+                        lambda t=text: t,
+                        outputs=request_input,
                     )
-                    items_gallery = gr.Gallery(
-                        label="Item images",
-                        columns=5,
-                        height="auto",
-                        object_fit="contain",
+
+            # --- Results (tabs) ---
+            with gr.Tabs():
+                with gr.TabItem("Response"):
+                    with gr.Row():
+                        status_output = gr.Markdown(label="Status")
+                    with gr.Row():
+                        text_output = gr.Markdown(label="Response")
+                    with gr.Row():
+                        items_table = gr.Dataframe(
+                            label="Recommended items",
+                            headers=["Name", "Domain", "Price", "Rating", "Store"],
+                            datatype=["str", "str", "str", "str", "str"],
+                        )
+                        items_gallery = gr.Gallery(
+                            label="Item images",
+                            columns=5,
+                            height="auto",
+                            object_fit="contain",
+                        )
+
+                with gr.TabItem("Memory"):
+                    memory_output = gr.Markdown(label="Memory")
+
+                with gr.TabItem("Trace"):
+                    with gr.Accordion("Execution trace (plan JSON, step logs, usage)", open=True):
+                        trace_output = gr.Markdown(label="Trace")
+
+                with gr.TabItem("History"):
+                    with gr.Row():
+                        clear_history_btn = gr.Button("Clear history", size="sm")
+                    turn_history = gr.Dataframe(
+                        label="Turn history",
+                        headers=["Turn", "Profile", "Memory", "MemoryTool called?", "Tool sequence", "Status", "#Items"],
+                        datatype=["number", "str", "str", "str", "str", "str", "number"],
+                        row_count=5,
+                        column_count=7,
                     )
-
-            with gr.TabItem("Memory"):
-                memory_output = gr.Markdown(label="Memory")
-
-            with gr.TabItem("Trace"):
-                with gr.Accordion("Execution trace (plan JSON, step logs, usage)", open=True):
-                    trace_output = gr.Markdown(label="Trace")
-
-        # --- Turn history ---
-        with gr.Row():
-            clear_history_btn = gr.Button("Clear history", size="sm")
-            new_conversation_btn = gr.Button("New conversation", size="sm")
-        turn_history = gr.Dataframe(
-            label="Turn history",
-            headers=["Turn", "Profile", "Memory", "MemoryTool called?", "Tool sequence", "Status", "#Items"],
-            datatype=["number", "str", "str", "str", "str", "str", "number"],
-            row_count=5,
-            column_count=7,
-        )
-        turn_history_state = gr.State(value=[])  # Store history as list of dicts
-        session_key_state = gr.State(value=uuid.uuid4().hex[:12])  # conversation id for multi-turn
+            turn_history_state = gr.State(value=[])  # Store history as list of dicts
+            session_key_state = gr.State(value=uuid.uuid4().hex[:12])  # conversation id for multi-turn
 
         # --- Event handlers ---
         def on_profile_change(profile_id: str) -> str:
@@ -187,8 +183,7 @@ def build_ui(
             request_text: str,
             use_memory: bool,
             multiturn: bool,
-            reflect_rounds: int,
-            mode: str,
+            reflect: bool,
             inference_mode: str,
             history: list,
             session_key: str,
@@ -212,9 +207,9 @@ def build_ui(
             demo_request = DemoRequest(
                 user_id=user_id,
                 text=request_text.strip(),
-                reflect_rounds=reflect_rounds,
+                reflect_rounds=int(reflect),
                 use_memory=use_memory,
-                mode=mode,
+                mode=AGENT_MODE,
                 inference_mode=inference_mode,
                 profile_id=profile_id,
                 session_key=session_key if multiturn else None,
@@ -246,8 +241,6 @@ def build_ui(
 
             # Format memory
             memory_md = format_memory(result.memory) if result.memory else "No memory data"
-            if mode == "type1":
-                memory_md = "Memory not used in Type1 mode"
 
             # Update turn history
             tool_sequence = " → ".join([s.get("tool", "?") for s in result.trace.steps]) if result.trace else ""
@@ -291,7 +284,7 @@ def build_ui(
 
         submit_btn.click(
             fn=on_submit,
-            inputs=[profile_dropdown, request_input, memory_toggle, multiturn_toggle, reflect_toggle, mode_radio, inference_radio, turn_history_state, session_key_state],
+            inputs=[profile_dropdown, request_input, memory_toggle, multiturn_toggle, reflect_toggle, inference_radio, turn_history_state, session_key_state],
             outputs=[status_output, text_output, items_table, items_gallery, trace_output, memory_output, turn_history_state],
         )
 

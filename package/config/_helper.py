@@ -16,6 +16,31 @@ from ._constants import CONFIG_DIR, ENV_VAR_PATTERN, PROJECT_ROOT
 # keys are config names ("agent/agent_eval"), values mirror the file's own content.
 OVERLAY_ENV_VAR = "CONFIG_OVERLAY_PATH"
 
+
+def _load_dotenv(path: Path = PROJECT_ROOT / ".env") -> None:
+    """Populate os.environ from a .env file (KEY=VALUE lines).
+
+    Real environment variables always win; missing file is fine.
+    """
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return
+    for line in lines:
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        key = key.strip()
+        if key.startswith("export "):
+            key = key[7:].strip()
+        value = value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
+_load_dotenv()
+
 def _interpolate_env(value: Any) -> Any:
     if isinstance(value, str):
         def _replace(match: re.Match) -> str:

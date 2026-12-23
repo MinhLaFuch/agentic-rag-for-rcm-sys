@@ -1,4 +1,4 @@
-﻿"""Measure cross-domain user coverage from cleaned and temporal split artifacts."""
+"""Measure cross-domain user coverage from cleaned and temporal split artifacts."""
 
 import argparse
 import json
@@ -8,6 +8,8 @@ from pathlib import Path
 import matplotlib
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
+
+from package.config import get_data_paths
 
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt
@@ -96,9 +98,9 @@ def plot_counts(results, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--resource", type=Path, default=ROOT / "resource")
+    parser.add_argument("--resource", type=Path, default=get_data_paths().raw_dir.parent)
     parser.add_argument("--tag", default="multi_domain_v2_audit_20261030")
-    parser.add_argument("--output", type=Path, default=ROOT / "experiments" / "user_id_coverage")
+    parser.add_argument("--output", type=Path, default=get_data_paths().experiments_dir / "user_id_coverage")
     parser.add_argument("--candidate-trio", nargs=3, action="append", default=[],
                         help="Compare another trio using cleaned parquet at the same cutoff")
     args = parser.parse_args()

@@ -26,6 +26,10 @@ ALLOWED_EXCEPTIONS: set[tuple[str, str]] = {
     # DistillTool validates extractor output against the same Spec schema the
     # evaluation scores with — the schema is the shared contract, not eval logic.
     ("package/agents/distill.py", "package.evaluation.spec"),
+    # LiveBackend reuses the exact core KNN builder the evaluation scores with,
+    # so demo ranking matches eval; the builder is recommender logic that
+    # happens to live under evaluation.recommender.analysis.
+    ("package/demo/backend/live_backend.py", "package.evaluation.recommender.analysis.build_core_model"),
 }
 
 

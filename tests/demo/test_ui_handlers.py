@@ -78,7 +78,7 @@ def test_multiturn_off_sends_none_session_key():
     seen = _spy_backend(backend)
     submit = _handler(demo, "on_submit")
 
-    submit("blank", "gợi ý game", False, False, 0, "planner", "template", [], "convkey1")
+    submit("blank", "gợi ý game", False, False, 0, "template", [], "convkey1")
 
     assert seen[0].session_key is None  # multiturn=False -> single-turn
 
@@ -88,7 +88,7 @@ def test_multiturn_on_keeps_session_key():
     seen = _spy_backend(backend)
     submit = _handler(demo, "on_submit")
 
-    submit("blank", "gợi ý game", False, True, 0, "planner", "template", [], "convkey1")
+    submit("blank", "gợi ý game", False, True, 0, "template", [], "convkey1")
 
     assert seen[0].session_key == "convkey1"
 
@@ -101,7 +101,7 @@ def test_submit_shows_session_turns_in_status():
     )
     submit = _handler(demo, "on_submit")
 
-    status_md = submit("blank", "hi", False, True, 0, "planner", "template", [], "k")[0]
+    status_md = submit("blank", "hi", False, True, 0, "template", [], "k")[0]
 
     assert "**Conversation turn:** 2" in status_md
 
@@ -111,7 +111,7 @@ def test_submit_appends_turn_history_row():
     _spy_backend(backend)
     submit = _handler(demo, "on_submit")
 
-    out = submit("blank", "gợi ý game", False, False, 0, "planner", "template", [], "k")
+    out = submit("blank", "gợi ý game", False, False, 0, "template", [], "k")
     updated_history = out[-1]
 
     assert len(updated_history) == 1
@@ -126,7 +126,7 @@ def test_submit_empty_request_does_not_call_backend():
     seen = _spy_backend(backend)
     submit = _handler(demo, "on_submit")
 
-    status_md = submit("blank", "   ", False, False, 0, "planner", "template", [], "k")[0]
+    status_md = submit("blank", "   ", False, False, 0, "template", [], "k")[0]
 
     assert "enter a request" in status_md.lower()
     assert seen == []
