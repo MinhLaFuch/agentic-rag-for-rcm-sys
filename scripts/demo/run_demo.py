@@ -77,7 +77,7 @@ def build_ui(
                 value=default_profile_id,
                 interactive=True,
             )
-            profile_card = gr.Markdown(label="Profile Card")
+            profile_card = gr.HTML()
             memory_toggle = gr.Checkbox(
                 label="Memory",
                 info="Agent can read profile memory",
@@ -162,17 +162,39 @@ def build_ui(
             session_key_state = gr.State(value=uuid.uuid4().hex[:12])  # conversation id for multi-turn
 
         # --- Event handlers ---
-        def on_profile_change(profile_id: str) -> str:
-            """Handle profile dropdown change."""
+        def _profile_card_md(profile_id: str) -> str:
+            get_card = getattr(backend, "get_profile_card", None)
+            if get_card is not None:
+                try:
+                    return get_card(profile_id)
+                except Exception:
+                    pass
             profile = next((p for p in profiles if p.profile_id == profile_id), None)
             if profile:
-                lines = [f"**{profile.label}**", profile.description]
-                if profile.user_id:
-                    lines.append(f"User ID: {profile.user_id}")
-                else:
-                    lines.append("User ID: (none - new user)")
-                return "\n".join(lines)
+                uid = (
+                    f'<span title="{profile.user_id}">{profile.user_id[:6]}…{profile.user_id[-4:]}</span>'
+                    if profile.user_id and len(profile.user_id) > 14
+                    else (profile.user_id or "(none)")
+                )
+                return (
+                    '<div style="font-size:12px;line-height:1.5;">'
+                    f'<div style="display:flex;justify-content:space-between;"><span style="opacity:.6;">Segment</span><span>{profile.segment.capitalize()}</span></div>'
+                    f'<div style="display:flex;justify-content:space-between;"><span style="opacity:.6;">User ID</span><span>{uid}</span></div>'
+                    f'<div style="font-size:11px;opacity:.6;margin-top:4px;">{profile.description}</div>'
+                    "</div>"
+                )
             return "Profile not found"
+
+        def on_profile_change(profile_id: str) -> str:
+            """Chỉ tải profile card (chậm) — spinner giới hạn trong card."""
+            return _profile_card_md(profile_id)
+
+        def on_profile_reset(
+            history: list,
+            session_key: str,
+        ) -> tuple[str, str, list, list, str, str, list, str]:
+            """Đổi user = context mới: xóa kết quả ngay, tách khỏi bước tải card."""
+            return "", "", [], [], "", "No memory data", [], uuid.uuid4().hex[:12]
 
         def on_clear_history() -> tuple[list, str]:
             """Clear turn history and start a fresh conversation (new session key)."""
@@ -259,15 +281,25 @@ def build_ui(
             return status_md, result.text, items_rows, items_images, trace_md, memory_md, updated_history
 
         profile_dropdown.change(
+            fn=on_profile_reset,
+            inputs=[turn_history_state, session_key_state],
+            outputs=[
+                status_output, text_output, items_table, items_gallery,
+                trace_output, memory_output, turn_history_state, session_key_state,
+            ],
+            show_progress="hidden",
+        )
+        profile_dropdown.change(
             fn=on_profile_change,
             inputs=[profile_dropdown],
             outputs=[profile_card],
+            show_progress_on=[profile_card],
         )
-
-        profile_dropdown.change(
-            fn=on_clear_history,
-            inputs=[],
-            outputs=[turn_history_state, session_key_state],
+        demo.load(
+            fn=on_profile_change,
+            inputs=[profile_dropdown],
+            outputs=[profile_card],
+            show_progress_on=[profile_card],
         )
 
         clear_history_btn.click(

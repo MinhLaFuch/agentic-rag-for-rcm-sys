@@ -1,0 +1,37 @@
+# soft_filter REPLICATION arm — identical config to soft_filter/exp_1
+# (SoftFilterTool + relax_on_empty ON, inherits spec_category_repair ON +
+# reflect_rounds default). Purpose: replicate the +6.1pp descriptive gain
+# (0.648 vs 0.587) — single-run borderline result. Compare vs
+# soft_filter/exp_1 run-to-run noise and vs spec_repair/exp_2 +
+# reflect_rounds/exp_1 baselines.
+agent/agent_eval:
+  agent_eval:
+    agents:
+    - planner
+    allow_missing_corpus_sources: true
+    trajectory_file: soft_filter_exp_2_run1_trajectories.jsonl
+    campaign_id: null
+    per_segment: 20
+    request_scope: all
+    descriptive_queries_path: investigations/retrieval_benchmark/descriptive_queries.jsonl
+    multi_turn:
+      enabled: false
+    jev:
+      enabled: false
+    experiment_dir: C:\Users\ph181\Documents\Repositories\agentic-rag-for-rcm-sys\src\experiments\agent_eval\soft_filter\exp_2\run_1
+    item_knn_reuse_cache: true
+path/data_paths:
+  paths:
+    item_knn_dir: experiments/agent_eval/soft_filter/item_knn_exp2
+agent/inference:
+  inference:
+    mode: template
+agent/agent:
+  agent:
+    reflect_rounds: 0
+    soft_filter:
+      enabled: true
+      relax_on_empty: true
+eval/baselines:
+  baselines:
+    seed: 42

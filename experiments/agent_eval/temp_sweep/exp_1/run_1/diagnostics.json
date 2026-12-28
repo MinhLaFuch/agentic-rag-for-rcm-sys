@@ -1,0 +1,311 @@
+{
+  "error_taxonomy": {
+    "planner": {
+      "ambiguous": {
+        "step_errors": {},
+        "plan_errors": {
+          "plan_invalid": 0,
+          "provider_error": 0
+        }
+      },
+      "cold_text": {
+        "step_errors": {
+          "no_error": 57,
+          "tool_error": 1,
+          "bad_reference": 2
+        },
+        "plan_errors": {
+          "plan_invalid": 0,
+          "provider_error": 0
+        }
+      },
+      "descriptive": {
+        "step_errors": {
+          "no_error": 269,
+          "tool_error": 27,
+          "bad_reference": 20,
+          "invented_id": 4
+        },
+        "plan_errors": {
+          "plan_invalid": 0,
+          "provider_error": 0
+        }
+      },
+      "exclusion": {
+        "step_errors": {
+          "no_error": 120
+        },
+        "plan_errors": {
+          "plan_invalid": 0,
+          "provider_error": 0
+        }
+      },
+      "personalized": {
+        "step_errors": {
+          "no_error": 122
+        },
+        "plan_errors": {
+          "plan_invalid": 0,
+          "provider_error": 0
+        }
+      },
+      "similar": {
+        "step_errors": {
+          "no_error": 115,
+          "tool_error": 2,
+          "bad_reference": 2
+        },
+        "plan_errors": {
+          "plan_invalid": 0,
+          "provider_error": 0
+        }
+      },
+      "unanswerable": {
+        "step_errors": {},
+        "plan_errors": {
+          "plan_invalid": 0,
+          "provider_error": 0
+        }
+      }
+    }
+  },
+  "reflection": {
+    "planner": {
+      "ambiguous": {
+        "n_first_failed": 0,
+        "rescue_rate": null,
+        "mean_reflections": 0.0,
+        "constraint_blind_spot_rate": null
+      },
+      "cold_text": {
+        "n_first_failed": 1,
+        "rescue_rate": 0.0,
+        "mean_reflections": 0.0,
+        "constraint_blind_spot_rate": 0.0
+      },
+      "descriptive": {
+        "n_first_failed": 81,
+        "rescue_rate": 0.5925925925925926,
+        "mean_reflections": 0.32653061224489793,
+        "constraint_blind_spot_rate": null
+      },
+      "exclusion": {
+        "n_first_failed": 1,
+        "rescue_rate": 1.0,
+        "mean_reflections": 0.025,
+        "constraint_blind_spot_rate": null
+      },
+      "personalized": {
+        "n_first_failed": 0,
+        "rescue_rate": null,
+        "mean_reflections": 0.0,
+        "constraint_blind_spot_rate": null
+      },
+      "similar": {
+        "n_first_failed": 6,
+        "rescue_rate": 0.6666666666666666,
+        "mean_reflections": 0.15,
+        "constraint_blind_spot_rate": null
+      },
+      "unanswerable": {
+        "n_first_failed": 0,
+        "rescue_rate": null,
+        "mean_reflections": 0.0,
+        "constraint_blind_spot_rate": null
+      }
+    }
+  },
+  "pool_stage": {
+    "planner": {
+      "ambiguous": {
+        "n_rows": 6
+      },
+      "cold_text": {
+        "n_rows": 20,
+        "rates": {
+          "target_in_any_path_pool": {
+            "rate": 1.0,
+            "n": 20
+          },
+          "target_in_pool_sql": {
+            "rate": 1.0,
+            "n": 20
+          },
+          "target_in_pool_semantic": {
+            "rate": 1.0,
+            "n": 20
+          },
+          "target_in_pool_itemcf": {
+            "rate": 0.7,
+            "n": 20
+          },
+          "target_reachable": {
+            "rate": 0.3157894736842105,
+            "n": 19
+          },
+          "retrieved_by_sql": {
+            "rate": 0.3157894736842105,
+            "n": 19
+          }
+        },
+        "stage_lost_counts": {
+          "rank_topk": 4,
+          "retrieve": 13,
+          "survived": 2
+        },
+        "rank_in_pool": {
+          "median": 8.0,
+          "mean": 8.0,
+          "n": 2
+        }
+      },
+      "descriptive": {
+        "n_rows": 196,
+        "rates": {
+          "target_in_any_path_pool": {
+            "rate": 0.8877551020408163,
+            "n": 196
+          },
+          "target_in_pool_sql": {
+            "rate": 0.8877551020408163,
+            "n": 196
+          },
+          "target_in_pool_semantic": {
+            "rate": 0.8877551020408163,
+            "n": 196
+          },
+          "target_in_pool_itemcf": {
+            "rate": 0.6581632653061225,
+            "n": 196
+          },
+          "target_reachable": {
+            "rate": 0.18823529411764706,
+            "n": 170
+          },
+          "retrieved_by_sql": {
+            "rate": 0.18823529411764706,
+            "n": 170
+          }
+        },
+        "stage_lost_counts": {
+          "pool": 27,
+          "retrieve": 119,
+          "survived": 21
+        }
+      },
+      "exclusion": {
+        "n_rows": 40,
+        "rates": {
+          "target_in_any_path_pool": {
+            "rate": 0.9333333333333333,
+            "n": 15
+          },
+          "target_in_pool_sql": {
+            "rate": 0.9333333333333333,
+            "n": 15
+          },
+          "target_in_pool_semantic": {
+            "rate": 0.9333333333333333,
+            "n": 15
+          },
+          "target_in_pool_itemcf": {
+            "rate": 0.6666666666666666,
+            "n": 15
+          },
+          "target_reachable": {
+            "rate": 0.0,
+            "n": 15
+          },
+          "retrieved_by_sql": {
+            "rate": 0.0,
+            "n": 15
+          }
+        },
+        "stage_lost_counts": {
+          "pool": 1,
+          "retrieve": 14
+        }
+      },
+      "personalized": {
+        "n_rows": 40,
+        "rates": {
+          "target_in_any_path_pool": {
+            "rate": 0.95,
+            "n": 40
+          },
+          "target_in_pool_sql": {
+            "rate": 0.95,
+            "n": 40
+          },
+          "target_in_pool_semantic": {
+            "rate": 0.95,
+            "n": 40
+          },
+          "target_in_pool_itemcf": {
+            "rate": 0.75,
+            "n": 40
+          },
+          "target_reachable": {
+            "rate": 0.075,
+            "n": 40
+          },
+          "retrieved_by_sql": {
+            "rate": 0.075,
+            "n": 40
+          }
+        },
+        "stage_lost_counts": {
+          "mixed": 4,
+          "pool": 2,
+          "retrieve": 34
+        },
+        "rank_in_pool": {
+          "median": 2.0,
+          "mean": 4.666666666666667,
+          "n": 3
+        }
+      },
+      "similar": {
+        "n_rows": 40,
+        "rates": {
+          "target_in_any_path_pool": {
+            "rate": 0.925,
+            "n": 40
+          },
+          "target_in_pool_sql": {
+            "rate": 0.925,
+            "n": 40
+          },
+          "target_in_pool_semantic": {
+            "rate": 0.925,
+            "n": 40
+          },
+          "target_in_pool_itemcf": {
+            "rate": 0.75,
+            "n": 40
+          },
+          "target_reachable": {
+            "rate": 0.0,
+            "n": 39
+          },
+          "retrieved_by_sql": {
+            "rate": 0.0,
+            "n": 3
+          },
+          "retrieved_by_itemcf": {
+            "rate": 0.0,
+            "n": 37
+          }
+        },
+        "stage_lost_counts": {
+          "mixed": 6,
+          "pool": 8,
+          "retrieve": 25
+        }
+      },
+      "unanswerable": {
+        "n_rows": 6
+      }
+    }
+  }
+}

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from package.demo.view import DemoItem, DemoProfile, MemoryView, DemoRequest, DemoResult, DemoTrace
+from package.demo.view import DemoItem, DemoProfile, MemoryView, DemoRequest, DemoResult, DemoTrace, format_profile_card
 
 
 # Dữ liệu mẫu cho MockBackend
@@ -124,6 +124,29 @@ class OfflineDemoBackend:
             ),
         ]
 
+    def get_profile_card(self, profile_id: str) -> str:
+        """Profile card markdown với mock memory snapshot."""
+        profile = next((p for p in self.get_profiles() if p.profile_id == profile_id), None)
+        if profile is None:
+            return "Profile not found"
+        snapshot = self._mock_snapshot(profile.user_id)
+        return format_profile_card(profile, snapshot)
+
+    @staticmethod
+    def _mock_snapshot(user_id: str | None) -> dict[str, Any]:
+        known = user_id is not None and user_id != "mock_cold_user"
+        n_interactions = 0 if user_id in (None, "mock_cold_user") else (3 if user_id == "mock_sparse_user" else 20)
+        return {
+            "user_id": user_id or "unknown",
+            "known": known,
+            "n_interactions": n_interactions,
+            "top_categories": ["Electronics"] if known else [],
+            "price_range": {"min": 10.0, "max": 100.0} if known else None,
+            "recent_items": ["Video_Games::B00EXAMPLE1"] if known else [],
+            "love_categories": ["Electronics"] if known else [],
+            "hate_categories": [] if known else [],
+        }
+
     def respond(self, request: DemoRequest) -> DemoResult:
         """Xử lý request và trả kết quả mẫu."""
         self._request_count += 1
@@ -206,20 +229,7 @@ class OfflineDemoBackend:
             )
 
         # Mock memory snapshot dựa trên user_id
-        known = user_id is not None and user_id != "mock_cold_user"
-        n_interactions = 0 if user_id == "mock_cold_user" else (3 if user_id == "mock_sparse_user" else 20)
-        top_categories = ["Electronics"] if known else []
-        price_range = {"min": 10.0, "max": 100.0} if known else None
-        recent_items = ["Video_Games::B00EXAMPLE1"] if known else []
-
-        snapshot = {
-            "user_id": user_id or "unknown",
-            "known": known,
-            "n_interactions": n_interactions,
-            "top_categories": top_categories,
-            "price_range": price_range,
-            "recent_items": recent_items,
-        }
+        snapshot = self._mock_snapshot(user_id)
 
         return MemoryView(
             enabled=True,

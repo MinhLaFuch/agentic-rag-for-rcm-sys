@@ -1,0 +1,4356 @@
+{
+ "run": "experiments\\agent_eval\\v3_baseline\\exp_1\\run_1",
+ "n_descriptive": 86,
+ "n_task_success": 35,
+ "n_failed": 51,
+ "task_success_rate": 0.4069767441860465,
+ "stage_distribution_all": {
+  "SPEC": 18,
+  "PLAN": 27,
+  "OK": 35,
+  "RETRIEVE": 6
+ },
+ "stage_distribution_failed": {
+  "SPEC": 18,
+  "PLAN": 27,
+  "RETRIEVE": 6
+ },
+ "stage_distribution_success": {
+  "OK": 35
+ },
+ "failure_causes": {
+  "invalid_category:Nintendo Switch Games": 1,
+  "spec_unverified_category": 22,
+  "timeout_overbroad_query": 6,
+  "clarify_or_ambiguous": 2,
+  "invalid_category:Stuffed Animals": 1,
+  "invalid_category:STEM Building Sets": 1,
+  "invalid_category:Remote Control Boats": 1,
+  "invalid_category:Cable Management": 1,
+  "invalid_category:Electronics Accessories": 2,
+  "invalid_category:TV Remote Controls": 2,
+  "invalid_category:microSD Cards": 1,
+  "invalid_category:AA/AAA Battery Chargers": 1,
+  "invalid_category:Soundbars": 1,
+  "RankTool:invented_id": 1,
+  "invalid_category:Computer Monitors": 1,
+  "invalid_category:USB Microphones": 1,
+  "invalid_category:Bluetooth Trackers": 1,
+  "invalid_category:Laptop Backpacks": 1,
+  "RankTool:tool_error": 2,
+  "invalid_category:HDMI Switches": 1,
+  "invalid_category:Sports & Outdoors": 1
+ },
+ "retrieve_split_failed": {
+  "unmeasurable": 6
+ },
+ "target_hit_rate_at_10": {
+  "any_target_in_top10": 0
+ },
+ "task_success_relevant_true": 0,
+ "best_stage_scored_failed": {
+  "pool": 9,
+  "None": 39,
+  "retrieve": 3
+ },
+ "best_stage_scored_success": {
+  "retrieve": 34,
+  "pool": 1
+ },
+ "per_request": [
+  {
+   "request_id": "descriptive-warm-0",
+   "text": "Tôi muốn mua game phiêu lưu kinh dị giải đố để chơi trên máy Switch, dạng mã tải về.",
+   "segment": "warm",
+   "targets_idx": [
+    244
+   ],
+   "targets": [
+    "Video_Games::B08XD54VJY"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "SearchTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 2,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": "pool",
+   "best_stage_scored": "pool",
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Video_Games::B08XD54VJY": "never"
+   },
+   "per_target_catalog": {
+    "244": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "SPEC",
+   "cause": "invalid_category:Nintendo Switch Games",
+   "spec_category_leaf": "Nintendo Switch Games",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-cold-0",
+   "text": "Tôi muốn mua tay cầm bọc Joy-Con giúp cầm máy Switch thoải mái hơn khi chơi lâu.",
+   "segment": "cold",
+   "targets_idx": [
+    855
+   ],
+   "targets": [
+    "Video_Games::B09PFSQ898"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ask_user",
+   "answer_status_ask_user": true,
+   "asked_clarification": true,
+   "n_steps": 0,
+   "tools": [],
+   "n_tool_errors": 0,
+   "n_recommended": 0,
+   "candidate_generation_count": null,
+   "retrieved_count": null,
+   "ranked_count": null,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": false,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Video_Games::B09PFSQ898": "never"
+   },
+   "per_target_catalog": {
+    "855": false
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "PLAN",
+   "cause": "spec_unverified_category",
+   "spec_category_leaf": "Tay cầm bọc Joy-Con",
+   "spec_category_unverified": [
+    "Phụ kiện máy chơi game",
+    "Tay cầm bọc Joy-Con"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-0",
+   "text": "Tôi muốn tìm bộ hai nhân vật đồ chơi Skylanders cỡ nhỏ để dùng trong trò chơi Trap Team.",
+   "segment": "sparse",
+   "targets_idx": [
+    898
+   ],
+   "targets": [
+    "Video_Games::B095BQDNRC"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 100,
+   "retrieved_count": 100,
+   "ranked_count": 100,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Video_Games::B095BQDNRC": "never"
+   },
+   "per_target_catalog": {
+    "898": true
+   },
+   "target_matches_filters": {
+    "Video_Games::B095BQDNRC": [
+     {
+      "matches": false,
+      "total_matches": 774,
+      "limit": 100,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Video Game Figures",
+   "spec_category_unverified": [
+    "Video Game Figures"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-cold-1",
+   "text": "Tôi muốn tìm tay cầm chơi game không dây cao cấp, có nút tùy chỉnh để chơi trên Xbox.",
+   "segment": "cold",
+   "targets_idx": [
+    1132
+   ],
+   "targets": [
+    "Video_Games::B001O5CCQK"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 50,
+   "retrieved_count": 50,
+   "ranked_count": 50,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Video_Games::B001O5CCQK": "never"
+   },
+   "per_target_catalog": {
+    "1132": true
+   },
+   "target_matches_filters": {
+    "Video_Games::B001O5CCQK": [
+     {
+      "matches": false,
+      "total_matches": 21242,
+      "limit": 50,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Xbox Wireless Controllers",
+   "spec_category_unverified": [
+    "Xbox Wireless Controllers"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-1",
+   "text": "Cần tìm bộ sạc thay thế cho máy chơi game cầm tay đời cũ, dùng được với nguồn điện 100–240V.",
+   "segment": "sparse",
+   "targets_idx": [
+    1261
+   ],
+   "targets": [
+    "Video_Games::B08KDHBG7W"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "SearchTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 2,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": "pool",
+   "best_stage_scored": "pool",
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Video_Games::B08KDHBG7W": "never"
+   },
+   "per_target_catalog": {
+    "1261": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "RETRIEVE",
+   "cause": "timeout_overbroad_query",
+   "spec_category_leaf": "Handheld Game Console Chargers",
+   "spec_category_unverified": [
+    "Handheld Game Console Chargers"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-1",
+   "text": "Cần túi cứng gọn để đựng máy Switch, tay cầm và nhiều băng game khi đi du lịch.",
+   "segment": "warm",
+   "targets_idx": [
+    1925
+   ],
+   "targets": [
+    "Video_Games::B0C3KJJ6XS"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 50,
+   "retrieved_count": 50,
+   "ranked_count": 50,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Video_Games::B0C3KJJ6XS": "never"
+   },
+   "per_target_catalog": {
+    "1925": true
+   },
+   "target_matches_filters": {
+    "Video_Games::B0C3KJJ6XS": [
+     {
+      "matches": false,
+      "total_matches": 8600,
+      "limit": 50,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Nintendo Switch Carrying Cases",
+   "spec_category_unverified": [
+    "Nintendo Switch Carrying Cases"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-2",
+   "text": "Cho tôi tìm game nhập vai phiêu lưu có phép thuật và câu chuyện cổ tích để chơi trên Nintendo Switch.",
+   "segment": "sparse",
+   "targets_idx": [
+    8442
+   ],
+   "targets": [
+    "Video_Games::B07PKWD74Z"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 100,
+   "retrieved_count": 100,
+   "ranked_count": 100,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Video_Games::B07PKWD74Z": "never"
+   },
+   "per_target_catalog": {
+    "8442": true
+   },
+   "target_matches_filters": {
+    "Video_Games::B07PKWD74Z": [
+     {
+      "matches": true,
+      "total_matches": 110680,
+      "limit": 100,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": true,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Nintendo Switch Role-Playing Games",
+   "spec_category_unverified": [
+    "Nintendo Switch Role-Playing Games"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-cold-2",
+   "text": "Cần tìm bàn phím cơ có dây 104 phím, đèn nền xanh và công tắc gõ rõ tiếng để chơi game trên máy tính.",
+   "segment": "cold",
+   "targets_idx": [
+    14031
+   ],
+   "targets": [
+    "Video_Games::B00EZIXFJG"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ask_user",
+   "answer_status_ask_user": true,
+   "asked_clarification": true,
+   "n_steps": 0,
+   "tools": [],
+   "n_tool_errors": 0,
+   "n_recommended": 0,
+   "candidate_generation_count": null,
+   "retrieved_count": null,
+   "ranked_count": null,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Video_Games::B00EZIXFJG": "never"
+   },
+   "per_target_catalog": {
+    "14031": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "PLAN",
+   "cause": "spec_unverified_category",
+   "spec_category_leaf": "Bàn phím cơ chơi game",
+   "spec_category_unverified": [
+    "Bàn phím cơ chơi game",
+    "Máy tính & Phụ kiện"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-3",
+   "text": "Mình muốn mua game phiêu lưu thế giới mở hậu tận thế cho PS4, có thể chơi trên PS5 nữa.",
+   "segment": "sparse",
+   "targets_idx": [
+    18941
+   ],
+   "targets": [
+    "Video_Games::B00H4G8J9C"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 3,
+   "tools": [
+    "FilterTool",
+    "RankTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 3,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Video_Games::B00H4G8J9C": "never"
+   },
+   "per_target_catalog": {
+    "18941": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "PLAN",
+   "cause": "clarify_or_ambiguous",
+   "spec_category_leaf": "PS4 Games",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-2",
+   "text": "Tôi muốn tìm bộ pin sạc dung lượng cao kèm đế sạc cho tay cầm máy chơi game Xbox.",
+   "segment": "warm",
+   "targets_idx": [
+    27816
+   ],
+   "targets": [
+    "Video_Games::B097NQ6HV8"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 100,
+   "retrieved_count": 100,
+   "ranked_count": 100,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Video_Games::B097NQ6HV8": "never"
+   },
+   "per_target_catalog": {
+    "27816": true
+   },
+   "target_matches_filters": {
+    "Video_Games::B097NQ6HV8": [
+     {
+      "matches": false,
+      "total_matches": 1947,
+      "limit": 100,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Xbox Controller Battery Packs",
+   "spec_category_unverified": [
+    "Xbox Controller Battery Packs"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-4",
+   "text": "Tìm xe địa hình điều khiển từ xa chạy nhanh, dẫn động bốn bánh và có hai pin để chơi lâu hơn.",
+   "segment": "sparse",
+   "targets_idx": [
+    137599
+   ],
+   "targets": [
+    "Toys_and_Games::B001Q3KUA0"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ask_user",
+   "answer_status_ask_user": true,
+   "asked_clarification": true,
+   "n_steps": 0,
+   "tools": [],
+   "n_tool_errors": 0,
+   "n_recommended": 0,
+   "candidate_generation_count": null,
+   "retrieved_count": null,
+   "ranked_count": null,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Toys_and_Games::B001Q3KUA0": "never"
+   },
+   "per_target_catalog": {
+    "137599": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "PLAN",
+   "cause": "spec_unverified_category",
+   "spec_category_leaf": "Xe địa hình điều khiển từ xa",
+   "spec_category_unverified": [
+    "Xe địa hình điều khiển từ xa",
+    "Đồ chơi và trò chơi"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-3",
+   "text": "Cần bộ sưu tập đá quý, khoáng vật và hóa thạch cho bé từ 6 tuổi khám phá địa chất.",
+   "segment": "warm",
+   "targets_idx": [
+    145857
+   ],
+   "targets": [
+    "Toys_and_Games::B08R8XLC3G"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ask_user",
+   "answer_status_ask_user": true,
+   "asked_clarification": true,
+   "n_steps": 0,
+   "tools": [],
+   "n_tool_errors": 0,
+   "n_recommended": 0,
+   "candidate_generation_count": null,
+   "retrieved_count": null,
+   "ranked_count": null,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": false,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Toys_and_Games::B08R8XLC3G": "never"
+   },
+   "per_target_catalog": {
+    "145857": false
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "PLAN",
+   "cause": "spec_unverified_category",
+   "spec_category_leaf": "Geology Kits",
+   "spec_category_unverified": [
+    "Educational Toys",
+    "Geology Kits"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-4",
+   "text": "Bé nhà tôi thích chó bông tương tác, có thể phát ra nhiều âm thanh và cử động như thú cưng.",
+   "segment": "warm",
+   "targets_idx": [
+    149219
+   ],
+   "targets": [
+    "Toys_and_Games::B0C2J9S1L2"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "SearchTool"
+   ],
+   "n_tool_errors": 2,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Toys_and_Games::B0C2J9S1L2": "never"
+   },
+   "per_target_catalog": {
+    "149219": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "RETRIEVE",
+   "cause": "timeout_overbroad_query",
+   "spec_category_leaf": "Interactive Plush Dogs",
+   "spec_category_unverified": [
+    "Interactive Plush Dogs"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-cold-3",
+   "text": "Tôi muốn tìm xe máy xúc đạp chân cho trẻ từ 3 tuổi, có gầu xúc phía trước và cần đào phía sau.",
+   "segment": "cold",
+   "targets_idx": [
+    150578
+   ],
+   "targets": [
+    "Toys_and_Games::B000WEAJU0"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 3,
+   "tools": [
+    "FilterTool",
+    "RankTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 3,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Toys_and_Games::B000WEAJU0": "never"
+   },
+   "per_target_catalog": {
+    "150578": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "RETRIEVE",
+   "cause": "timeout_overbroad_query",
+   "spec_category_leaf": "Kids' Ride-On Excavators",
+   "spec_category_unverified": [
+    "Kids' Ride-On Excavators"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-cold-4",
+   "text": "Tôi muốn tìm thú bông hình cú tuyết trắng đeo kính tròn để làm quà cho người mê truyện phép thuật.",
+   "segment": "cold",
+   "targets_idx": [
+    152428
+   ],
+   "targets": [
+    "Toys_and_Games::B0BTSWZFKF"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 2,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Toys_and_Games::B0BTSWZFKF": "never"
+   },
+   "per_target_catalog": {
+    "152428": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "SPEC",
+   "cause": "invalid_category:Stuffed Animals",
+   "spec_category_leaf": "Stuffed Animals",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-5",
+   "text": "Tìm bộ trang trí trứng sáng tạo cho trẻ, có dụng cụ xoay trứng và bút màu nhanh khô.",
+   "segment": "warm",
+   "targets_idx": [
+    178501
+   ],
+   "targets": [
+    "Toys_and_Games::B07KMNSLNJ"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ask_user",
+   "answer_status_ask_user": true,
+   "asked_clarification": true,
+   "n_steps": 0,
+   "tools": [],
+   "n_tool_errors": 0,
+   "n_recommended": 0,
+   "candidate_generation_count": null,
+   "retrieved_count": null,
+   "ranked_count": null,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Toys_and_Games::B07KMNSLNJ": "never"
+   },
+   "per_target_catalog": {
+    "178501": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "PLAN",
+   "cause": "spec_unverified_category",
+   "spec_category_leaf": "Bộ trang trí trứng cho trẻ em",
+   "spec_category_unverified": [
+    "Bộ trang trí trứng cho trẻ em",
+    "Đồ chơi & Trẻ em"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-5",
+   "text": "Tìm bộ trò chơi nhập vai chiến thuật về các cỗ máy chiến đấu, phù hợp cho người mới chơi.",
+   "segment": "sparse",
+   "targets_idx": [
+    200541
+   ],
+   "targets": [
+    "Toys_and_Games::B004CG5ZZ8"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 1,
+   "tools": [
+    "FilterTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 100,
+   "retrieved_count": 100,
+   "ranked_count": 100,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Toys_and_Games::B004CG5ZZ8": "never"
+   },
+   "per_target_catalog": {
+    "200541": true
+   },
+   "target_matches_filters": {
+    "Toys_and_Games::B004CG5ZZ8": [
+     {
+      "matches": false,
+      "total_matches": 110680,
+      "limit": 100,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Tactical Role-Playing Games",
+   "spec_category_unverified": [
+    "Tactical Role-Playing Games"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-cold-5",
+   "text": "Cần bộ nhiều nhân vật người và thú nhỏ để bé chơi nhập vai, phù hợp trẻ mầm non.",
+   "segment": "cold",
+   "targets_idx": [
+    205914
+   ],
+   "targets": [
+    "Toys_and_Games::B081DNKKCH"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 20,
+   "retrieved_count": 20,
+   "ranked_count": 20,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Toys_and_Games::B081DNKKCH": "never"
+   },
+   "per_target_catalog": {
+    "205914": true
+   },
+   "target_matches_filters": {
+    "Toys_and_Games::B081DNKKCH": [
+     {
+      "matches": false,
+      "total_matches": 4433,
+      "limit": 20,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Toy Figure Playsets",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-6",
+   "text": "Cần tìm bộ xếp hình bằng gỗ nhiều chủ đề, phù hợp cho bé mẫu giáo từ 3 đến 5 tuổi.",
+   "segment": "sparse",
+   "targets_idx": [
+    218151
+   ],
+   "targets": [
+    "Toys_and_Games::B07FFLBNXF"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ask_user",
+   "answer_status_ask_user": true,
+   "asked_clarification": true,
+   "n_steps": 0,
+   "tools": [],
+   "n_tool_errors": 0,
+   "n_recommended": 0,
+   "candidate_generation_count": null,
+   "retrieved_count": null,
+   "ranked_count": null,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Toys_and_Games::B07FFLBNXF": "never"
+   },
+   "per_target_catalog": {
+    "218151": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "PLAN",
+   "cause": "spec_unverified_category",
+   "spec_category_leaf": "Bộ xếp hình bằng gỗ",
+   "spec_category_unverified": [
+    "Bộ xếp hình bằng gỗ",
+    "Đồ chơi trẻ em"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-7",
+   "text": "Tôi muốn tìm bộ sưu tập thẻ bài Pokémon có hộp trưng bày, ghim cài và các gói thẻ để mở.",
+   "segment": "sparse",
+   "targets_idx": [
+    237716
+   ],
+   "targets": [
+    "Toys_and_Games::B09JW99L4C"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ask_user",
+   "answer_status_ask_user": true,
+   "asked_clarification": true,
+   "n_steps": 0,
+   "tools": [],
+   "n_tool_errors": 0,
+   "n_recommended": 0,
+   "candidate_generation_count": null,
+   "retrieved_count": null,
+   "ranked_count": null,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": false,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Toys_and_Games::B09JW99L4C": "never"
+   },
+   "per_target_catalog": {
+    "237716": false
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "PLAN",
+   "cause": "spec_unverified_category",
+   "spec_category_leaf": "Pokémon Trading Card Collection Boxes",
+   "spec_category_unverified": [
+    "Collectibles & Trading Cards",
+    "Pokémon Trading Card Collection Boxes"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-8",
+   "text": "Cần mua thú nhồi bông hình chó sục lông ngắn, kích thước lớn và trông giống chó thật cho bé.",
+   "segment": "sparse",
+   "targets_idx": [
+    250376
+   ],
+   "targets": [
+    "Toys_and_Games::B078NSV96H"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ask_user",
+   "answer_status_ask_user": true,
+   "asked_clarification": true,
+   "n_steps": 0,
+   "tools": [],
+   "n_tool_errors": 0,
+   "n_recommended": 0,
+   "candidate_generation_count": null,
+   "retrieved_count": null,
+   "ranked_count": null,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Toys_and_Games::B078NSV96H": "never"
+   },
+   "per_target_catalog": {
+    "250376": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "PLAN",
+   "cause": "spec_unverified_category",
+   "spec_category_leaf": "Thú nhồi bông hình chó",
+   "spec_category_unverified": [
+    "Thú nhồi bông hình chó",
+    "Đồ chơi"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-6",
+   "text": "Tôi muốn mua khối rubik 3x3 xoay trơn để tập giải tốc độ.",
+   "segment": "warm",
+   "targets_idx": [
+    258760
+   ],
+   "targets": [
+    "Toys_and_Games::B08QYYNSQ3"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ask_user",
+   "answer_status_ask_user": true,
+   "asked_clarification": true,
+   "n_steps": 0,
+   "tools": [],
+   "n_tool_errors": 0,
+   "n_recommended": 0,
+   "candidate_generation_count": null,
+   "retrieved_count": null,
+   "ranked_count": null,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": false,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Toys_and_Games::B08QYYNSQ3": "never"
+   },
+   "per_target_catalog": {
+    "258760": false
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "PLAN",
+   "cause": "spec_unverified_category",
+   "spec_category_leaf": "Khối Rubik 3x3",
+   "spec_category_unverified": [
+    "Khối Rubik 3x3",
+    "Đồ chơi & Trò chơi"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-cold-6",
+   "text": "Bé nhà tôi thích chơi ngoài trời, cần máy thổi bong bóng tự động để vui chơi cùng bạn.",
+   "segment": "cold",
+   "targets_idx": [
+    292079
+   ],
+   "targets": [
+    "Toys_and_Games::B0037V0U9K"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ask_user",
+   "answer_status_ask_user": true,
+   "asked_clarification": true,
+   "n_steps": 0,
+   "tools": [],
+   "n_tool_errors": 0,
+   "n_recommended": 0,
+   "candidate_generation_count": null,
+   "retrieved_count": null,
+   "ranked_count": null,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Toys_and_Games::B0037V0U9K": "never"
+   },
+   "per_target_catalog": {
+    "292079": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "PLAN",
+   "cause": "spec_unverified_category",
+   "spec_category_leaf": "Máy thổi bong bóng",
+   "spec_category_unverified": [
+    "Máy thổi bong bóng",
+    "Đồ chơi ngoài trời"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-cold-7",
+   "text": "Tìm bộ xếp hình STEM nhiều chi tiết để bé 6–12 tuổi lắp xe bán kem và sáng tạo thêm các mô hình khác.",
+   "segment": "cold",
+   "targets_idx": [
+    325412
+   ],
+   "targets": [
+    "Toys_and_Games::B07JZ4V119"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 1,
+   "tools": [
+    "FilterTool"
+   ],
+   "n_tool_errors": 1,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": "pool",
+   "best_stage_scored": "pool",
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Toys_and_Games::B07JZ4V119": "never"
+   },
+   "per_target_catalog": {
+    "325412": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "SPEC",
+   "cause": "invalid_category:STEM Building Sets",
+   "spec_category_leaf": "STEM Building Sets",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-9",
+   "text": "Tìm thuyền điều khiển từ xa chạy tốc độ cao, có thể tự lật lại nếu bị úp trên mặt nước.",
+   "segment": "sparse",
+   "targets_idx": [
+    346649
+   ],
+   "targets": [
+    "Toys_and_Games::B07Y8RY134"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "SearchTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 2,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Toys_and_Games::B07Y8RY134": "never"
+   },
+   "per_target_catalog": {
+    "346649": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "SPEC",
+   "cause": "invalid_category:Remote Control Boats",
+   "spec_category_leaf": "Remote Control Boats",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-10",
+   "text": "Tôi đang tìm thang dây leo trèo cho trẻ, có thể treo ngoài sân hoặc trong nhà.",
+   "segment": "sparse",
+   "targets_idx": [
+    378395
+   ],
+   "targets": [
+    "Toys_and_Games::B073H46FQW"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 1,
+   "tools": [
+    "FilterTool"
+   ],
+   "n_tool_errors": 1,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Toys_and_Games::B073H46FQW": "never"
+   },
+   "per_target_catalog": {
+    "378395": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "RETRIEVE",
+   "cause": "timeout_overbroad_query",
+   "spec_category_leaf": "Kids' Climbing Rope Ladders",
+   "spec_category_unverified": [
+    "Kids' Climbing Rope Ladders"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-7",
+   "text": "Cho tôi xin bộ bài tây có hình xe đua và chủ đề giải đua xe tốc độ.",
+   "segment": "warm",
+   "targets_idx": [
+    917517
+   ],
+   "targets": [
+    "Toys_and_Games::B07WT2D25M"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ask_user",
+   "answer_status_ask_user": true,
+   "asked_clarification": true,
+   "n_steps": 0,
+   "tools": [],
+   "n_tool_errors": 0,
+   "n_recommended": 0,
+   "candidate_generation_count": null,
+   "retrieved_count": null,
+   "ranked_count": null,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": false,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Toys_and_Games::B07WT2D25M": "never"
+   },
+   "per_target_catalog": {
+    "917517": false
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "PLAN",
+   "cause": "spec_unverified_category",
+   "spec_category_leaf": "Bộ bài tây",
+   "spec_category_unverified": [
+    "Bộ bài tây",
+    "Đồ chơi và trò chơi"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-11",
+   "text": "Cần camera wifi trong nhà có hình ảnh rõ, nhìn ban đêm và đàm thoại hai chiều để trông thú cưng.",
+   "segment": "sparse",
+   "targets_idx": [
+    1027971
+   ],
+   "targets": [
+    "Electronics::B07C7BNQP4"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 1,
+   "tools": [
+    "FilterTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 100,
+   "retrieved_count": 100,
+   "ranked_count": 100,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B07C7BNQP4": "never"
+   },
+   "per_target_catalog": {
+    "1027971": true
+   },
+   "target_matches_filters": {
+    "Electronics::B07C7BNQP4": [
+     {
+      "matches": true,
+      "total_matches": 1330653,
+      "limit": 100,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": true,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Indoor WiFi Security Cameras",
+   "spec_category_unverified": [
+    "Indoor WiFi Security Cameras"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-cold-8",
+   "text": "Tôi đang tìm kệ tivi màu gỗ óc chó, có nhiều ngăn để đồ và vừa với tivi cỡ lớn.",
+   "segment": "cold",
+   "targets_idx": [
+    1028292
+   ],
+   "targets": [
+    "Electronics::B08CRYHWFC"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ask_user",
+   "answer_status_ask_user": true,
+   "asked_clarification": true,
+   "n_steps": 0,
+   "tools": [],
+   "n_tool_errors": 0,
+   "n_recommended": 0,
+   "candidate_generation_count": null,
+   "retrieved_count": null,
+   "ranked_count": null,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B08CRYHWFC": "never"
+   },
+   "per_target_catalog": {
+    "1028292": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "PLAN",
+   "cause": "spec_unverified_category",
+   "spec_category_leaf": "Kệ tivi",
+   "spec_category_unverified": [
+    "Kệ tivi",
+    "Nội thất"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-8",
+   "text": "Tôi cần thiết bị phát nội dung trực tuyến lên TV, có điều khiển giọng nói và nút chỉnh TV.",
+   "segment": "warm",
+   "targets_idx": [
+    1028373
+   ],
+   "targets": [
+    "Electronics::B07YJT2778"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 20,
+   "retrieved_count": 20,
+   "ranked_count": 20,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B07YJT2778": "never"
+   },
+   "per_target_catalog": {
+    "1028373": true
+   },
+   "target_matches_filters": {
+    "Electronics::B07YJT2778": [
+     {
+      "matches": false,
+      "total_matches": 1637,
+      "limit": 20,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Streaming Media Players",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-9",
+   "text": "Nhà mình cần bộ phát Wi-Fi phủ sóng rộng, kết nối ổn định cho nhiều thiết bị và có cổng mạng LAN.",
+   "segment": "warm",
+   "targets_idx": [
+    1028501
+   ],
+   "targets": [
+    "Electronics::B09DZ9RLRZ"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ask_user",
+   "answer_status_ask_user": true,
+   "asked_clarification": true,
+   "n_steps": 0,
+   "tools": [],
+   "n_tool_errors": 0,
+   "n_recommended": 0,
+   "candidate_generation_count": null,
+   "retrieved_count": null,
+   "ranked_count": null,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B09DZ9RLRZ": "never"
+   },
+   "per_target_catalog": {
+    "1028501": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "PLAN",
+   "cause": "spec_unverified_category",
+   "spec_category_leaf": "Bộ phát Wi-Fi",
+   "spec_category_unverified": [
+    "Bộ phát Wi-Fi",
+    "Thiết bị mạng"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-12",
+   "text": "Cần kẹp dán để giữ dây sạc gọn gàng trên bàn làm việc và đầu giường.",
+   "segment": "sparse",
+   "targets_idx": [
+    1028735
+   ],
+   "targets": [
+    "Electronics::B09P4QW5Y2"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 1,
+   "tools": [
+    "FilterTool"
+   ],
+   "n_tool_errors": 1,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": "pool",
+   "best_stage_scored": "pool",
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": false,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B09P4QW5Y2": "never"
+   },
+   "per_target_catalog": {
+    "1028735": false
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "SPEC",
+   "cause": "invalid_category:Cable Management",
+   "spec_category_leaf": "Adhesive Cable Clips",
+   "spec_category_unverified": [
+    "Adhesive Cable Clips",
+    "Cable Management"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-cold-9",
+   "text": "Cho tôi xin bộ thu bluetooth cắm cổng AUX trên ô tô, có thể nghe nhạc và đàm thoại rảnh tay.",
+   "segment": "cold",
+   "targets_idx": [
+    1028762
+   ],
+   "targets": [
+    "Electronics::B01DTTV7A0"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 20,
+   "retrieved_count": 20,
+   "ranked_count": 20,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B01DTTV7A0": "never"
+   },
+   "per_target_catalog": {
+    "1028762": true
+   },
+   "target_matches_filters": {
+    "Electronics::B01DTTV7A0": [
+     {
+      "matches": false,
+      "total_matches": 3322,
+      "limit": 20,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Bluetooth Car Aux Receivers",
+   "spec_category_unverified": [
+    "Bluetooth Car Aux Receivers"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-cold-10",
+   "text": "Cần mua ốp cứng trong suốt kèm miếng phủ bàn phím cho laptop MacBook Pro 13 inch.",
+   "segment": "cold",
+   "targets_idx": [
+    1028911
+   ],
+   "targets": [
+    "Electronics::B08NHQ2PVP"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 2,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": "pool",
+   "best_stage_scored": "pool",
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B08NHQ2PVP": "never"
+   },
+   "per_target_catalog": {
+    "1028911": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "SPEC",
+   "cause": "invalid_category:Electronics Accessories",
+   "spec_category_leaf": "MacBook Pro 13-inch Hard Shell Cases with Keyboard Covers",
+   "spec_category_unverified": [
+    "MacBook Pro 13-inch Hard Shell Cases with Keyboard Covers"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-10",
+   "text": "Cho tôi tìm điều khiển thay thế cho TV Toshiba hoặc Insignia chạy Fire TV, không cần tìm kiếm bằng giọng nói.",
+   "segment": "warm",
+   "targets_idx": [
+    1029211
+   ],
+   "targets": [
+    "Electronics::B01M0CP2ZG"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 1,
+   "tools": [
+    "FilterTool"
+   ],
+   "n_tool_errors": 1,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B01M0CP2ZG": "never"
+   },
+   "per_target_catalog": {
+    "1029211": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "SPEC",
+   "cause": "invalid_category:TV Remote Controls",
+   "spec_category_leaf": "TV Remote Controls",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-13",
+   "text": "Cần thẻ nhớ microSD dung lượng 256GB, tốc độ cao để lưu video 4K và dùng với thiết bị di động.",
+   "segment": "sparse",
+   "targets_idx": [
+    1029361
+   ],
+   "targets": [
+    "Electronics::B07LBLXDZM"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 1,
+   "tools": [
+    "FilterTool"
+   ],
+   "n_tool_errors": 1,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B07LBLXDZM": "never"
+   },
+   "per_target_catalog": {
+    "1029361": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "SPEC",
+   "cause": "invalid_category:microSD Cards",
+   "spec_category_leaf": "microSD Cards",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-14",
+   "text": "Tôi đang tìm ổ cứng ngoài di động dung lượng 1TB, kết nối USB để sao lưu ảnh và tài liệu.",
+   "segment": "sparse",
+   "targets_idx": [
+    1029550
+   ],
+   "targets": [
+    "Electronics::B0C36F6KNB"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 20,
+   "retrieved_count": 20,
+   "ranked_count": 20,
+   "stage_lost_scored": "pool",
+   "best_stage_scored": "pool",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": false,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B0C36F6KNB": "never"
+   },
+   "per_target_catalog": {
+    "1029550": false
+   },
+   "target_matches_filters": {
+    "Electronics::B0C36F6KNB": [
+     {
+      "matches": false,
+      "total_matches": 662,
+      "limit": 20,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "External Hard Drives",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-15",
+   "text": "Tôi muốn mua máy tính bảng màn hình khoảng 10 inch, độ phân giải Full HD, bộ nhớ 32 GB để xem phim và đọc sách.",
+   "segment": "sparse",
+   "targets_idx": [
+    1029663
+   ],
+   "targets": [
+    "Electronics::B092ZJRM6F"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 100,
+   "retrieved_count": 100,
+   "ranked_count": 100,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B092ZJRM6F": "never"
+   },
+   "per_target_catalog": {
+    "1029663": true
+   },
+   "target_matches_filters": {
+    "Electronics::B092ZJRM6F": [
+     {
+      "matches": false,
+      "total_matches": 5151,
+      "limit": 100,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Tablets",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-11",
+   "text": "Có thiết bị nhỏ gọn nào kiểm tra được pin AA, AAA, pin cúc áo và các loại pin phổ biến khác không?",
+   "segment": "warm",
+   "targets_idx": [
+    1030130
+   ],
+   "targets": [
+    "Electronics::B08397HN5Z"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 1,
+   "tools": [
+    "FilterTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 50,
+   "retrieved_count": 50,
+   "ranked_count": 50,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B08397HN5Z": "never"
+   },
+   "per_target_catalog": {
+    "1030130": true
+   },
+   "target_matches_filters": {
+    "Electronics::B08397HN5Z": [
+     {
+      "matches": false,
+      "total_matches": 541,
+      "limit": 50,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Battery Testers",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-16",
+   "text": "Cần chuột máy tính không dây, sạc lại được, bấm êm và nhỏ gọn để mang đi làm.",
+   "segment": "sparse",
+   "targets_idx": [
+    1032591
+   ],
+   "targets": [
+    "Electronics::B094MKTL91"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 50,
+   "retrieved_count": 50,
+   "ranked_count": 50,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B094MKTL91": "never"
+   },
+   "per_target_catalog": {
+    "1032591": true
+   },
+   "target_matches_filters": {
+    "Electronics::B094MKTL91": [
+     {
+      "matches": false,
+      "total_matches": 16351,
+      "limit": 50,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Wireless Computer Mice",
+   "spec_category_unverified": [
+    "Wireless Computer Mice"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-cold-11",
+   "text": "Tôi đang tìm máy đọc sách màn hình lớn khoảng 7 inch, có nút bấm chuyển trang và hỗ trợ đọc sách điện tử.",
+   "segment": "cold",
+   "targets_idx": [
+    1032865
+   ],
+   "targets": [
+    "Electronics::B07TDMHDRG"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 1,
+   "tools": [
+    "FilterTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 100,
+   "retrieved_count": 100,
+   "ranked_count": 100,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B07TDMHDRG": "never"
+   },
+   "per_target_catalog": {
+    "1032865": true
+   },
+   "target_matches_filters": {
+    "Electronics::B07TDMHDRG": [
+     {
+      "matches": true,
+      "total_matches": 1330653,
+      "limit": 100,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": true,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "E-Readers",
+   "spec_category_unverified": [
+    "E-Readers"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-cold-12",
+   "text": "Tôi muốn mua radio AM/FM di động màu đỏ để nghe tin tức và chương trình phát thanh.",
+   "segment": "cold",
+   "targets_idx": [
+    1033434
+   ],
+   "targets": [
+    "Electronics::B077SDJ193"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 50,
+   "retrieved_count": 50,
+   "ranked_count": 50,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B077SDJ193": "never"
+   },
+   "per_target_catalog": {
+    "1033434": true
+   },
+   "target_matches_filters": {
+    "Electronics::B077SDJ193": [
+     {
+      "matches": false,
+      "total_matches": 79816,
+      "limit": 50,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Portable AM/FM Radios",
+   "spec_category_unverified": [
+    "Portable AM/FM Radios"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-12",
+   "text": "Tôi cần loa thanh USB nhỏ gọn cho máy tính bàn hoặc laptop, âm thanh nổi và bass nghe rõ.",
+   "segment": "warm",
+   "targets_idx": [
+    1033805
+   ],
+   "targets": [
+    "Electronics::B07R4SQB47"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 100,
+   "retrieved_count": 100,
+   "ranked_count": 100,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B07R4SQB47": "never"
+   },
+   "per_target_catalog": {
+    "1033805": true
+   },
+   "target_matches_filters": {
+    "Electronics::B07R4SQB47": [
+     {
+      "matches": false,
+      "total_matches": 2647,
+      "limit": 100,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "USB Computer Soundbars",
+   "spec_category_unverified": [
+    "USB Computer Soundbars"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-13",
+   "text": "Tôi cần tai nghe USB có mic lọc tiếng ồn, đeo thoải mái để họp và gọi điện trên máy tính.",
+   "segment": "warm",
+   "targets_idx": [
+    1034522
+   ],
+   "targets": [
+    "Electronics::B00CDI65AQ"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ask_user",
+   "answer_status_ask_user": true,
+   "asked_clarification": true,
+   "n_steps": 0,
+   "tools": [],
+   "n_tool_errors": 0,
+   "n_recommended": 0,
+   "candidate_generation_count": null,
+   "retrieved_count": null,
+   "ranked_count": null,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B00CDI65AQ": "never"
+   },
+   "per_target_catalog": {
+    "1034522": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "PLAN",
+   "cause": "clarify_or_ambiguous",
+   "spec_category_leaf": "USB Computer Headsets",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-17",
+   "text": "Tôi cần bộ sạc pin AA, AAA dùng lại được, có kèm vài viên pin và tự ngắt để tránh sạc quá mức.",
+   "segment": "sparse",
+   "targets_idx": [
+    1035023
+   ],
+   "targets": [
+    "Electronics::B08GM96HD9"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 1,
+   "tools": [
+    "FilterTool"
+   ],
+   "n_tool_errors": 1,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B08GM96HD9": "never"
+   },
+   "per_target_catalog": {
+    "1035023": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "SPEC",
+   "cause": "invalid_category:AA/AAA Battery Chargers",
+   "spec_category_leaf": "AA/AAA Battery Chargers",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-14",
+   "text": "Cần bộ tìm chìa khóa và ví không dây, bấm điều khiển để thiết bị phát tiếng kêu khi thất lạc.",
+   "segment": "warm",
+   "targets_idx": [
+    1036296
+   ],
+   "targets": [
+    "Electronics::B07YYGQHWW"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 1,
+   "tools": [
+    "FilterTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 100,
+   "retrieved_count": 100,
+   "ranked_count": 100,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B07YYGQHWW": "never"
+   },
+   "per_target_catalog": {
+    "1036296": true
+   },
+   "target_matches_filters": {
+    "Electronics::B07YYGQHWW": [
+     {
+      "matches": true,
+      "total_matches": 1330653,
+      "limit": 100,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": true,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Key and Wallet Finders",
+   "spec_category_unverified": [
+    "Key and Wallet Finders"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-15",
+   "text": "Cần loa thanh cho tivi có loa trung tâm tích hợp, âm thanh vòm và kết nối Bluetooth.",
+   "segment": "warm",
+   "targets_idx": [
+    1037647
+   ],
+   "targets": [
+    "Electronics::B07F73MF9M"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 1,
+   "tools": [
+    "FilterTool"
+   ],
+   "n_tool_errors": 1,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B07F73MF9M": "never"
+   },
+   "per_target_catalog": {
+    "1037647": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "SPEC",
+   "cause": "invalid_category:Soundbars",
+   "spec_category_leaf": "Soundbars",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-16",
+   "text": "Tôi cần dung dịch vệ sinh màn hình máy tính, tivi và điện thoại kèm khăn lau.",
+   "segment": "warm",
+   "targets_idx": [
+    1038228
+   ],
+   "targets": [
+    "Electronics::B00HI0A4AG"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 3,
+   "tools": [
+    "FilterTool",
+    "RankTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 2,
+   "n_recommended": 10,
+   "candidate_generation_count": 100,
+   "retrieved_count": 100,
+   "ranked_count": 100,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B00HI0A4AG": "never"
+   },
+   "per_target_catalog": {
+    "1038228": true
+   },
+   "target_matches_filters": {
+    "Electronics::B00HI0A4AG": [
+     {
+      "matches": true,
+      "total_matches": 1330653,
+      "limit": 100,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": true,
+   "stage": "PLAN",
+   "cause": "RankTool:invented_id",
+   "spec_category_leaf": "Screen Cleaning Kits",
+   "spec_category_unverified": [
+    "Screen Cleaning Kits"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-17",
+   "text": "Tôi đang tìm ăng-ten TV ngoài trời có khuếch đại tín hiệu, xoay điều khiển từ xa và dùng được cho hai TV.",
+   "segment": "warm",
+   "targets_idx": [
+    1038923
+   ],
+   "targets": [
+    "Electronics::B00D0GNAKS"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 100,
+   "retrieved_count": 100,
+   "ranked_count": 100,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B00D0GNAKS": "never"
+   },
+   "per_target_catalog": {
+    "1038923": true
+   },
+   "target_matches_filters": {
+    "Electronics::B00D0GNAKS": [
+     {
+      "matches": false,
+      "total_matches": 17670,
+      "limit": 100,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Outdoor TV Antennas",
+   "spec_category_unverified": [
+    "Outdoor TV Antennas"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-18",
+   "text": "Tôi cần loa Bluetooth mini chống nước để mang đi tắm, đi biển hoặc cắm trại.",
+   "segment": "warm",
+   "targets_idx": [
+    1039365
+   ],
+   "targets": [
+    "Electronics::B0C2TZSCPT"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 1,
+   "tools": [
+    "FilterTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 30,
+   "retrieved_count": 30,
+   "ranked_count": 30,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B0C2TZSCPT": "never"
+   },
+   "per_target_catalog": {
+    "1039365": true
+   },
+   "target_matches_filters": {
+    "Electronics::B0C2TZSCPT": [
+     {
+      "matches": false,
+      "total_matches": 9158,
+      "limit": 30,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Portable Bluetooth Speakers",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-19",
+   "text": "Tôi muốn mua màn hình máy tính 24 inch Full HD, viền mỏng để làm việc và giải trí.",
+   "segment": "warm",
+   "targets_idx": [
+    1042479
+   ],
+   "targets": [
+    "Electronics::B09Q7K72KG"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 1,
+   "tools": [
+    "FilterTool"
+   ],
+   "n_tool_errors": 1,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": "pool",
+   "best_stage_scored": "pool",
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": false,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B09Q7K72KG": "never"
+   },
+   "per_target_catalog": {
+    "1042479": false
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "SPEC",
+   "cause": "invalid_category:Computer Monitors",
+   "spec_category_leaf": "Computer Monitors",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-20",
+   "text": "Cần micro USB thu âm chất lượng tốt để livestream, làm podcast và gọi video trên máy tính.",
+   "segment": "warm",
+   "targets_idx": [
+    1042844
+   ],
+   "targets": [
+    "Electronics::B08Z9X2N7Y"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 2,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": "pool",
+   "best_stage_scored": "pool",
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B08Z9X2N7Y": "never"
+   },
+   "per_target_catalog": {
+    "1042844": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "SPEC",
+   "cause": "invalid_category:USB Microphones",
+   "spec_category_leaf": "USB Microphones",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-21",
+   "text": "Cần bảng vẽ điện tử có màn hình khoảng 12 inch, đi kèm bút để vẽ và chỉnh sửa hình ảnh.",
+   "segment": "warm",
+   "targets_idx": [
+    1044275
+   ],
+   "targets": [
+    "Electronics::B0012V18SE"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 30,
+   "retrieved_count": 30,
+   "ranked_count": 30,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B0012V18SE": "never"
+   },
+   "per_target_catalog": {
+    "1044275": true
+   },
+   "target_matches_filters": {
+    "Electronics::B0012V18SE": [
+     {
+      "matches": false,
+      "total_matches": 758,
+      "limit": 30,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Pen Displays",
+   "spec_category_unverified": [
+    "Pen Displays"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-22",
+   "text": "Tôi muốn tìm đầu chuyển USB-C ra tai nghe 3,5 mm, đồng thời vẫn sạc nhanh điện thoại được.",
+   "segment": "warm",
+   "targets_idx": [
+    1044350
+   ],
+   "targets": [
+    "Electronics::B071YPXMQN"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 100,
+   "retrieved_count": 100,
+   "ranked_count": 100,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B071YPXMQN": "never"
+   },
+   "per_target_catalog": {
+    "1044350": true
+   },
+   "target_matches_filters": {
+    "Electronics::B071YPXMQN": [
+     {
+      "matches": false,
+      "total_matches": 36600,
+      "limit": 100,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "USB-C to 3.5 mm Headphone and Charging Adapters",
+   "spec_category_unverified": [
+    "USB-C to 3.5 mm Headphone and Charging Adapters"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-cold-13",
+   "text": "Tôi muốn mua ăng-ten trong nhà cho tivi để bắt sóng truyền hình kỹ thuật số, hỗ trợ VHF và UHF.",
+   "segment": "cold",
+   "targets_idx": [
+    1047159
+   ],
+   "targets": [
+    "Electronics::B00GY6Q1AM"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ask_user",
+   "answer_status_ask_user": true,
+   "asked_clarification": true,
+   "n_steps": 0,
+   "tools": [],
+   "n_tool_errors": 0,
+   "n_recommended": 0,
+   "candidate_generation_count": null,
+   "retrieved_count": null,
+   "ranked_count": null,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B00GY6Q1AM": "never"
+   },
+   "per_target_catalog": {
+    "1047159": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "PLAN",
+   "cause": "spec_unverified_category",
+   "spec_category_leaf": "Indoor TV Antennas",
+   "spec_category_unverified": [
+    "Indoor TV Antennas",
+    "TV & Video"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-23",
+   "text": "Tôi muốn tìm thiết bị định vị Bluetooth mỏng nhẹ để gắn vào ví, hộ chiếu hoặc đồ dùng cá nhân.",
+   "segment": "warm",
+   "targets_idx": [
+    1047348
+   ],
+   "targets": [
+    "Electronics::B08P3PKXX9"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 2,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": "pool",
+   "best_stage_scored": "pool",
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": false,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B08P3PKXX9": "never"
+   },
+   "per_target_catalog": {
+    "1047348": false
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "SPEC",
+   "cause": "invalid_category:Bluetooth Trackers",
+   "spec_category_leaf": "Bluetooth Trackers",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-cold-14",
+   "text": "Cho tôi tìm ba lô đựng laptop cỡ lớn có cổng sạc USB, phù hợp đi học và đi làm.",
+   "segment": "cold",
+   "targets_idx": [
+    1047468
+   ],
+   "targets": [
+    "Electronics::B0892KQ2PQ"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 2,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B0892KQ2PQ": "never"
+   },
+   "per_target_catalog": {
+    "1047468": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "SPEC",
+   "cause": "invalid_category:Laptop Backpacks",
+   "spec_category_leaf": "Laptop Backpacks",
+   "spec_category_unverified": [
+    "Bags & Luggage"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-24",
+   "text": "Tôi cần điều khiển thay thế cho tivi hoặc đầu phát Roku, có nút chỉnh âm lượng và bật tắt tivi.",
+   "segment": "warm",
+   "targets_idx": [
+    1049495
+   ],
+   "targets": [
+    "Electronics::B0039T059U"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 1,
+   "tools": [
+    "FilterTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 50,
+   "retrieved_count": 50,
+   "ranked_count": 50,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B0039T059U": "never"
+   },
+   "per_target_catalog": {
+    "1049495": true
+   },
+   "target_matches_filters": {
+    "Electronics::B0039T059U": [
+     {
+      "matches": false,
+      "total_matches": 24664,
+      "limit": 50,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Remote Controls",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-25",
+   "text": "Mình cần mạch ampli Bluetooth có chỉnh bass treble để lắp loa thụ động ở nhà.",
+   "segment": "warm",
+   "targets_idx": [
+    1050607
+   ],
+   "targets": [
+    "Electronics::B07JZWPTH9"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 30,
+   "retrieved_count": 30,
+   "ranked_count": 30,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B07JZWPTH9": "never"
+   },
+   "per_target_catalog": {
+    "1050607": true
+   },
+   "target_matches_filters": {
+    "Electronics::B07JZWPTH9": [
+     {
+      "matches": false,
+      "total_matches": 13012,
+      "limit": 30,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Bluetooth Amplifier Boards",
+   "spec_category_unverified": [
+    "Bluetooth Amplifier Boards"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-18",
+   "text": "Tôi muốn mua tai nghe không dây nhỏ gọn có âm thanh không gian, chống mồ hôi và hộp sạc MagSafe.",
+   "segment": "sparse",
+   "targets_idx": [
+    1051732
+   ],
+   "targets": [
+    "Electronics::B07FTJXFLT"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 1,
+   "tools": [
+    "FilterTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 100,
+   "retrieved_count": 100,
+   "ranked_count": 100,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B07FTJXFLT": "never"
+   },
+   "per_target_catalog": {
+    "1051732": true
+   },
+   "target_matches_filters": {
+    "Electronics::B07FTJXFLT": [
+     {
+      "matches": true,
+      "total_matches": 1330653,
+      "limit": 100,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": true,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "True Wireless Earbuds",
+   "spec_category_unverified": [
+    "True Wireless Earbuds"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-26",
+   "text": "Tôi cần loa vi tính nhỏ gọn kết nối USB, âm thanh rõ và có nút chỉnh âm lượng.",
+   "segment": "warm",
+   "targets_idx": [
+    1052459
+   ],
+   "targets": [
+    "Electronics::B0BW4NNT2H"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 20,
+   "retrieved_count": 20,
+   "ranked_count": 20,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B0BW4NNT2H": "never"
+   },
+   "per_target_catalog": {
+    "1052459": true
+   },
+   "target_matches_filters": {
+    "Electronics::B0BW4NNT2H": [
+     {
+      "matches": false,
+      "total_matches": 741,
+      "limit": 20,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Computer Speakers",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-27",
+   "text": "Tôi muốn mua ba lô du lịch khoảng 35 lít, có ngăn laptop và đủ tiêu chuẩn mang lên máy bay.",
+   "segment": "warm",
+   "targets_idx": [
+    1058491
+   ],
+   "targets": [
+    "Electronics::B07ZQ9T9JR"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ask_user",
+   "answer_status_ask_user": true,
+   "asked_clarification": true,
+   "n_steps": 0,
+   "tools": [],
+   "n_tool_errors": 0,
+   "n_recommended": 0,
+   "candidate_generation_count": null,
+   "retrieved_count": null,
+   "ranked_count": null,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B07ZQ9T9JR": "never"
+   },
+   "per_target_catalog": {
+    "1058491": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "PLAN",
+   "cause": "spec_unverified_category",
+   "spec_category_leaf": "Travel Backpacks",
+   "spec_category_unverified": [
+    "Luggage & Travel Gear",
+    "Travel Backpacks"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-28",
+   "text": "Cần móc treo tai nghe kẹp dưới bàn, loại gấp gọn để tiết kiệm diện tích.",
+   "segment": "warm",
+   "targets_idx": [
+    1066186
+   ],
+   "targets": [
+    "Electronics::B08CXP4NQT"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ask_user",
+   "answer_status_ask_user": true,
+   "asked_clarification": true,
+   "n_steps": 0,
+   "tools": [],
+   "n_tool_errors": 0,
+   "n_recommended": 0,
+   "candidate_generation_count": null,
+   "retrieved_count": null,
+   "ranked_count": null,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B08CXP4NQT": "never"
+   },
+   "per_target_catalog": {
+    "1066186": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "PLAN",
+   "cause": "spec_unverified_category",
+   "spec_category_leaf": "Under-Desk Headphone Hangers",
+   "spec_category_unverified": [
+    "Under-Desk Headphone Hangers"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-29",
+   "text": "Cho tôi tìm dây âm thanh hai đầu 3,5 mm dài khoảng một mét để nối điện thoại với loa ô tô.",
+   "segment": "warm",
+   "targets_idx": [
+    1068352
+   ],
+   "targets": [
+    "Electronics::B08GFCD1NY"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 3,
+   "tools": [
+    "FilterTool",
+    "RankTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 2,
+   "n_recommended": 10,
+   "candidate_generation_count": 100,
+   "retrieved_count": 100,
+   "ranked_count": 100,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B08GFCD1NY": "never"
+   },
+   "per_target_catalog": {
+    "1068352": true
+   },
+   "target_matches_filters": {
+    "Electronics::B08GFCD1NY": [
+     {
+      "matches": true,
+      "total_matches": 1330653,
+      "limit": 100,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": true,
+   "stage": "PLAN",
+   "cause": "RankTool:tool_error",
+   "spec_category_leaf": "3.5 mm Audio Cables",
+   "spec_category_unverified": [
+    "3.5 mm Audio Cables"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-19",
+   "text": "Cần điều khiển từ xa kèm ốp màu đỏ cho TV Toshiba hoặc Insignia chạy Fire TV, không dùng tìm kiếm giọng nói.",
+   "segment": "sparse",
+   "targets_idx": [
+    1080090
+   ],
+   "targets": [
+    "Electronics::B07GW5M98C"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 1,
+   "tools": [
+    "FilterTool"
+   ],
+   "n_tool_errors": 1,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B07GW5M98C": "never"
+   },
+   "per_target_catalog": {
+    "1080090": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "SPEC",
+   "cause": "invalid_category:TV Remote Controls",
+   "spec_category_leaf": "TV Remote Controls",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-20",
+   "text": "Tôi cần đầu nối nối dài USB-C loại nhỏ, hỗ trợ truyền dữ liệu nhanh, xuất hình ảnh và sạc công suất cao.",
+   "segment": "sparse",
+   "targets_idx": [
+    1085662
+   ],
+   "targets": [
+    "Electronics::B08C9RFY17"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 1,
+   "tools": [
+    "FilterTool"
+   ],
+   "n_tool_errors": 1,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": "pool",
+   "best_stage_scored": "pool",
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B08C9RFY17": "never"
+   },
+   "per_target_catalog": {
+    "1085662": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "SPEC",
+   "cause": "invalid_category:Electronics Accessories",
+   "spec_category_leaf": "USB-C Extension Adapters",
+   "spec_category_unverified": [
+    "USB-C Extension Adapters"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-30",
+   "text": "Cho tôi tìm bộ dây lắp ampli ô tô có cầu chì và dây đồng để kết nối âm thanh.",
+   "segment": "warm",
+   "targets_idx": [
+    1089343
+   ],
+   "targets": [
+    "Electronics::B071SLFBNY"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ask_user",
+   "answer_status_ask_user": true,
+   "asked_clarification": true,
+   "n_steps": 0,
+   "tools": [],
+   "n_tool_errors": 0,
+   "n_recommended": 0,
+   "candidate_generation_count": null,
+   "retrieved_count": null,
+   "ranked_count": null,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B071SLFBNY": "never"
+   },
+   "per_target_catalog": {
+    "1089343": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "PLAN",
+   "cause": "spec_unverified_category",
+   "spec_category_leaf": "Bộ dây lắp đặt ampli ô tô",
+   "spec_category_unverified": [
+    "Bộ dây lắp đặt ampli ô tô",
+    "Phụ kiện ô tô"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-31",
+   "text": "Tìm cáp USB-C sang DisplayPort dài khoảng 3 mét, xuất hình 4K 60Hz từ laptop lên màn hình.",
+   "segment": "warm",
+   "targets_idx": [
+    1093452
+   ],
+   "targets": [
+    "Electronics::B09NNGGRK3"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ask_user",
+   "answer_status_ask_user": true,
+   "asked_clarification": true,
+   "n_steps": 0,
+   "tools": [],
+   "n_tool_errors": 0,
+   "n_recommended": 0,
+   "candidate_generation_count": null,
+   "retrieved_count": null,
+   "ranked_count": null,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B09NNGGRK3": "never"
+   },
+   "per_target_catalog": {
+    "1093452": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "PLAN",
+   "cause": "spec_unverified_category",
+   "spec_category_leaf": "USB-C to DisplayPort Cables",
+   "spec_category_unverified": [
+    "USB-C to DisplayPort Cables"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-32",
+   "text": "Đang tìm tivi màn hình lớn 65 inch kèm loa thanh và loa siêu trầm để xem phim tại nhà.",
+   "segment": "warm",
+   "targets_idx": [
+    1094146
+   ],
+   "targets": [
+    "Electronics::B01MFERJDU"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "SearchTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 2,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B01MFERJDU": "never"
+   },
+   "per_target_catalog": {
+    "1094146": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "RETRIEVE",
+   "cause": "timeout_overbroad_query",
+   "spec_category_leaf": "65-inch TVs",
+   "spec_category_unverified": [
+    "65-inch TVs"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-33",
+   "text": "Cần giá treo màn hình thông minh dưới tủ bếp để tiết kiệm diện tích bàn.",
+   "segment": "warm",
+   "targets_idx": [
+    1094954
+   ],
+   "targets": [
+    "Electronics::B075Q43PWZ"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 1,
+   "tools": [
+    "FilterTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 100,
+   "retrieved_count": 100,
+   "ranked_count": 100,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B075Q43PWZ": "never"
+   },
+   "per_target_catalog": {
+    "1094954": true
+   },
+   "target_matches_filters": {
+    "Electronics::B075Q43PWZ": [
+     {
+      "matches": true,
+      "total_matches": 1330653,
+      "limit": 100,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": true,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Under-Cabinet Monitor Mounts",
+   "spec_category_unverified": [
+    "Under-Cabinet Monitor Mounts"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-34",
+   "text": "Tôi cần bộ đĩa làm sạch mắt đọc cho đầu CD, VCD hoặc DVD.",
+   "segment": "warm",
+   "targets_idx": [
+    1095614
+   ],
+   "targets": [
+    "Electronics::B00AEEYDKA"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 1,
+   "tools": [
+    "FilterTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 100,
+   "retrieved_count": 100,
+   "ranked_count": 100,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B00AEEYDKA": "never"
+   },
+   "per_target_catalog": {
+    "1095614": true
+   },
+   "target_matches_filters": {
+    "Electronics::B00AEEYDKA": [
+     {
+      "matches": true,
+      "total_matches": 1330653,
+      "limit": 100,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": true,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "CD/DVD Lens Cleaner Discs",
+   "spec_category_unverified": [
+    "CD/DVD Lens Cleaner Discs"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-35",
+   "text": "Cần mua modem cáp mạng hỗ trợ gói internet tốc độ đến 400 Mbps, tương thích với các nhà cung cấp dịch vụ cáp.",
+   "segment": "warm",
+   "targets_idx": [
+    1100121
+   ],
+   "targets": [
+    "Electronics::B085XF36G2"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ask_user",
+   "answer_status_ask_user": true,
+   "asked_clarification": true,
+   "n_steps": 0,
+   "tools": [],
+   "n_tool_errors": 0,
+   "n_recommended": 0,
+   "candidate_generation_count": null,
+   "retrieved_count": null,
+   "ranked_count": null,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B085XF36G2": "never"
+   },
+   "per_target_catalog": {
+    "1100121": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "PLAN",
+   "cause": "spec_unverified_category",
+   "spec_category_leaf": "Modem cáp",
+   "spec_category_unverified": [
+    "Modem cáp",
+    "Thiết bị mạng"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-36",
+   "text": "Tôi muốn lắp camera an ninh ngoài trời chống nước, xoay được, có nhìn đêm và lưu video vào thẻ nhớ.",
+   "segment": "warm",
+   "targets_idx": [
+    1106055
+   ],
+   "targets": [
+    "Electronics::B0BGM5DN74"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 20,
+   "retrieved_count": 20,
+   "ranked_count": 20,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B0BGM5DN74": "never"
+   },
+   "per_target_catalog": {
+    "1106055": true
+   },
+   "target_matches_filters": {
+    "Electronics::B0BGM5DN74": [
+     {
+      "matches": false,
+      "total_matches": 211395,
+      "limit": 20,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Outdoor Security Cameras",
+   "spec_category_unverified": [
+    "Outdoor Security Cameras"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-21",
+   "text": "Tìm ốp bảo vệ cho máy tính bảng 11 inch có chân đế nhiều góc, chỗ cắm bút và chức năng tự bật tắt màn hình.",
+   "segment": "sparse",
+   "targets_idx": [
+    1125816
+   ],
+   "targets": [
+    "Electronics::B0BXMW5TXB"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ask_user",
+   "answer_status_ask_user": true,
+   "asked_clarification": true,
+   "n_steps": 0,
+   "tools": [],
+   "n_tool_errors": 0,
+   "n_recommended": 0,
+   "candidate_generation_count": null,
+   "retrieved_count": null,
+   "ranked_count": null,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B0BXMW5TXB": "never"
+   },
+   "per_target_catalog": {
+    "1125816": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "PLAN",
+   "cause": "spec_unverified_category",
+   "spec_category_leaf": "Ốp bảo vệ máy tính bảng",
+   "spec_category_unverified": [
+    "Phụ kiện máy tính bảng",
+    "Ốp bảo vệ máy tính bảng"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-22",
+   "text": "Tôi cần dây cáp âm thanh quang dài khoảng 3 mét để nối tivi với loa soundbar.",
+   "segment": "sparse",
+   "targets_idx": [
+    1128271
+   ],
+   "targets": [
+    "Electronics::B07W5YJQW9"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 100,
+   "retrieved_count": 100,
+   "ranked_count": 100,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B07W5YJQW9": "never"
+   },
+   "per_target_catalog": {
+    "1128271": true
+   },
+   "target_matches_filters": {
+    "Electronics::B07W5YJQW9": [
+     {
+      "matches": false,
+      "total_matches": 12967,
+      "limit": 100,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Optical Audio Cables",
+   "spec_category_unverified": [
+    "Optical Audio Cables"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-23",
+   "text": "Cần kính lọc UV đường kính 52 mm để bảo vệ ống kính máy ảnh.",
+   "segment": "sparse",
+   "targets_idx": [
+    1131353
+   ],
+   "targets": [
+    "Electronics::B002S4Z2NQ"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 20,
+   "retrieved_count": 20,
+   "ranked_count": 20,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B002S4Z2NQ": "never"
+   },
+   "per_target_catalog": {
+    "1131353": true
+   },
+   "target_matches_filters": {
+    "Electronics::B002S4Z2NQ": [
+     {
+      "matches": false,
+      "total_matches": 165,
+      "limit": 20,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "UV Lens Filters",
+   "spec_category_unverified": [
+    "UV Lens Filters"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-37",
+   "text": "Tôi cần bộ chuyển HDMI để đổi giữa nhiều thiết bị chơi game và đầu phát trên cùng một màn hình 4K.",
+   "segment": "warm",
+   "targets_idx": [
+    1145977
+   ],
+   "targets": [
+    "Electronics::B01LVZTWWX"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 1,
+   "tools": [
+    "FilterTool"
+   ],
+   "n_tool_errors": 1,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B01LVZTWWX": "never"
+   },
+   "per_target_catalog": {
+    "1145977": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "SPEC",
+   "cause": "invalid_category:HDMI Switches",
+   "spec_category_leaf": "HDMI Switches",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-38",
+   "text": "Tôi muốn tìm đầu chuyển cổng Lightning sang cổng 30 chân để dùng phụ kiện âm thanh đời cũ.",
+   "segment": "warm",
+   "targets_idx": [
+    1185457
+   ],
+   "targets": [
+    "Electronics::B01LWY4AZ3"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 2,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B01LWY4AZ3": "never"
+   },
+   "per_target_catalog": {
+    "1185457": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "RETRIEVE",
+   "cause": "timeout_overbroad_query",
+   "spec_category_leaf": "Lightning to 30-pin Adapters",
+   "spec_category_unverified": [
+    "Lightning to 30-pin Adapters"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-39",
+   "text": "Cho tôi xin bao da máy tính bảng 8 inch có chống va đập góc và gập làm chân đỡ nhiều góc.",
+   "segment": "warm",
+   "targets_idx": [
+    1191604
+   ],
+   "targets": [
+    "Electronics::B0177GTUE6"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ask_user",
+   "answer_status_ask_user": true,
+   "asked_clarification": true,
+   "n_steps": 0,
+   "tools": [],
+   "n_tool_errors": 0,
+   "n_recommended": 0,
+   "candidate_generation_count": null,
+   "retrieved_count": null,
+   "ranked_count": null,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B0177GTUE6": "never"
+   },
+   "per_target_catalog": {
+    "1191604": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "PLAN",
+   "cause": "spec_unverified_category",
+   "spec_category_leaf": "Bao da máy tính bảng",
+   "spec_category_unverified": [
+    "Bao da máy tính bảng",
+    "Phụ kiện máy tính bảng"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-24",
+   "text": "Cho tôi tìm cáp DisplayPort hai đầu để nối máy tính với màn hình, hỗ trợ độ phân giải cao và chơi game mượt.",
+   "segment": "sparse",
+   "targets_idx": [
+    1204520
+   ],
+   "targets": [
+    "Electronics::B08QD8FXW5"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 3,
+   "tools": [
+    "FilterTool",
+    "RankTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 2,
+   "n_recommended": 10,
+   "candidate_generation_count": 100,
+   "retrieved_count": 100,
+   "ranked_count": 100,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B08QD8FXW5": "never"
+   },
+   "per_target_catalog": {
+    "1204520": true
+   },
+   "target_matches_filters": {
+    "Electronics::B08QD8FXW5": [
+     {
+      "matches": true,
+      "total_matches": 1330653,
+      "limit": 100,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": true,
+   "stage": "PLAN",
+   "cause": "RankTool:tool_error",
+   "spec_category_leaf": "DisplayPort Cables",
+   "spec_category_unverified": [
+    "DisplayPort Cables"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-25",
+   "text": "Tôi muốn mua bộ nút tai mút thay thế nhiều cỡ cho tai nghe nhét tai, đeo êm và bám chắc.",
+   "segment": "sparse",
+   "targets_idx": [
+    1215967
+   ],
+   "targets": [
+    "Electronics::B00YEN1OB8"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 1,
+   "tools": [
+    "FilterTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 100,
+   "retrieved_count": 100,
+   "ranked_count": 100,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B00YEN1OB8": "never"
+   },
+   "per_target_catalog": {
+    "1215967": true
+   },
+   "target_matches_filters": {
+    "Electronics::B00YEN1OB8": [
+     {
+      "matches": true,
+      "total_matches": 1330653,
+      "limit": 100,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": true,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Replacement Earbud Tips",
+   "spec_category_unverified": [
+    "Replacement Earbud Tips"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-warm-40",
+   "text": "Cho tôi xin USB dung lượng 64GB có cả đầu USB-C và USB-A để chép dữ liệu giữa điện thoại, máy tính bảng và laptop.",
+   "segment": "warm",
+   "targets_idx": [
+    1230774
+   ],
+   "targets": [
+    "Electronics::B08L6LF1CJ"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "FilterTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 50,
+   "retrieved_count": 50,
+   "ranked_count": 50,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B08L6LF1CJ": "never"
+   },
+   "per_target_catalog": {
+    "1230774": true
+   },
+   "target_matches_filters": {
+    "Electronics::B08L6LF1CJ": [
+     {
+      "matches": false,
+      "total_matches": 1419,
+      "limit": 50,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "USB Flash Drives",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-cold-15",
+   "text": "Tìm đồng hồ GPS chơi golf có sẵn bản đồ sân và màn hình cảm ứng.",
+   "segment": "cold",
+   "targets_idx": [
+    1239513
+   ],
+   "targets": [
+    "Electronics::B08DKN9RN1"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "tool_error",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 2,
+   "tools": [
+    "SearchTool",
+    "LookupTool"
+   ],
+   "n_tool_errors": 2,
+   "n_recommended": 0,
+   "candidate_generation_count": 0,
+   "retrieved_count": 0,
+   "ranked_count": 0,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B08DKN9RN1": "never"
+   },
+   "per_target_catalog": {
+    "1239513": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "SPEC",
+   "cause": "invalid_category:Sports & Outdoors",
+   "spec_category_leaf": "Golf GPS Watches",
+   "spec_category_unverified": [
+    "Golf GPS Watches"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-26",
+   "text": "Tôi cần đèn flash rời đầu tròn gắn trên máy ảnh Sony để chụp ảnh đẹp hơn.",
+   "segment": "sparse",
+   "targets_idx": [
+    1364818
+   ],
+   "targets": [
+    "Electronics::B07PPJTR15"
+   ],
+   "task_success": false,
+   "task_success_relevant": false,
+   "answer_status": "ask_user",
+   "answer_status_ask_user": true,
+   "asked_clarification": true,
+   "n_steps": 0,
+   "tools": [],
+   "n_tool_errors": 0,
+   "n_recommended": 0,
+   "candidate_generation_count": null,
+   "retrieved_count": null,
+   "ranked_count": null,
+   "stage_lost_scored": null,
+   "best_stage_scored": null,
+   "target_reachable_scored": null,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": null,
+   "per_target_stage": {
+    "Electronics::B07PPJTR15": "never"
+   },
+   "per_target_catalog": {
+    "1364818": true
+   },
+   "target_matches_filters": {},
+   "any_target_matches_filters": null,
+   "stage": "PLAN",
+   "cause": "spec_unverified_category",
+   "spec_category_leaf": "Đèn flash máy ảnh",
+   "spec_category_unverified": [
+    "Máy ảnh & Nhiếp ảnh",
+    "Đèn flash máy ảnh"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-27",
+   "text": "Tôi cần tản sáng dạng hộp lục giác gọn nhẹ, có tay cầm để chụp chân dung hoặc sản phẩm bằng đèn flash.",
+   "segment": "sparse",
+   "targets_idx": [
+    1617064
+   ],
+   "targets": [
+    "Electronics::B08PQM3WNH"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 1,
+   "tools": [
+    "FilterTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 50,
+   "retrieved_count": 50,
+   "ranked_count": 50,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B08PQM3WNH": "never"
+   },
+   "per_target_catalog": {
+    "1617064": true
+   },
+   "target_matches_filters": {
+    "Electronics::B08PQM3WNH": [
+     {
+      "matches": false,
+      "total_matches": 211395,
+      "limit": 50,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "Flash Softboxes",
+   "spec_category_unverified": [
+    "Flash Softboxes"
+   ],
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  },
+  {
+   "request_id": "descriptive-sparse-28",
+   "text": "Tôi cần dây VGA hai đầu đực loại ngắn để kết nối máy tính với màn hình.",
+   "segment": "sparse",
+   "targets_idx": [
+    1668386
+   ],
+   "targets": [
+    "Electronics::B08FRM8D4V"
+   ],
+   "task_success": true,
+   "task_success_relevant": false,
+   "answer_status": "ok",
+   "answer_status_ask_user": false,
+   "asked_clarification": false,
+   "n_steps": 1,
+   "tools": [
+    "FilterTool"
+   ],
+   "n_tool_errors": 0,
+   "n_recommended": 10,
+   "candidate_generation_count": 100,
+   "retrieved_count": 100,
+   "ranked_count": 100,
+   "stage_lost_scored": "retrieve",
+   "best_stage_scored": "retrieve",
+   "target_reachable_scored": false,
+   "target_in_any_path_pool": true,
+   "retrieved_by_sql": false,
+   "per_target_stage": {
+    "Electronics::B08FRM8D4V": "never"
+   },
+   "per_target_catalog": {
+    "1668386": true
+   },
+   "target_matches_filters": {
+    "Electronics::B08FRM8D4V": [
+     {
+      "matches": false,
+      "total_matches": 978,
+      "limit": 100,
+      "truncated": true
+     }
+    ]
+   },
+   "any_target_matches_filters": false,
+   "stage": "OK",
+   "cause": "success",
+   "spec_category_leaf": "VGA Cables",
+   "spec_category_unverified": null,
+   "hit_rate@10": 0.0,
+   "recall@10": 0.0
+  }
+ ],
+ "root_cause_attribution_failed": {
+  "spec_attributable_total": 46,
+  "plan_pure": 5,
+  "retrieve_pure": 0,
+  "filter_rank": 0,
+  "answer": 0,
+  "detail": {
+   "spec_invalid_category": 18,
+   "spec_unverified_category__plan_clarify": 22,
+   "spec_unverified_category__retrieve_timeout": 6,
+   "plan_clarify": 2,
+   "plan_bad_rank_args": 3
+  }
+ },
+ "critical_data_finding": {
+  "descriptive_targets_misaligned": true,
+  "evidence": "descriptive_queries.jsonl item_idx values have ZERO overlap with item2id indices of the items the queries describe (target_query_translations.jsonl). E.g. request descriptive-sparse-0 query asks for Skylanders Trap Team figures; scored target idx 898 resolves (verified mapping_hash 8cf6e2a4==run config) to Video_Games::B095BQDNRC = Logitech G502 mouse. hit_rate@10=0 for all 86 is therefore structural, not a retrieval signal.",
+  "consequence": "hit@10/recall@10/task_success_relevant are meaningless for descriptive in this run; task_success is a process metric (plan_valid AND steps_ok AND non-empty recommendations).",
+  "likely_cause": "descriptive_queries.jsonl was built against a stale/different item index space (build_descriptive_queries.py joined targets.parquet item_idx fallback; item2id.json regenerated 2026-11-28)."
+ },
+ "tool_usage_descriptive": {
+  "SearchTool_calls": 6,
+  "SearchTool_ok": 0,
+  "FilterTool_calls": 58,
+  "RankTool_calls": 5,
+  "LookupTool_calls": 38
+ }
+}

@@ -36,7 +36,7 @@ from package.evaluation.recommender.analysis.build_core_model import build_core_
 from .._profile_builder import build_profiles
 from ..adapter import adapt_from_inference, adapt_from_plan_executor, adapt_from_plan_executor_error
 from ..samples import IDENTITY_INJECTION_EN, IDENTITY_INJECTION_VI
-from ..view import DemoItem, DemoProfile, MemoryView, DemoRequest, DemoResult, DemoTrace
+from ..view import DemoItem, DemoProfile, MemoryView, DemoRequest, DemoResult, DemoTrace, format_profile_card
 from .._limits import get_demo_limits
 from .._consumed_by import detect_consumed_by
 from .._memory_snapshot import take_memory_snapshot
@@ -78,6 +78,9 @@ class LiveBackend:
         self._scorer_provenance: dict[str, Any] = {"status": "not_initialized"}
         self._retrieval_provenance: dict[str, Any] = {"status": "not_initialized"}
         self._memory_tool: Any = None  # Store MemoryTool for snapshots
+        self._corpus: ItemCorpus | None = None  # tra title item cho profile card
+        self._profiles: list[DemoProfile] | None = None  # build_profiles chạy 1 lần
+        self._profile_card_cache: dict[str, str] = {}  # profile_id -> HTML card
         self._sessions: dict[str, Session] = {}  # session_key -> Session (multi-turn conversations)
 
     def initialize(self, *, initialize_planner: bool = True) -> None:
@@ -134,6 +137,8 @@ class LiveBackend:
             print("Build corpus in RAM (use_prebuilt_corpus=false)")
             corpus, meta, coverage, build_times = build_corpus(meta_files, item2id, float(agent_eval_cfg["min_metadata_coverage"]), timing=True)
             print(f"Corpus: built in {sum(build_times.values()):.2f}s")
+
+        self._corpus = corpus
 
         # Build item_id_to_metadata từ corpus
         self._item_id_to_metadata = {}
@@ -295,10 +300,51 @@ class LiveBackend:
         return sample_users(self._fit_df, self._user_id_to_internal_id, n_per_segment=n_per_segment, sparse_max=sparse_max)
 
     def get_profiles(self) -> list[DemoProfile]:
-        """Lấy danh sách profiles (blank, pinned, auto)."""
+        """Lấy danh sách profiles (blank, pinned, auto).
+
+        Lần gọi đầu precompute toàn bộ profile card (MemoryTool snapshot +
+        title lookup) để đổi profile trên UI là instant.
+        """
         if not self._initialized:
             raise RuntimeError("Backend not initialized. Call initialize() first.")
-        return build_profiles(self._fit_df, self._user_id_to_internal_id)
+        if self._profiles is None:
+            t0 = time.perf_counter()
+            self._profiles = build_profiles(self._fit_df, self._user_id_to_internal_id)
+            print(f"Profiles: {len(self._profiles)} built in {time.perf_counter() - t0:.2f}s")
+            if not self._profile_card_cache:
+                t0 = time.perf_counter()
+                for p in self._profiles:
+                    self._profile_card_cache[p.profile_id] = self._render_profile_card(p)
+                print(
+                    f"Profile cards: {len(self._profiles)} precomputed "
+                    f"in {time.perf_counter() - t0:.2f}s"
+                )
+        return self._profiles
+
+    def _render_profile_card(self, profile: DemoProfile) -> str:
+        snapshot = take_memory_snapshot(self._memory_tool, profile.user_id)
+        item_titles = self._recent_item_titles(snapshot)
+        return format_profile_card(profile, snapshot, item_titles)
+
+    def get_profile_card(self, profile_id: str) -> str:
+        """HTML card cho Profile Card — luôn hit cache sau khi get_profiles() chạy."""
+        if not self._initialized:
+            raise RuntimeError("Backend not initialized. Call initialize() first.")
+        self.get_profiles()  # đảm bảo cache đã warm
+        return self._profile_card_cache.get(profile_id, "Profile not found")
+
+    def _recent_item_titles(self, snapshot: dict[str, Any] | None) -> dict[str, str]:
+        """Tra title cho recent_items của snapshot qua corpus (item_id_to_metadata chỉ có 10k đầu)."""
+        recent = (snapshot or {}).get("recent_items") or []
+        if not recent or self._corpus is None:
+            return {}
+        marks = ",".join("?" for _ in recent)
+        rows, _ = self._corpus.select(
+            f"SELECT item_id, title FROM items WHERE item_id IN ({marks})",
+            list(recent),
+            max_rows=len(recent),
+        )
+        return {r["item_id"]: r["title"] for r in rows}
 
     @staticmethod
     def _intent_path_enabled() -> bool:

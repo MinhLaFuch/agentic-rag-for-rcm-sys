@@ -50,14 +50,29 @@ def test_clear_history_issues_new_key_and_empties_history():
 
 
 def test_profile_change_clear_and_new_conversation_all_issue_keys():
-    """Ba trigger (profile change, Clear history, New conversation) đều gọi
-    on_clear_history -> mỗi lần đều là key mới (run_demo.py:265-281)."""
+    """Profile switch + Clear history + New conversation đều cấp session_key mới
+    (run_demo.py: profile_dropdown.change -> on_profile_reset; 2 nút -> on_clear_history)."""
     _, demo = _build()
+    reset = _handler(demo, "on_profile_reset")
     fns = _fns_named(demo, "on_clear_history")
-    # profile_dropdown.change + clear_history_btn.click + new_conversation_btn.click
-    assert len(fns) >= 3
-    keys = {fn()[1] for fn in fns}
-    assert len(keys) == len(fns)  # mỗi trigger trả key khác nhau
+    # clear_history_btn.click + new_conversation_btn.click
+    assert len(fns) >= 2
+    keys = {fn()[1] for fn in fns} | {reset([], "k")[7]}
+    assert len(keys) == len(fns) + 1  # mỗi trigger trả key khác nhau
+
+
+def test_profile_reset_clears_result_area():
+    """Đổi profile phải xóa status/text/items/trace/memory + history."""
+    _, demo = _build()
+    reset = _handler(demo, "on_profile_reset")
+
+    out = reset([{"row": 1}], "oldkey")
+
+    assert out[0] == "" and out[1] == ""          # status, text
+    assert out[2] == [] and out[3] == []          # items table, gallery
+    assert out[4] == "" and out[5] == "No memory data"  # trace, memory
+    assert out[6] == []                            # turn history state
+    assert out[7] != "oldkey"                      # session key mới
 
 
 def _spy_backend(backend, result: DemoResult | None = None):

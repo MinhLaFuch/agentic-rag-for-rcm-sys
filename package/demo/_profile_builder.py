@@ -62,23 +62,16 @@ def build_profiles(
     sparse_max = 5
     sample_dict = sample_users(fit_df, user2id, n_per_segment=n_per_segment, sparse_max=sparse_max)
 
+    # Đếm interactions 1 lần cho mọi user thay vì scan fit_df theo từng user
+    interaction_counts = fit_df["user_idx"].value_counts()
+
     for segment, user_ids in sample_dict.items():
         for user_id in user_ids:
-            # Lấy số interactions để nhãn ngắn gọn
             user_internal_id = user2id.get(user_id)
-            n_interactions = 0
-            if user_internal_id is not None:
-                n_interactions = (fit_df["user_idx"] == user_internal_id).sum()
-
-            # Xác định domain từ lịch sử (nếu có)
-            domain = "Unknown"
-            if user_internal_id is not None and not fit_df.empty:
-                user_hist = fit_df[fit_df["user_idx"] == user_internal_id]
-                if not user_hist.empty:
-                    # Lấy item đầu tiên và trích domain từ item_id (format: Domain::asin)
-                    first_item_internal_id = user_hist.iloc[0]["item_idx"]
-                    # Không có id2item ở đây, nên tạm bỏ qua domain
-                    pass
+            n_interactions = (
+                int(interaction_counts.get(user_internal_id, 0))
+                if user_internal_id is not None else 0
+            )
 
             label = f"{segment} · {n_interactions} interactions"
             description = f"Auto-generated {segment} profile with {n_interactions} interactions"

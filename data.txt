@@ -1,0 +1,21 @@
+DATASET: Amazon Reviews 2023 (McAuley Lab)
+Homepage: https://amazon-reviews-2023.github.io/
+
+Du an su dung 3 domain sau (review + item metadata):
+
+1. Electronics
+   - Reviews:  https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/Electronics.jsonl.gz
+   - Metadata: https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Electronics.jsonl.gz
+
+2. Toys_and_Games
+   - Reviews:  https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/Toys_and_Games.jsonl.gz
+   - Metadata: https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Toys_and_Games.jsonl.gz
+
+3. Video_Games
+   - Reviews:  https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/Video_Games.jsonl.gz
+   - Metadata: https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Video_Games.jsonl.gz
+
+Ghi chu: du lieu duoc tien xu ly boi pipeline trong source code
+(scripts/data_pipeline/) thanh corpus/splits/fit_core tai resource/.
+Raw data khong duoc kem trong goi source code vi dung luong lon.
+`

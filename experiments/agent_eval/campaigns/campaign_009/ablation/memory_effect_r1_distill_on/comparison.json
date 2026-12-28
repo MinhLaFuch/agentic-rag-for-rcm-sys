@@ -1,0 +1,1373 @@
+{
+  "contrast": "memory_effect_r1_distill_on",
+  "agent_a": "planner",
+  "agent_b": "planner_memory",
+  "group_a": "exp_011",
+  "group_b": "exp_111",
+  "k": 10,
+  "bootstrap_resamples": 10000,
+  "confidence": 0.95,
+  "results": {
+    "similar/sparse": {
+      "task_success": {
+        "mean_a": 0.9,
+        "mean_b": 0.95,
+        "diff": 0.04999999999999993,
+        "ci_lower": 0.0,
+        "ci_upper": 0.15,
+        "n": 20
+      },
+      "recall@10": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 20
+      },
+      "ndcg@10": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 20
+      },
+      "constraint_satisfaction": {
+        "n": 0
+      },
+      "first_attempt_ok": {
+        "mean_a": 0.9,
+        "mean_b": 0.9,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 20
+      },
+      "reflections": {
+        "mean_a": 0.1,
+        "mean_b": 0.1,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 20
+      },
+      "llm_latency_seconds": {
+        "mean_a": 6.896049999999741,
+        "mean_b": 7.327400000000125,
+        "diff": 0.4313500000003838,
+        "ci_lower": -0.8107499999996435,
+        "ci_upper": 1.7875500000011015,
+        "n": 20
+      },
+      "completion_tokens": {
+        "mean_a": 163.45,
+        "mean_b": 153.05,
+        "diff": -10.399999999999977,
+        "ci_lower": -48.9,
+        "ci_upper": 20.65,
+        "n": 20
+      },
+      "answer_fallback": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 18
+      },
+      "inference_latency_seconds": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 20
+      },
+      "inference_completion_tokens": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 20
+      }
+    },
+    "similar/warm": {
+      "task_success": {
+        "mean_a": 1.0,
+        "mean_b": 0.85,
+        "diff": -0.15000000000000002,
+        "ci_lower": -0.3,
+        "ci_upper": 0.0,
+        "n": 20
+      },
+      "recall@10": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 20
+      },
+      "ndcg@10": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 20
+      },
+      "constraint_satisfaction": {
+        "n": 0
+      },
+      "first_attempt_ok": {
+        "mean_a": 0.8,
+        "mean_b": 0.8,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 20
+      },
+      "reflections": {
+        "mean_a": 0.2,
+        "mean_b": 0.2,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 20
+      },
+      "llm_latency_seconds": {
+        "mean_a": 6.855500000000211,
+        "mean_b": 7.749200000000201,
+        "diff": 0.8936999999999902,
+        "ci_lower": -0.4031999999993786,
+        "ci_upper": 2.208350000000064,
+        "n": 20
+      },
+      "completion_tokens": {
+        "mean_a": 174.4,
+        "mean_b": 165.4,
+        "diff": -9.0,
+        "ci_lower": -33.8,
+        "ci_upper": 16.4,
+        "n": 20
+      },
+      "answer_fallback": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 17
+      },
+      "inference_latency_seconds": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 20
+      },
+      "inference_completion_tokens": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 20
+      }
+    },
+    "cold_text/cold": {
+      "task_success": {
+        "mean_a": 0.95,
+        "mean_b": 0.95,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 20
+      },
+      "recall@10": {
+        "mean_a": 0.1,
+        "mean_b": 0.1,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 20
+      },
+      "ndcg@10": {
+        "mean_a": 0.03171816644986573,
+        "mean_b": 0.03171816644986573,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 20
+      },
+      "constraint_satisfaction": {
+        "mean_a": 0.95,
+        "mean_b": 0.95,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 20
+      },
+      "first_attempt_ok": {
+        "mean_a": 0.95,
+        "mean_b": 0.95,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 20
+      },
+      "reflections": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 20
+      },
+      "llm_latency_seconds": {
+        "mean_a": 6.796149999999398,
+        "mean_b": 8.189150000000518,
+        "diff": 1.3930000000011207,
+        "ci_lower": 0.136700000003475,
+        "ci_upper": 2.6899499999999534,
+        "n": 20
+      },
+      "completion_tokens": {
+        "mean_a": 145.35,
+        "mean_b": 178.85,
+        "diff": 33.5,
+        "ci_lower": 7.85,
+        "ci_upper": 59.75,
+        "n": 20
+      },
+      "answer_fallback": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 19
+      },
+      "inference_latency_seconds": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 20
+      },
+      "inference_completion_tokens": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 20
+      }
+    },
+    "ambiguous/none": {
+      "task_success": {
+        "mean_a": 1.0,
+        "mean_b": 1.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 6
+      },
+      "recall@10": {
+        "n": 0
+      },
+      "ndcg@10": {
+        "n": 0
+      },
+      "constraint_satisfaction": {
+        "n": 0
+      },
+      "first_attempt_ok": {
+        "mean_a": 1.0,
+        "mean_b": 1.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 6
+      },
+      "reflections": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 6
+      },
+      "llm_latency_seconds": {
+        "mean_a": 2.7549999999985935,
+        "mean_b": 2.7056666666661235,
+        "diff": -0.04933333333246992,
+        "ci_lower": -0.8358333333295983,
+        "ci_upper": 0.8675000000015037,
+        "n": 6
+      },
+      "completion_tokens": {
+        "mean_a": 34.166666666666664,
+        "mean_b": 29.0,
+        "diff": -5.166666666666664,
+        "ci_lower": -11.0,
+        "ci_upper": 0.0,
+        "n": 6
+      },
+      "answer_fallback": {
+        "n": 0
+      },
+      "inference_latency_seconds": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 6
+      },
+      "inference_completion_tokens": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 6
+      }
+    },
+    "exclusion/sparse": {
+      "task_success": {
+        "mean_a": 1.0,
+        "mean_b": 0.55,
+        "diff": -0.44999999999999996,
+        "ci_lower": -0.65,
+        "ci_upper": -0.25,
+        "n": 20
+      },
+      "recall@10": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 3
+      },
+      "ndcg@10": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 3
+      },
+      "constraint_satisfaction": {
+        "n": 0
+      },
+      "first_attempt_ok": {
+        "mean_a": 1.0,
+        "mean_b": 0.5,
+        "diff": -0.5,
+        "ci_lower": -0.7,
+        "ci_upper": -0.3,
+        "n": 20,
+        "mcnemar": {
+          "b": 10.0,
+          "c": 0.0,
+          "p": 0.01
+        }
+      },
+      "reflections": {
+        "mean_a": 0.0,
+        "mean_b": 0.1,
+        "diff": 0.1,
+        "ci_lower": 0.0,
+        "ci_upper": 0.25,
+        "n": 20
+      },
+      "llm_latency_seconds": {
+        "mean_a": 6.781150000001071,
+        "mean_b": 12.896800000001168,
+        "diff": 6.115650000000096,
+        "ci_lower": 4.585250000000087,
+        "ci_upper": 7.625150000000213,
+        "n": 20
+      },
+      "completion_tokens": {
+        "mean_a": 169.35,
+        "mean_b": 366.75,
+        "diff": 197.4,
+        "ci_lower": 145.1,
+        "ci_upper": 246.35,
+        "n": 20
+      },
+      "answer_fallback": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 11
+      },
+      "inference_latency_seconds": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 20
+      },
+      "inference_completion_tokens": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 20
+      }
+    },
+    "exclusion/warm": {
+      "task_success": {
+        "mean_a": 1.0,
+        "mean_b": 0.6,
+        "diff": -0.4,
+        "ci_lower": -0.6,
+        "ci_upper": -0.2,
+        "n": 20
+      },
+      "recall@10": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 12
+      },
+      "ndcg@10": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 12
+      },
+      "constraint_satisfaction": {
+        "n": 0
+      },
+      "first_attempt_ok": {
+        "mean_a": 1.0,
+        "mean_b": 0.55,
+        "diff": -0.44999999999999996,
+        "ci_lower": -0.65,
+        "ci_upper": -0.25,
+        "n": 20
+      },
+      "reflections": {
+        "mean_a": 0.0,
+        "mean_b": 0.15,
+        "diff": 0.15,
+        "ci_lower": 0.0,
+        "ci_upper": 0.3,
+        "n": 20
+      },
+      "llm_latency_seconds": {
+        "mean_a": 6.8968499999995405,
+        "mean_b": 11.972699999999168,
+        "diff": 5.075849999999628,
+        "ci_lower": 2.7954000000012456,
+        "ci_upper": 7.539950000000681,
+        "n": 20
+      },
+      "completion_tokens": {
+        "mean_a": 168.1,
+        "mean_b": 351.3,
+        "diff": 183.20000000000002,
+        "ci_lower": 110.3,
+        "ci_upper": 258.65,
+        "n": 20
+      },
+      "answer_fallback": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 12
+      },
+      "inference_latency_seconds": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 20
+      },
+      "inference_completion_tokens": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 20
+      }
+    },
+    "unanswerable/none": {
+      "task_success": {
+        "mean_a": 1.0,
+        "mean_b": 1.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 6
+      },
+      "recall@10": {
+        "n": 0
+      },
+      "ndcg@10": {
+        "n": 0
+      },
+      "constraint_satisfaction": {
+        "n": 0
+      },
+      "first_attempt_ok": {
+        "mean_a": 1.0,
+        "mean_b": 1.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 6
+      },
+      "reflections": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 6
+      },
+      "llm_latency_seconds": {
+        "mean_a": 6.078000000000126,
+        "mean_b": 7.106833333336302,
+        "diff": 1.0288333333361752,
+        "ci_lower": -0.9060000000002523,
+        "ci_upper": 3.48983333334157,
+        "n": 6
+      },
+      "completion_tokens": {
+        "mean_a": 65.66666666666667,
+        "mean_b": 69.66666666666667,
+        "diff": 4.0,
+        "ci_lower": -19.5,
+        "ci_upper": 28.0,
+        "n": 6
+      },
+      "answer_fallback": {
+        "n": 0
+      },
+      "inference_latency_seconds": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 6
+      },
+      "inference_completion_tokens": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 6
+      }
+    },
+    "descriptive/sparse": {
+      "task_success": {
+        "mean_a": 0.8208955223880597,
+        "mean_b": 0.7910447761194029,
+        "diff": -0.029850746268656803,
+        "ci_lower": -0.11940298507462686,
+        "ci_upper": 0.05970149253731343,
+        "n": 67,
+        "mcnemar": {
+          "b": 6.0,
+          "c": 4.0,
+          "p": 1.0
+        }
+      },
+      "recall@10": {
+        "mean_a": 0.11940298507462686,
+        "mean_b": 0.08955223880597014,
+        "diff": -0.02985074626865672,
+        "ci_lower": -0.07462686567164178,
+        "ci_upper": 0.0,
+        "n": 67
+      },
+      "ndcg@10": {
+        "mean_a": 0.06521995358105646,
+        "mean_b": 0.05445839275190234,
+        "diff": -0.010761560829154124,
+        "ci_lower": -0.0352543840447164,
+        "ci_upper": 0.005939403114508024,
+        "n": 67
+      },
+      "constraint_satisfaction": {
+        "n": 0
+      },
+      "first_attempt_ok": {
+        "mean_a": 0.6417910447761194,
+        "mean_b": 0.6417910447761194,
+        "diff": 0.0,
+        "ci_lower": -0.13432835820895522,
+        "ci_upper": 0.13432835820895522,
+        "n": 67,
+        "mcnemar": {
+          "b": 10.0,
+          "c": 10.0,
+          "p": 1.0
+        }
+      },
+      "reflections": {
+        "mean_a": 0.23880597014925373,
+        "mean_b": 0.31343283582089554,
+        "diff": 0.07462686567164181,
+        "ci_lower": -0.04477611940298507,
+        "ci_upper": 0.208955223880597,
+        "n": 67
+      },
+      "llm_latency_seconds": {
+        "mean_a": 9.291761194029453,
+        "mean_b": 9.965179104477196,
+        "diff": 0.6734179104477427,
+        "ci_lower": -0.8178208955227391,
+        "ci_upper": 2.226567164178566,
+        "n": 67
+      },
+      "completion_tokens": {
+        "mean_a": 219.01492537313433,
+        "mean_b": 223.4179104477612,
+        "diff": 4.402985074626855,
+        "ci_lower": -39.04477611940298,
+        "ci_upper": 53.62686567164179,
+        "n": 67
+      },
+      "answer_fallback": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 49
+      },
+      "inference_latency_seconds": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 67
+      },
+      "inference_completion_tokens": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 67
+      }
+    },
+    "descriptive/warm": {
+      "task_success": {
+        "mean_a": 0.8823529411764706,
+        "mean_b": 0.9117647058823529,
+        "diff": 0.02941176470588236,
+        "ci_lower": -0.049019607843137254,
+        "ci_upper": 0.11764705882352941,
+        "n": 102,
+        "mcnemar": {
+          "b": 8.0,
+          "c": 11.0,
+          "p": 1.0
+        }
+      },
+      "recall@10": {
+        "mean_a": 0.0784313725490196,
+        "mean_b": 0.09803921568627451,
+        "diff": 0.0196078431372549,
+        "ci_lower": -0.029411764705882353,
+        "ci_upper": 0.0784313725490196,
+        "n": 102
+      },
+      "ndcg@10": {
+        "mean_a": 0.04317037860422671,
+        "mean_b": 0.04710457162732759,
+        "diff": 0.003934193023100878,
+        "ci_lower": -0.03531431364047022,
+        "ci_upper": 0.04119919298059089,
+        "n": 102
+      },
+      "constraint_satisfaction": {
+        "n": 0
+      },
+      "first_attempt_ok": {
+        "mean_a": 0.5980392156862745,
+        "mean_b": 0.6764705882352942,
+        "diff": 0.07843137254901966,
+        "ci_lower": -0.00980392156862745,
+        "ci_upper": 0.17647058823529413,
+        "n": 102,
+        "mcnemar": {
+          "b": 8.0,
+          "c": 16.0,
+          "p": 1.0
+        }
+      },
+      "reflections": {
+        "mean_a": 0.37254901960784315,
+        "mean_b": 0.30392156862745096,
+        "diff": -0.06862745098039219,
+        "ci_lower": -0.1568627450980392,
+        "ci_upper": 0.0196078431372549,
+        "n": 102
+      },
+      "llm_latency_seconds": {
+        "mean_a": 10.056852941176462,
+        "mean_b": 11.559401960784395,
+        "diff": 1.5025490196079332,
+        "ci_lower": 0.09563725490357576,
+        "ci_upper": 3.0839509803934595,
+        "n": 102
+      },
+      "completion_tokens": {
+        "mean_a": 260.80392156862746,
+        "mean_b": 232.18627450980392,
+        "diff": -28.617647058823536,
+        "ci_lower": -58.22549019607843,
+        "ci_upper": 2.1176470588235294,
+        "n": 102
+      },
+      "answer_fallback": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 86
+      },
+      "inference_latency_seconds": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 102
+      },
+      "inference_completion_tokens": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 102
+      }
+    },
+    "descriptive/cold": {
+      "task_success": {
+        "mean_a": 0.9259259259259259,
+        "mean_b": 0.8148148148148148,
+        "diff": -0.11111111111111116,
+        "ci_lower": -0.2962962962962963,
+        "ci_upper": 0.07407407407407407,
+        "n": 27
+      },
+      "recall@10": {
+        "mean_a": 0.07407407407407407,
+        "mean_b": 0.07407407407407407,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 27
+      },
+      "ndcg@10": {
+        "mean_a": 0.03284640026794599,
+        "mean_b": 0.03284640026794599,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 27
+      },
+      "constraint_satisfaction": {
+        "n": 0
+      },
+      "first_attempt_ok": {
+        "mean_a": 0.6666666666666666,
+        "mean_b": 0.5555555555555556,
+        "diff": -0.11111111111111105,
+        "ci_lower": -0.25925925925925924,
+        "ci_upper": 0.037037037037037035,
+        "n": 27
+      },
+      "reflections": {
+        "mean_a": 0.2962962962962963,
+        "mean_b": 0.2962962962962963,
+        "diff": 0.0,
+        "ci_lower": -0.14814814814814814,
+        "ci_upper": 0.14814814814814814,
+        "n": 27
+      },
+      "llm_latency_seconds": {
+        "mean_a": 9.858777777777437,
+        "mean_b": 10.954222222221519,
+        "diff": 1.095444444444082,
+        "ci_lower": -1.0818888888892684,
+        "ci_upper": 3.1850370370361984,
+        "n": 27
+      },
+      "completion_tokens": {
+        "mean_a": 261.0,
+        "mean_b": 275.22222222222223,
+        "diff": 14.222222222222229,
+        "ci_lower": -43.888888888888886,
+        "ci_upper": 77.11111111111111,
+        "n": 27
+      },
+      "answer_fallback": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 21
+      },
+      "inference_latency_seconds": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 27
+      },
+      "inference_completion_tokens": {
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "n": 27
+      }
+    },
+    "all_kinds": {
+      "similar": {
+        "task_success": {
+          "mean_a": 0.95,
+          "mean_b": 0.9,
+          "diff": -0.04999999999999993,
+          "ci_lower": -0.15,
+          "ci_upper": 0.05,
+          "n": 40
+        },
+        "recall@10": {
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 40
+        },
+        "ndcg@10": {
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 40
+        },
+        "constraint_satisfaction": {
+          "n": 0
+        },
+        "first_attempt_ok": {
+          "mean_a": 0.85,
+          "mean_b": 0.85,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 40
+        },
+        "reflections": {
+          "mean_a": 0.15,
+          "mean_b": 0.15,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 40
+        },
+        "llm_latency_seconds": {
+          "mean_a": 6.875774999999976,
+          "mean_b": 7.538300000000163,
+          "diff": 0.662525000000187,
+          "ci_lower": -0.24762499999987994,
+          "ci_upper": 1.6319000000015875,
+          "n": 40
+        },
+        "completion_tokens": {
+          "mean_a": 168.925,
+          "mean_b": 159.225,
+          "diff": -9.700000000000017,
+          "ci_lower": -32.3,
+          "ci_upper": 10.375,
+          "n": 40
+        },
+        "answer_fallback": {
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 35
+        },
+        "inference_latency_seconds": {
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 40
+        },
+        "inference_completion_tokens": {
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 40
+        }
+      },
+      "cold_text": {
+        "task_success": {
+          "mean_a": 0.95,
+          "mean_b": 0.95,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 20
+        },
+        "recall@10": {
+          "mean_a": 0.1,
+          "mean_b": 0.1,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 20
+        },
+        "ndcg@10": {
+          "mean_a": 0.03171816644986573,
+          "mean_b": 0.03171816644986573,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 20
+        },
+        "constraint_satisfaction": {
+          "mean_a": 0.95,
+          "mean_b": 0.95,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 20
+        },
+        "first_attempt_ok": {
+          "mean_a": 0.95,
+          "mean_b": 0.95,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 20
+        },
+        "reflections": {
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 20
+        },
+        "llm_latency_seconds": {
+          "mean_a": 6.796149999999398,
+          "mean_b": 8.189150000000518,
+          "diff": 1.3930000000011207,
+          "ci_lower": 0.136700000003475,
+          "ci_upper": 2.6899499999999534,
+          "n": 20
+        },
+        "completion_tokens": {
+          "mean_a": 145.35,
+          "mean_b": 178.85,
+          "diff": 33.5,
+          "ci_lower": 7.85,
+          "ci_upper": 59.75,
+          "n": 20
+        },
+        "answer_fallback": {
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 19
+        },
+        "inference_latency_seconds": {
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 20
+        },
+        "inference_completion_tokens": {
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 20
+        }
+      },
+      "ambiguous": {
+        "task_success": {
+          "mean_a": 1.0,
+          "mean_b": 1.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 6
+        },
+        "recall@10": {
+          "n": 0
+        },
+        "ndcg@10": {
+          "n": 0
+        },
+        "constraint_satisfaction": {
+          "n": 0
+        },
+        "first_attempt_ok": {
+          "mean_a": 1.0,
+          "mean_b": 1.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 6
+        },
+        "reflections": {
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 6
+        },
+        "llm_latency_seconds": {
+          "mean_a": 2.7549999999985935,
+          "mean_b": 2.7056666666661235,
+          "diff": -0.04933333333246992,
+          "ci_lower": -0.8358333333295983,
+          "ci_upper": 0.8675000000015037,
+          "n": 6
+        },
+        "completion_tokens": {
+          "mean_a": 34.166666666666664,
+          "mean_b": 29.0,
+          "diff": -5.166666666666664,
+          "ci_lower": -11.0,
+          "ci_upper": 0.0,
+          "n": 6
+        },
+        "answer_fallback": {
+          "n": 0
+        },
+        "inference_latency_seconds": {
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 6
+        },
+        "inference_completion_tokens": {
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 6
+        }
+      },
+      "exclusion": {
+        "task_success": {
+          "mean_a": 1.0,
+          "mean_b": 0.575,
+          "diff": -0.42500000000000004,
+          "ci_lower": -0.575,
+          "ci_upper": -0.275,
+          "n": 40,
+          "mcnemar": {
+            "b": 17.0,
+            "c": 0.0,
+            "p": 0.001
+          }
+        },
+        "recall@10": {
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 15
+        },
+        "ndcg@10": {
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 15
+        },
+        "constraint_satisfaction": {
+          "n": 0
+        },
+        "first_attempt_ok": {
+          "mean_a": 1.0,
+          "mean_b": 0.525,
+          "diff": -0.475,
+          "ci_lower": -0.625,
+          "ci_upper": -0.325,
+          "n": 40,
+          "mcnemar": {
+            "b": 19.0,
+            "c": 0.0,
+            "p": 0.001
+          }
+        },
+        "reflections": {
+          "mean_a": 0.0,
+          "mean_b": 0.125,
+          "diff": 0.125,
+          "ci_lower": 0.025,
+          "ci_upper": 0.225,
+          "n": 40
+        },
+        "llm_latency_seconds": {
+          "mean_a": 6.839000000000306,
+          "mean_b": 12.434750000000168,
+          "diff": 5.595749999999862,
+          "ci_lower": 4.21514999999963,
+          "ci_upper": 7.009374999999091,
+          "n": 40
+        },
+        "completion_tokens": {
+          "mean_a": 168.725,
+          "mean_b": 359.025,
+          "diff": 190.29999999999998,
+          "ci_lower": 146.45,
+          "ci_upper": 235.575,
+          "n": 40
+        },
+        "answer_fallback": {
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 23
+        },
+        "inference_latency_seconds": {
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 40
+        },
+        "inference_completion_tokens": {
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 40
+        }
+      },
+      "unanswerable": {
+        "task_success": {
+          "mean_a": 1.0,
+          "mean_b": 1.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 6
+        },
+        "recall@10": {
+          "n": 0
+        },
+        "ndcg@10": {
+          "n": 0
+        },
+        "constraint_satisfaction": {
+          "n": 0
+        },
+        "first_attempt_ok": {
+          "mean_a": 1.0,
+          "mean_b": 1.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 6
+        },
+        "reflections": {
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 6
+        },
+        "llm_latency_seconds": {
+          "mean_a": 6.078000000000126,
+          "mean_b": 7.106833333336302,
+          "diff": 1.0288333333361752,
+          "ci_lower": -0.9060000000002523,
+          "ci_upper": 3.48983333334157,
+          "n": 6
+        },
+        "completion_tokens": {
+          "mean_a": 65.66666666666667,
+          "mean_b": 69.66666666666667,
+          "diff": 4.0,
+          "ci_lower": -19.5,
+          "ci_upper": 28.0,
+          "n": 6
+        },
+        "answer_fallback": {
+          "n": 0
+        },
+        "inference_latency_seconds": {
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 6
+        },
+        "inference_completion_tokens": {
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 6
+        }
+      },
+      "descriptive": {
+        "task_success": {
+          "mean_a": 0.8673469387755102,
+          "mean_b": 0.8571428571428571,
+          "diff": -0.010204081632653073,
+          "ci_lower": -0.07142857142857142,
+          "ci_upper": 0.05102040816326531,
+          "n": 196,
+          "mcnemar": {
+            "b": 19.0,
+            "c": 17.0,
+            "p": 1.0
+          }
+        },
+        "recall@10": {
+          "mean_a": 0.09183673469387756,
+          "mean_b": 0.09183673469387756,
+          "diff": 0.0,
+          "ci_lower": -0.030612244897959183,
+          "ci_upper": 0.030612244897959183,
+          "n": 196
+        },
+        "ndcg@10": {
+          "mean_a": 0.0492855526265125,
+          "mean_b": 0.04765424197754803,
+          "diff": -0.0016313106489644694,
+          "ci_lower": -0.022875966078588644,
+          "ci_upper": 0.018686125265290628,
+          "n": 196
+        },
+        "constraint_satisfaction": {
+          "n": 0
+        },
+        "first_attempt_ok": {
+          "mean_a": 0.6224489795918368,
+          "mean_b": 0.6479591836734694,
+          "diff": 0.025510204081632626,
+          "ci_lower": -0.04591836734693878,
+          "ci_upper": 0.09693877551020408,
+          "n": 196,
+          "mcnemar": {
+            "b": 22.0,
+            "c": 27.0,
+            "p": 1.0
+          }
+        },
+        "reflections": {
+          "mean_a": 0.3163265306122449,
+          "mean_b": 0.30612244897959184,
+          "diff": -0.010204081632653073,
+          "ci_lower": -0.07653061224489796,
+          "ci_upper": 0.05612244897959184,
+          "n": 196
+        },
+        "llm_latency_seconds": {
+          "mean_a": 9.768030612244711,
+          "mean_b": 10.931071428571233,
+          "diff": 1.1630408163265216,
+          "ci_lower": 0.18799999999947078,
+          "ci_upper": 2.2255255102047937,
+          "n": 196
+        },
+        "completion_tokens": {
+          "mean_a": 246.54591836734693,
+          "mean_b": 235.1173469387755,
+          "diff": -11.428571428571416,
+          "ci_lower": -35.17857142857143,
+          "ci_upper": 12.801020408163266,
+          "n": 196
+        },
+        "answer_fallback": {
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 156
+        },
+        "inference_latency_seconds": {
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 196
+        },
+        "inference_completion_tokens": {
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "diff": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n": 196
+        }
+      }
+    },
+    "variance": {
+      "note": "Only 1 run per group, cannot compute variance"
+    },
+    "n_pairs": 348
+  }
+}

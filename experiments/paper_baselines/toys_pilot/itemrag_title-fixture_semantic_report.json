@@ -1,0 +1,26 @@
+{
+  "catalog_sha256": "8bbf1694166cb4182927950f3075c37e8111215d9c0e3a48cdbf085a1d09fce8",
+  "encoder": "character-ngram fixture",
+  "embedding_revision": null,
+  "weights_sha256": null,
+  "embedding_sha256": "c947a5b444b3f447f0ed7694e12627adae6648797263a3533e6c82ee188dbfb8",
+  "semantic_sha256": {
+    "5000": "8e52bfafd2d019f5033ec21dccfc7283d5039863626fd6e883bc8fa1dca1f064",
+    "10000": "2fb996db5b74eb4ca6afdeac5c0e85c9fed2eb172f6dcd1646c4e6eeac40457d"
+  },
+  "dimension": 1024,
+  "dtype": "torch.float32",
+  "encoding_seconds": 8.145910399999593,
+  "peak_working_set_bytes": 613371904,
+  "cpu_threads": 4,
+  "retrieval": {
+    "5000": {
+      "seconds": 1.5432415999994191,
+      "score_block_bytes": 1280000
+    },
+    "10000": {
+      "seconds": 5.072748100000354,
+      "score_block_bytes": 2560000
+    }
+  }
+}
